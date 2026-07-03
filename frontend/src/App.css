@@ -70,6 +70,14 @@
   }
 }
 
+form {
+  display: flex;
+  flex-direction: row;
+}
+
+.username-input {
+
+}
 #next-steps {
   display: flex;
   border-top: 1px solid var(--border);
@@ -93,6 +101,12 @@
     flex-direction: column;
     text-align: center;
   }
+}
+
+
+button:hover {
+  cursor: pointer;
+
 }
 
 #docs {
