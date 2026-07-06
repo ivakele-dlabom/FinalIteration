@@ -1,0 +1,51 @@
+.list_content {
+    align-items: center;
+    border: 3px solid #3f5a34;
+    padding: 5px;
+    background-color : #57744B;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.list_title{
+    font-size: 1.23rem;
+    font-weight: bold;
+    font-style: normal;
+    border-bottom: 2px solid floralwhite;
+    text-decoration-color: floralwhite;
+    color: floralwhite;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.entry_name{
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-style: normal;
+    color: floralwhite;
+    align-items: flex-start;
+    margin: 0;
+}
+
+.entry_count {
+font-size: 1rem;
+    font-weight: normal;
+    font-style: normal;
+    color: #cfe1c6;
+    border-bottom: 2px solid floralwhite;
+    text-decoration-color: floralwhite;
+    align-items: center;
+}
+
+.view_button {
+  font-size: 1rem;
+    font-weight: bold;
+    font-style: normal;
+    color: #cfe1c6;
+    text-align: center;
+    border: 3px solid #7fa96c;
+    padding: 5px;
+    background-color : #7fa96c;
+    border-radius: 5px;
+    display: inline-block;
+}
