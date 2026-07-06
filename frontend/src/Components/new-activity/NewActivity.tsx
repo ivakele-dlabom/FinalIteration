@@ -1,6 +1,7 @@
 import {useState} from"react";
+import type { FormEvent } from "react";
 import "./NewActivity.css"
-type FormData = {
+type Activity = {
     name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private", createGroup: boolean
 }
 
@@ -14,16 +15,23 @@ export default function NewActivity(){
     const[createChatGroup, setCreateChatGroup] = useState(false);
 
     //not sure if this save is correct
-    const handleSave=()=>{
-        const formData: FormData = {
-            name, date, time, location, description, visibility,
-            createGroup: createChatGroup,
-        };
-        console.log(formData);
-
-    };
+    function handleSave(e: FormEvent){
+        e.preventDefault();
+        const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility, createGroup:createChatGroup};
+        console.log("Saving Activity", activity);
+    }
+    function handleCancel(){
+        setName("");
+        setDate("");
+        setTime("");
+        setLocation("");
+        setDescription("");
+        setVisibility("private");
+        setCreateChatGroup(false);
+        console.log("Cancelled");
+    }
     return(
-        <div className = "new-activity">
+        <form className = "new-activity" onSubmit={handleSave}>
             <h2 className = "new-activity-heading"> New Activity</h2>
             <div className="new-activity-form">
                 <div className = "new-activity-left">
@@ -56,7 +64,7 @@ export default function NewActivity(){
                     </label>
                     </div>
                     <div className="new-activity-inviteBtn">
-                        <button name="inviteToActivity">Invite Friends</button>
+                        <button type="button" name="inviteToActivity">Invite Friends</button>
                     </div>
 
                     <div className ="new-activity-create-chat">
@@ -70,11 +78,12 @@ export default function NewActivity(){
 
             </div>
             <div className="new-activity-buttons">
-                <button className="new-activity-btn-cancel">Cancel</button>
-                <button className="new-activity-btn-save" onClick={handleSave}>Save</button>
+                <button className="new-activity-btn-save" type = "submit">Save</button>
+                <button className="new-activity-btn-cancel" onClick={handleCancel} type = "button">Cancel</button>
+
             </div>
 
-        </div>
+        </form>
         )
 
 
