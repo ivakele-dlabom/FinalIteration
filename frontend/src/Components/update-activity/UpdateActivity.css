@@ -3,6 +3,8 @@
     color:#ffffff;
     text-align: left;
     padding: 10px 14px;
+    display:flex;
+    flex-direction: column;
 }
 .update-activity-form {
     display: flex;

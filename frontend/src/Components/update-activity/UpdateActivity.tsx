@@ -1,6 +1,7 @@
 import {useState} from"react";
+import type { FormEvent } from "react";
 import "./UpdateActivity.css"
-type FormData = {
+type Activity = {
     name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private"
 }
 
@@ -12,17 +13,22 @@ export default function UpdateActivity(){
     const[description, setDescription] = useState("");
     const [visibility, setVisibility] = useState<"public" | "private">("private");
 
-
-    //not sure if this save is correct
-    const handleSave=()=>{
-        const formData: FormData = {
-            name, date, time, location, description, visibility
-        };
-        console.log(formData);
-
-    };
+    function handleSave(e: FormEvent){
+        e.preventDefault();
+        const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility};
+        console.log("Updating activity details", activity);
+    }
+    function handleCancel(){
+        setName("");
+        setDate("");
+        setTime("");
+        setLocation("");
+        setDescription("");
+        setVisibility("private");
+        console.log("Cancelled");
+    }
     return(
-        <div className = "update-activity">
+        <form className = "update-activity" onSubmit={handleSave}>
             <h2 className = "update-activity-heading"> Update Activity</h2>
             <div className="update-activity-form">
                 <div className = "update-activity-left">
@@ -58,11 +64,12 @@ export default function UpdateActivity(){
 
             </div>
             <div className="update-activity-buttons">
-                <button className="update-activity-btn-cancel">Cancel</button>
-                <button className="update-activity-btn-save" onClick={handleSave}>Save</button>
+                <button className="update-activity-btn-save" type = "submit">Save</button>
+                <button type = "button" className="update-activity-btn-cancel" onClick={handleCancel}>Cancel</button>
+
             </div>
 
-        </div>
+        </form>
     )
 
 
