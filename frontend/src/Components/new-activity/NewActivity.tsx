@@ -1,0 +1,81 @@
+import {useState} from"react";
+import "./NewActivity.css"
+type FormData = {
+    name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private", createGroup: boolean
+}
+
+export default function NewActivity(){
+    const[name, setName] = useState("");
+    const[date, setDate] = useState("");
+    const[time, setTime] = useState("");
+    const[location, setLocation] = useState("");
+    const[description, setDescription] = useState("");
+    const [visibility, setVisibility] = useState<"public" | "private">("private");
+    const[createChatGroup, setCreateChatGroup] = useState(false);
+
+    //not sure if this save is correct
+    const handleSave=()=>{
+        const formData: FormData = {
+            name, date, time, location, description, visibility,
+            createGroup: createChatGroup,
+        };
+        console.log(formData);
+
+    };
+    return(
+        <div className = "new-activity">
+            <h2 className = "new-activity-heading"> New Activity</h2>
+            <div className="new-activity-form">
+                <div className = "new-activity-left">
+                    <label className="new-activity-label" >Name</label>
+                    <input id = "name" className = "new-activity-input" type ="text" value = {name} onChange={(e) => setName(e.target.value)}/>
+
+                    <label className="new-activity-label" >Date</label>
+                    <input id = "date" className = "new-activity-input" type ="date" value = {date} onChange={(e) => setDate(e.target.value)}/>
+
+                    <label className="new-activity-label" >Time</label>
+                    <input id = "time" className = "new-activity-input" type ="time" value = {time} onChange={(e) => setTime(e.target.value)}/>
+
+                    <label className="new-activity-label" >Start location</label>
+                    <input id = "location" className = "new-activity-input" type = "text" value = {location} onChange={(e) => setLocation(e.target.value)}/>
+
+                </div>
+                <div className = "new-activity-right">
+                    <label className="new-activity-label" >Description</label>
+                    <textarea id = "description" className = "new-activity-textArea" value = {description} onChange={(e) => setDescription(e.target.value)}/>
+
+                    <label className="new-activity-label" >Who can join?</label>
+                    <div className={"new-activity-visibility"}>
+                    <label>
+                    <input type ="radio" name = "visibility" value = "public" checked={visibility === "public"} onChange={() => setVisibility("public")}/>
+                    Public
+                    </label>
+                    <label>
+                        <input type ="radio" name = "visibility" value = "private" checked={visibility === "private"} onChange={() => setVisibility("private")}/>
+                        Private
+                    </label>
+                    </div>
+                    <div className="new-activity-inviteBtn">
+                        <button name="inviteToActivity">Invite Friends</button>
+                    </div>
+
+                    <div className ="new-activity-create-chat">
+
+                        <input id="createCGroup" className="new-activity-input" type="checkbox" checked={createChatGroup} onChange={(e) => setCreateChatGroup(e.target.checked)}/>
+                        <label className="new-activity-label" >Create Chat Group</label>
+                    </div>
+
+
+                </div>
+
+            </div>
+            <div className="new-activity-buttons">
+                <button className="new-activity-btn-cancel">Cancel</button>
+                <button className="new-activity-btn-save" onClick={handleSave}>Save</button>
+            </div>
+
+        </div>
+        )
+
+
+}
