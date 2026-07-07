@@ -1,3 +1,10 @@
+.life-list-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding : 50px;
+}
+
 .list_content {
     align-items: center;
     border: 3px solid #3f5a34;

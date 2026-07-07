@@ -4,12 +4,13 @@
 import Navbar from "../navBar/NavBar.tsx";
 import LifeListContent from "./LifeListContent.tsx";
 import GoalsList from "./GoalsList.tsx";
+import "./LifeListContent.css"
 
 export default function LifeList()
 {return(
         <div>
             <Navbar/>
-            <div className = "life-list-content">
+            <div className = "life-list-container">
                 <GoalsList />
                 <LifeListContent/>
             </div>

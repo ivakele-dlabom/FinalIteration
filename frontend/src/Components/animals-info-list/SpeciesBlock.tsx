@@ -1,17 +1,18 @@
 //Displays species block for animal info list
 
-export default function SpeciesBlock(name:string,species[]) {
-
-    //Need to add image for block
-
-    return(
-        <div className={"species-block"}>
-            <h2 className={"species-title"}>{name}</h2>
-        </div>
-    )
+type Species ={
+    name: string;
+    scientificName: string;
 }
 
-//Each individual entry for a block
-function speciesEntry(species: string[]) {
+export default function SpeciesBlock(species:Species) {
+    //Individual block info for species
+    return(
+        <div className={"species-block"}>
 
+            <p className={"species-name"}>{species.name}</p>
+            <p className={"species-scientificName"}>{species.scientificName}</p>
+            <button className = {"view-" + species.name}>VIEW ENTRY</button>
+        </div>
+    )
 }

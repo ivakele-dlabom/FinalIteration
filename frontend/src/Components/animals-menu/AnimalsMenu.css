@@ -1,0 +1,188 @@
+.page-heading{
+    font-size: 2.4rem;
+    border-bottom: 2px solid floralwhite;
+    text-decoration-color: floralwhite;
+    color: floralwhite;
+    margin: 0;
+    white-space: nowrap;
+    padding: 5px;
+}
+
+.animals-menu{
+    background: #7FA96C;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto;
+    align-items: center;
+    padding: 20px;
+    gap: 10px;
+}
+
+.mammals-block {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    border-color: #7FA96C;
+
+    gap: 15px;
+    background: #57754b;
+    width: 90%;
+    height: 90%;
+}
+
+.mongoose-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.zebra-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.mouse-img{
+    width: 160px;
+    height: 160px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.monkey-img{
+    width: 220px;
+    height: 220px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.birds-block{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    border-color: #7FA96C;
+
+    gap: 0px;
+    background: #57754b;
+    width: 90%;
+    height: 90%;
+}
+
+.eagle-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.heron-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.owl-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.goose-img{
+    width: 200px;
+    height: 200px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.swift-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.bird-img{
+    width: 200px;
+    height: 200px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.reptiles-block{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    border-color: #7FA96C;
+
+    gap: 15px;
+    background: #57754b;
+    width: 90%;
+    height: 90%;
+}
+
+.chameleon-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.snake-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.tortoise-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.gecko-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.amphibians-block{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    border-color: #7FA96C;
+
+    gap: 15px;
+    background: #57754b;
+    width: 90%;
+    height: 90%;
+}
+
+.frog-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
+
+.toad-img{
+    width: 150px;
+    height: 150px;
+    object-fit: fill;
+    color: #3C502E;
+}
