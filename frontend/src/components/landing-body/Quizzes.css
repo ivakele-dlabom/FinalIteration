@@ -1,0 +1,156 @@
+.quizzes-div {
+    border-radius: 14px;
+    padding: 18px 20px 22px;
+    background: #517045;
+    height: fit-content;
+}
+.quizzes-link-left-section {
+    flex: 3;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+    background: transparent;
+    padding: 16px;
+}
+
+
+
+.challenge-quiz-actions {
+    display: flex;
+    justify-content: left;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    background: transparent;
+    overflow-x: auto;
+    width: 100%;
+    height: 100px;
+}
+
+.challenge-quiz-span {
+    font-size: 1.3rem;
+    background: transparent;
+    height: auto;
+}
+
+.quizzes-div > h2 {
+    font-weight: bold;
+}
+
+.attempt-btn {
+    flex: 1;
+    font-weight: bold;
+    font-size: 1.6rem;
+    background: #7FA96C;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 1%;
+    height: 60%;
+    text-transform: uppercase;
+}
+
+.divider {
+  border: none;
+  border-top: 2px solid #ccc;
+    margin: 0 auto;
+  width: 98%;
+}
+
+.quizzes-link-left-section > :first-child {
+    font-weight: bold;
+}
+.progress-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 340px;
+    padding: 16px;
+    background: #4c6b52;
+    border-radius: 20px;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.progress-section {
+    background: #517045;
+    border-radius: 14px;
+    padding: 18px 20px 22px;
+}
+
+.progress-heading {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+.progress-divider {
+    border: none;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.6);
+    margin: 0 0 14px;
+}
+
+.goal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.goal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.goal-label,
+.goal-value {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.35rem;
+}
+
+.goal-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.badge-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.badge-icon {
+    font-size: 2rem;
+    line-height: 1;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+    width: 50px;
+    height: 50px;
+}
+
+.badge-name {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.badge-progress-text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.35rem;
+}
+
+.left-landing-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}

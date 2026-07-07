@@ -1,6 +1,5 @@
 import React from 'react'
 import Navbar from "../navBar/NavBar.tsx";
-import SubNav from "../navBar/SubNav.tsx";
 
 export const ProfilePage = () => {
     return (
