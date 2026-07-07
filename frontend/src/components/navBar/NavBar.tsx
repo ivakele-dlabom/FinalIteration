@@ -8,6 +8,7 @@ export default function Navbar() {
     e.preventDefault();
     // TODO: wire up search logic
     console.log("searching for:", query);
+
   };
 
   return (
