@@ -1,7 +1,7 @@
 //List of all observations for a given user
 import "./LifeListContent.css"
 
-// Species =
+//type Species =
  //   {name: string,
  //    observations: string
  //   }

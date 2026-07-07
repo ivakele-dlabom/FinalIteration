@@ -5,7 +5,7 @@ type Goal = {
     total: number
 }
 
-const testingList = [
+const testingGoals = [
     {name: "Animal A",
      numSeen: 10,
      total: 20,},
@@ -23,7 +23,7 @@ export default function GoalsList() {
     return (
         <div className="goal-block">
             <h2 className={"goals-title"}>Identification Goals</h2>
-            {testingList.map((goal,index) => (
+            {testingGoals.map((goal,index) => (
                <div key={index}>
                    <span className = "goal-name">{goal.name}</span>
                    <span className = "seen-count">{goal.numSeen}</span>
