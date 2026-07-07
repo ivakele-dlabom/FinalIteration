@@ -1,7 +1,7 @@
 //List of all observations for a given user
+import "./LifeListContent.css"
 
-
-// Species =
+//type Species =
  //   {name: string,
  //    observations: string
  //   }
@@ -36,15 +36,15 @@ export default function LifeListContent()
 
 
     return (
-        <div>
-
-        <h3 className= "list-title">Your Life List</h3>
+        <div className={"list_content"}>
+        <h2 className= "list_title">YOUR LIFE LIST</h2>
             {testingList.map((species, index) => (
              <div key={index}>
-                 <span className = "entry-name">{species.name}</span>
-                 <span className="entry-count">{species.observations}</span>
-                 <button key = {index} name = "view-button"
+                 <span className = "entry_name">{species.name}</span>
+                 <button key = {index} className = "view_button"
                          onClick={handleClick}>View</button>
+                 <p className="entry_count">{species.observations}</p>
+
              </div>
             ))
             }
