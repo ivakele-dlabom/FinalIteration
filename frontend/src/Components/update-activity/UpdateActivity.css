@@ -1,0 +1,70 @@
+.update-activity{
+    background-color: #57754B;
+    color:#ffffff;
+    text-align: left;
+    padding: 10px 14px;
+    display:flex;
+    flex-direction: column;
+}
+.update-activity-form {
+    display: flex;
+    justify-content: space-between;
+    gap: 64px;
+}
+
+.update-activity-left,
+.update-activity-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+.update-activity-input{
+    background-color: #FFFFFF;
+    color: #000000;
+    border-radius:5px;
+}
+.update-activity-textArea {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-radius:5px;
+}
+.update-activity-visibility{
+    display:flex;
+    align-items: center;
+    gap:20px;
+}
+.update-activity-inviteBtn{
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    padding:10px 13px;
+    border-radius:5px;
+    width:fit-content;
+}
+.update-activity-create-chat{
+    display: flex;
+
+    gap: 16px;
+    margin-top: 32px;
+}
+.update-activity-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.update-activity-btn-save {
+    background-color: #3C502E;
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 10px 24px;
+}
+
+.update-activity-btn-cancel {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 10px 24px;
+
+}
