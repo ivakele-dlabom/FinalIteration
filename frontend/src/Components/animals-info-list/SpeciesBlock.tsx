@@ -5,6 +5,12 @@ type Species ={
     scientificName: string;
 }
 
+//todo pulls related species image for block
+function getSpeciesImage(name: string)
+{
+
+}
+
 export default function SpeciesBlock(species:Species) {
     //Individual block info for species
     return(
