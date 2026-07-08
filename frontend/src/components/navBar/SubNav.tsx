@@ -16,7 +16,7 @@ export default function SubNav() {
           <div key={link.href} className="flex items-center gap-6">
             <a
               href={link.href}
-              className="text-sm font-bold tracking-wide text-neutral-900 uppercase hover:text-neutral-600"
+              className="text-sm font-bold tracking-wide text-neutral-900 uppercase hover:text-shadow-neutral-500 hover:font-bold"
             >
               {link.label}
             </a>

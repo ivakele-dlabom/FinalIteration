@@ -1,0 +1,234 @@
+.edit-profile {
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #2b4530;
+    color: #f4f7f2;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+
+.edit-profile__cover {
+    position: relative;
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+}
+
+.edit-profile__cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            180deg,
+            rgba(31, 51, 36, 0.3) 0%,
+            rgba(31, 51, 36, 0.78) 78%,
+            rgba(31, 51, 36, 0.88) 100%
+    );
+}
+
+.edit-profile__cover-camera {
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(43, 69, 48, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(244, 247, 242, 0.35);
+    color: #f4f7f2;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.edit-profile__cover-camera:hover {
+    background: rgba(43, 69, 48, 0.8);
+    transform: translateY(-1px);
+}
+
+.edit-profile__avatar-wrap {
+    position: absolute;
+    z-index: 2;
+    left: 24px;
+    bottom: -44px;
+    width: 96px;
+    height: 96px;
+}
+
+.edit-profile__avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 4px solid #2b4530;
+}
+
+.edit-profile__avatar-camera {
+    position: absolute;
+    right: -2px;
+    bottom: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(43, 69, 48, 0.8);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(244, 247, 242, 0.35);
+    color: #f4f7f2;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.edit-profile__avatar-camera:hover {
+    background: rgba(43, 69, 48, 1);
+    transform: translateY(-1px);
+}
+
+
+.edit-profile__body {
+    background: #2b4530;
+    padding: 56px 24px 24px;
+}
+
+.edit-profile__bio-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.edit-profile__bio {
+    flex: 1;
+    resize: vertical;
+    background: transparent;
+    border: none;
+    color: rgba(244, 247, 242, 0.72);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-family: inherit;
+    padding: 0;
+    outline: none;
+    min-height: 60px;
+}
+
+.edit-profile__bio:focus {
+    color: #f4f7f2;
+}
+
+.edit-profile__bio-icon {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: #f4f7f2;
+    cursor: pointer;
+}
+
+
+.edit-profile__section {
+    margin-bottom: 28px;
+}
+
+.edit-profile__section-title {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(244, 247, 242, 0.25);
+}
+
+.edit-profile__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    margin-top: 20px;
+}
+
+.edit-profile__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-profile__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f4f7f2;
+}
+
+.edit-profile__input {
+    background: transparent;
+    border: 1px solid rgba(244, 247, 242, 0.35);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #f4f7f2;
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.edit-profile__input::placeholder {
+    color: rgba(244, 247, 242, 0.72);
+}
+
+.edit-profile__input:focus {
+    border-color: #6d9370;
+    background: rgba(244, 247, 242, 0.05);
+}
+
+
+.edit-profile__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.edit-profile__cancel-btn {
+    background: rgba(31, 51, 36, 0.6);
+    color: #f4f7f2;
+    border: 1px solid rgba(244, 247, 242, 0.35);
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.edit-profile__cancel-btn:hover {
+    background: rgba(31, 51, 36, 0.85);
+    transform: translateY(-1px);
+}
+
+.edit-profile__save-btn {
+    background: #6d9370;
+    color: #f4f7f2;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.edit-profile__save-btn:hover {
+    background: #4f7355;
+    transform: translateY(-1px);
+}
+
+.edit-profile-wrapper {
+    background: #2b4530;
+    flex-direction: column;
+    justify-items: center;
+}
