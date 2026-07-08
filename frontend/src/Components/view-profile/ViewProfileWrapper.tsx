@@ -1,33 +1,20 @@
-import React from 'react'
-import ViewProfile, {type ProfileStats, type ViewProfileProps} from "./ViewProfile.tsx";
+import React, {useState} from 'react'
+import ViewProfile, {type ProfileStats} from "./ViewProfile.tsx";
 import AvatarImage from "./assets/avatar.png";
 import Cover from "./assets/avatar.png";
+import DeleteProfileModal from "../delete-profile/DeleteProfileModal.tsx";
 
 export const ViewProfileWrapper = () => {
+    const [isOpen, setIsOpen] = useState(false);
     //TODO: handle the logic
     const onEditProfile = () => {
+        setIsOpen(true);
 
     }
     const dummyStats: ProfileStats = {
         friends: 34,
         badges: 5,
         chatRooms: 6
-    }
-    const prifileProps: ViewProfileProps = {
-        name: "Ivakele",
-        role: "Student",
-        email: "example.email.com",
-        bio: "Onoinfwe OINOIfw  oin fieorngigerw weofnwef wfwoeifwefifnwnfowe we0i0fmwef",
-        avatarUrl: AvatarImage,
-        coverUrl: Cover,
-        stats: dummyStats,
-        achievements: [
-            {
-                id: "first",
-                title: "something",
-                category: "category",
-            }
-        ],
     }
     return (
         <>
@@ -37,7 +24,16 @@ export const ViewProfileWrapper = () => {
                     title: "something",
                     category: "category",
                 }
-            ]} email={"example@email.com"} role={"students"}/>
+            ]} email={"example@email.com"} role={"students"} onEditProfile={onEditProfile}
+            />
+            <DeleteProfileModal
+                isOpen={isOpen}
+                onCancel={() => setIsOpen(false)}
+                onConfirm={() => {
+                    console.log("profile deleted");
+                    setIsOpen(false);
+                }}
+            />
         </>
     )
 }

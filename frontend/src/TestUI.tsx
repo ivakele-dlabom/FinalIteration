@@ -7,7 +7,7 @@ export const TestUi = () => {
 
     return (
         <>
-            <EditProfileWrapper/>
+            <ViewProfileWrapper/>
         </>
     )
 }
