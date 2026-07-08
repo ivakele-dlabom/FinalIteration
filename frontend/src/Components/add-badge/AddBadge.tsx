@@ -13,6 +13,7 @@ export default function AddBadge(){
 
     function handleSave(e: FormEvent){
         e.preventDefault();
+        //TODO: backend request
         const badge: Badge= {name:badgeName,description:badgeDescr,photo:badgeImg};
         console.log("Saving Badge", badge);
     }

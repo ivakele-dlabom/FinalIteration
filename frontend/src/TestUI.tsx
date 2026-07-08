@@ -1,12 +1,12 @@
 import React from 'react'
 import "./TestUI.css";
-import {ViewProfileWrapper} from "./components/view-profile/ViewProfileWrapper.tsx";
+import LandingBody from "./components/landing-body/LandingBody.tsx";
 
 export const TestUi = () => {
 
     return (
         <>
-            <ViewProfileWrapper/>
+            <LandingBody/>
         </>
     )
 }

@@ -17,6 +17,7 @@ export default function NewActivity(){
     //not sure if this save is correct
     function handleSave(e: FormEvent){
         e.preventDefault();
+        // TODO: we have to do a backend request to save
         const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility, createGroup:createChatGroup};
         console.log("Saving Activity", activity);
     }

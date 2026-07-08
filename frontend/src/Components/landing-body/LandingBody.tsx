@@ -3,6 +3,7 @@ import MiddleLandingTop from "./MiddleLandingTop.tsx";
 import MiddleLandingSectionBottom from "./MiddleLandingSectionBottom.tsx";
 import RightLandingSection from "./RightLandingSection.tsx";
 import "./LandingBody.css";
+import {LeftLandingSection} from "./LeftLandingSection.tsx";
 
 
 export default function LandingBody()
@@ -10,12 +11,11 @@ export default function LandingBody()
 <>
     <Navbar/>
     <div className = "landing-body-container">
-        <div className = "middle-body">
+        <LeftLandingSection/>
     <MiddleLandingTop />
     <MiddleLandingSectionBottom />
         </div>
     <RightLandingSection />
-</div>
 </>
 )
 }

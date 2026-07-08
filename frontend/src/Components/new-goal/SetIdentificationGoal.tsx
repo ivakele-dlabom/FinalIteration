@@ -15,6 +15,8 @@ export default function SetIdentificationGoal(){
 
     function handleSubmit(e: FormEvent) {
         e.preventDefault();
+
+        // TODO: backend request
         const goal: Goal = { name: goalName, spotCount, description };
         console.log("Setting goal:", goal);
     }

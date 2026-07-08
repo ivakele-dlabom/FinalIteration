@@ -15,6 +15,7 @@ export default function UpdateActivity(){
 
     function handleSave(e: FormEvent){
         e.preventDefault();
+        //TODO: backend request
         const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility};
         console.log("Updating activity details", activity);
     }
