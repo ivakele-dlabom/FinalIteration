@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Ivakele test file
+./src/TestUI.css
+./src/TestUI.tsx
+./src/App.tsx
+./src/App.css
+./src/main.tsx

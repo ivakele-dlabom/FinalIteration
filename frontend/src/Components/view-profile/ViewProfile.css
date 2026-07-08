@@ -1,0 +1,292 @@
+.view-profile {
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #2b4530;
+  color: #f4f7f2;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  box-shadow: 0 20px 50px rgba(15, 26, 17, 0.45);
+}
+
+
+.view-profile__cover {
+  position: relative;
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.view-profile__cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(31, 51, 36, 0.35) 0%,
+    rgba(31, 51, 36, 0.72) 75%,
+    rgba(31, 51, 36, 0.85) 100%
+  );
+}
+
+.view-profile__edit-btn {
+  position: relative;
+  z-index: 2;
+  background: rgba(109, 147, 112, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 247, 242, 0.25);
+  color: #f4f7f2;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.view-profile__edit-btn:hover {
+  background: rgba(109, 147, 112, 0.75);
+  transform: translateY(-1px);
+}
+
+.view-profile__avatar-wrap {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  z-index: 2;
+  left: 24px;
+  bottom: -44px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 4px;
+  background: #2b4530;
+}
+
+.view-profile__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 2px solid rgba(244, 247, 242, 0.2);
+}
+
+
+.view-profile__body {
+  background: #2b4530;
+  padding: 56px 24px 24px;
+}
+
+.view-profile__header {
+  display: flex;
+  flex-direction: column;
+  justify-items: left;
+  width: 50%;
+  justify-content: left;
+  margin-bottom: 20px;
+}
+.view-profile__header > h2, p {
+  width: fit-content;
+}
+
+.view-profile__name {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.view-profile__role {
+  margin: 2px 0 8px;
+  font-style: italic;
+  color: rgba(244, 247, 242, 0.72);
+  font-size: 0.95rem;
+}
+
+.view-profile__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f4f7f2;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.view-profile__email:hover {
+  text-decoration: underline;
+}
+
+.view-profile__email-icon {
+  flex-shrink: 0;
+}
+
+.view-profile__bio {
+  margin: 8px 0 0;
+  color: rgba(244, 247, 242, 0.72);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+
+.view-profile__stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: rgba(109, 147, 112, 0.35);
+  border: 1px solid rgba(244, 247, 242, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 18px 16px;
+  margin-bottom: 28px;
+}
+
+.view-profile__stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f4f7f2;
+}
+
+.view-profile__stat-icon {
+  opacity: 0.9;
+}
+
+.view-profile__stat-value {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.view-profile__stat-label {
+  color: rgba(244, 247, 242, 0.72);
+  font-size: 0.85rem;
+}
+
+.view-profile__divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(244, 247, 242, 0.2);
+}
+
+
+.view-profile__section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(244, 247, 242, 0.15);
+  margin-bottom: 16px;
+}
+
+.view-profile__section-title h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.view-profile__achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.view-profile__achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(61, 92, 65, 0.55);
+  border: 1px solid rgba(244, 247, 242, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.view-profile__achievement-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(244, 247, 242, 0.35);
+  flex-shrink: 0;
+}
+
+.view-profile__achievement-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.view-profile__achievement-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.view-profile__achievement-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: rgba(244, 247, 242, 0.72);
+}
+
+.view-profile__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(244, 247, 242, 0.72);
+  display: inline-block;
+}
+
+.view-profile__view-btn {
+  background: #4f7355;
+  color: #f4f7f2;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.view-profile__view-btn:hover {
+  background: #6d9370;
+}
+
+
+.view-profile__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+}
+
+.view-profile__delete-btn {
+  background: #e0453f;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.view-profile__delete-btn:hover {
+  background: #c93a35;
+  transform: translateY(-1px);
+}
+
