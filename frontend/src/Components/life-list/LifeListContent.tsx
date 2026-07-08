@@ -1,5 +1,5 @@
 //List of all observations for a given user
-import "./LifeListContent.css"
+
 
 //type Species =
  //   {name: string,
