@@ -1,9 +1,14 @@
 import Navbar from "../navBar/NavBar.tsx";
-import SpeciesList from "./SpeciesList";
+import SelectSpeciesBlock from "./SelectSpeciesBlock.tsx";
 import InfoFields from "./InfoFields.tsx";
 
+type Species ={
+    name: string
+    scientificName: string
+}
+
 //Temp values for testing
-const tempList =[
+const tempList: Species[] = [
     {name: "Cape Weaver", scientificName: "Ploceus capensis"},
     {name: "Southern Masked Weaver", scientificName: "Ploceus velatus"},
     {name: "Spectacled Weaver", scientificName: "Ploceus ocularis"},
@@ -23,7 +28,7 @@ export default function LogSightingPage() {
            <h2 className={"log-title"}>LOG YOUR SIGHTING</h2>
            <span className={"info-text"}>*indicates required field</span>
            <div className = "log-components">
-               {SpeciesList(tempList)}
+               {SelectSpeciesBlock(tempList)}
                <InfoFields />
                {buttons}
            </div>

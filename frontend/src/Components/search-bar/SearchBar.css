@@ -1,0 +1,81 @@
+/* style.css */
+* {
+    box-sizing: border-box;
+}
+{/*searchbar-container flex items-center gap-3 rounded-full bg-white px-5 py-2.5 shadow-sm
+searchbar-input w-full bg-transparent text-neutral-700 placeholder:text-neutral-400 outline-none text-sm*/}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.searchbar-container {
+  width: 100%;
+   display: flex;
+   align-items: center;
+    gap: 12px;
+    border-radius: 20px;
+    background-color: white;
+    padding-inline: 20px;
+    padding-block: 10px;
+    --shadow-sm: 0 2px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.searchbar-input {
+    width: 100%;
+    background-color: transparent;
+    color: var(--color-neutral-700);
+    --text-sm: inherit;
+    font-size: 14px;
+}
+
+.searchbar-input::placeholder {
+    color: var(--color-neutral-400);
+}
+
+.suggestions-list {
+    align-items: center;
+    gap: 20px;
+    position: absolute;
+    color: white;
+    padding-inline: 20px;
+    padding-block: 20px;
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    top: 4%;
+    left: 36%;
+    background-color: #fff;
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    z-index: 1000;
+    width: 28%;
+}
+
+.suggestion-item {
+    width: 100%;
+    background-color: transparent;
+    --text-sm: inherit;
+    font-size: 14px;
+    border-bottom: 2px solid var(--color-neutral-700);
+}
+
+.suggestion-name{
+    color: var(--color-neutral-700);
+}
+
+.suggestion-scientific-name{
+    color: var(--color-neutral-400);
+    font-style: italic;
+    font-size: 12px;
+}
+
+.autocomplete-suggestion:hover {
+    background-color: #f0f0f0;
+}

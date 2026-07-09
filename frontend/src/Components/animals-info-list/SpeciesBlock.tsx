@@ -5,6 +5,13 @@ type Species ={
     scientificName: string;
 }
 
+//Todo redirect to species info page
+function handleClick(e: React.MouseEvent<HTMLDivElement, MouseEvent>)
+{
+
+
+}
+
 //todo pulls related species image for block
 function getSpeciesImage(name: string)
 {
@@ -18,7 +25,7 @@ export default function SpeciesBlock(species:Species) {
 
             <p className={"species-name"}>{species.name}</p>
             <p className={"species-scientificName"}>{species.scientificName}</p>
-            <button className = {"view-" + species.name}>VIEW ENTRY</button>
+            <button className = {"view-" + species.name} onClick = {(e) => handleClick(e)}>VIEW ENTRY</button>
         </div>
     )
 }

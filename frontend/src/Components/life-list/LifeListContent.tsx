@@ -44,7 +44,6 @@ export default function LifeListContent()
                  <button key = {index} className = "view_button"
                          onClick={handleClick}>View</button>
                  <p className="entry_count">{species.observations}</p>
-
              </div>
             ))
             }
