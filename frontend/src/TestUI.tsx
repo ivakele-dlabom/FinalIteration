@@ -1,13 +1,12 @@
 import React from 'react'
 import "./TestUI.css";
-import {EditProfileWrapper} from "./components/edit-profile/EditProfileWrapper.tsx";
-import {ViewProfileWrapper} from "./components/view-profile/ViewProfileWrapper.tsx";
+import {ViewOtherUserProfileWrapper} from "./components/view-other-user-profile/ViewOtherUserProfileWrapper.tsx";
 
 export const TestUi = () => {
 
     return (
         <>
-            <ViewProfileWrapper/>
+            <ViewOtherUserProfileWrapper/>
         </>
     )
 }
