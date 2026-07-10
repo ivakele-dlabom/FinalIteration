@@ -44,9 +44,11 @@ type Species = {
 
         return(
            <form
-               onSubmit = {handleSearch}>
+               onSubmit = {handleSearch}
+           className="search-form">
 
-            <div className = "searchbar-container">
+            <div className = "searchbar-container"
+            >
                 <input
                     className = "searchbar-input"
                     type="text"

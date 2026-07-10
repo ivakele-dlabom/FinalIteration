@@ -1,40 +1,100 @@
+import {Search} from "lucide-react";
+import {useState} from "react";
+
 type Species = {
     name: string,
     scientificName: string,
 }
-
 //Temp list for now
-const tempList = [
-    {name: "Southern Dwarf Chameleon",
-        scientificName: "Bradypodion ventrale"},
-    {name: "Spotted thick-toed gecko",
-        scientificName: "Pachydactylus maculatus"},
-    {name: "Angulate tortoise",
-        scientificName: "Chersina angulata"},
-    {name: "Parrot-beaked tortoise",
-        scientificName: "Homopus angulata"},
-    {name: "Algoa dwarf burrowing skink",
-        scientificName: "Sceltoes anguina"},
-    {name: "Mole Snake",
-        scientificName: "Pseudaspis cana",
-    },
-    {name: "Helmeted Turtle",
-        scientificName: "Pelomedusa subrufa",}
+const tempList: Species[] = [
+    {name: "Cape Weaver", scientificName: "Ploceus capensis"},
+    {name: "Southern Masked Weaver", scientificName: "Ploceus velatus"},
+    {name: "Spectacled Weaver", scientificName: "Ploceus ocularis"},
+    {name: "Southern Dwarf Chameleon", scientificName: "Bradypodion ventrale"},
+    {name: "Spotted thick-toed gecko", scientificName: "Pachydactylus maculatus"},
+    {name: "Angulate tortoise", scientificName: "Chersina angulata"},
+    {name: "Parrot-beaked tortoise", scientificName: "Homopus angulata"},
+    {name: "Algoa dwarf burrowing skink", scientificName: "Sceltoes anguina"},
+    {name: "Mole Snake", scientificName: "Pseudaspis cana",},
+    {name: "Helmeted Turtle", scientificName: "Pelomedusa subrufa",}
 ]
 
-tempList.sort((a, b) => a.name.localeCompare(b.name))
+export default function SpeciesBlock()
+{const[filteredSuggestions, setFilteredSuggestions] = useState<Species[]>([]);
+ const[inputValue, setInputValue] = useState('');
 
-export default function SpeciesList(){
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault();
+        // TODO: wire up search logic
+        console.log("searching for:",inputValue);
 
-    return (
-        <div className={"species-list"}>
-            <h2 className={"list-title"}>SPECIES LIST</h2>
-            {tempList.map((item:Species, index) => (
-                <div key={index}>
-                    <p className = "entry_name">{item.name}</p>
-                    <p className = "scientific-name">{item.scientificName}</p>
-                </div>
-            ))}
-        </div>
-    )
+    };
+
+ const handleChange = (event) =>{
+     const inputValue = event.target.value;
+
+     //Empty query
+     if(inputValue === "")
+     {setFilteredSuggestions([]);
+     setInputValue("");}
+
+     setInputValue(inputValue);
+
+     const filteredSuggestions = tempList.filter((suggestion) =>
+         suggestion.name.toLowerCase().includes(inputValue.toLowerCase()));
+
+  setFilteredSuggestions(filteredSuggestions);
+ }
+
+const handleSelect = (value: Species) => {
+     setInputValue(value.name)
+    setFilteredSuggestions([])
+}
+
+const displayList = (list:Species[]) =>{
+     return (
+         <div>
+             {list.map((item,index) => (
+                 <div key={index}>
+                     <p>{item.name}</p>
+                     <p>{item.scientificName}</p>
+                 </div>
+             ))}
+         </div>
+     )
+}
+
+return (
+    <div>
+      <h2>*SELECT SPECIES</h2>
+        {/*Species*/}
+        <form
+            onSubmit = {handleSearch}
+            className="search-form">
+
+            <div className = "searchbar-container"
+            >
+                <input
+                    className = "searchbar-input"
+                    type="text"
+                    value={inputValue}
+                    onChange={handleChange}
+                    placeholder = "Search for animals..."/>
+                <button
+                    type="submit"
+                    aria-label="Search"
+                    className="shrink-0 text-neutral-700 hover:text-neutral-900"
+                >
+                    <Search className="h-5 w-5" />
+                </button>
+            </div>
+        </form>
+        {/*Species List*/}
+        <h2>SPECIES LIST</h2>
+        {filteredSuggestions.length > 0  ?
+            (displayList(filteredSuggestions)):
+                (displayList(tempList))}
+    </div>
+)
+
 }

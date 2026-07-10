@@ -1,7 +1,6 @@
 import Navbar from "../navBar/NavBar.tsx";
-import SelectSpeciesBlock from "./SelectSpeciesBlock.tsx";
 import InfoFields from "./InfoFields.tsx";
-
+import SpeciesList from "./SpeciesList.tsx";
 type Species ={
     name: string
     scientificName: string
@@ -28,7 +27,7 @@ export default function LogSightingPage() {
            <h2 className={"log-title"}>LOG YOUR SIGHTING</h2>
            <span className={"info-text"}>*indicates required field</span>
            <div className = "log-components">
-               {SelectSpeciesBlock(tempList)}
+               <SpeciesList />
                <InfoFields />
                {buttons}
            </div>

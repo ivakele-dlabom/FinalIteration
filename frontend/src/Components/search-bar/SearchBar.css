@@ -13,6 +13,13 @@ body {
     font-family: Arial, sans-serif;
 }
 
+.search-form{
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    max-width: 300px;
+}
+
 .searchbar-container {
   width: 100%;
    display: flex;
