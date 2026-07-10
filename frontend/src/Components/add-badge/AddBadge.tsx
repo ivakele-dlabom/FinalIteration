@@ -41,7 +41,7 @@ export default function AddBadge(){
 
                     <label className="badge-photo">Photo:</label>
                     {/*not sure how to fix this error*/}
-                    <input id ="photo" className="add-badge-input" type = "file" accept = "image/*" onChange={(e)=> setBadgeImg(e.target.files[0])}/>
+                    <input id ="photo" className="add-badge-input" type = "file" accept = "image/*" onChange={(e)=> setBadgeImg(e.target.files?.[0]??null)}/>
 
                     <div className="add-badge-buttons">
                         <button className="add-badge-btn-save" type = "submit">Save</button>
