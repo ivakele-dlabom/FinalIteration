@@ -1,6 +1,8 @@
 import Navbar from "../navBar/NavBar.tsx";
 import InfoFields from "./InfoFields.tsx";
 import SpeciesList from "./SpeciesList.tsx";
+import "./LogSighting.css"
+
 type Species ={
     name: string
     scientificName: string
@@ -24,14 +26,17 @@ export default function LogSightingPage() {
    return (
        <div className={"log-container"}>
            <Navbar />
+           <div className={"log-sighting-body"}>
+          <div className={"log-sighting-heading"}>
            <h2 className={"log-title"}>LOG YOUR SIGHTING</h2>
-           <span className={"info-text"}>*indicates required field</span>
+           <span className={"info-text"}>*indicates required field</span></div>
            <div className = "log-components">
                <SpeciesList />
+               <div className={"right-content"}>
                <InfoFields />
-               {buttons}
+               {buttons}</div>
            </div>
-
+           </div>
        </div>
    )
 }

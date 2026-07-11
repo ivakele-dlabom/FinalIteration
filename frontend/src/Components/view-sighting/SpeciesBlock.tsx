@@ -11,7 +11,7 @@ export default function SpeciesBlock(species: string)
         <h2 className={"species-title"}>{species}</h2>
         <img className="sp-img" src={martialTest} alt="martialTest"/>
         <div className={"view-info"}>
-            <h2 className={"info-page-title"}>VIEW INFO PAGE FOR {species}</h2>
+            <h2 className={"info-page-title"}>VIEW INFO PAGE FOR {species.toUpperCase()}</h2>
             <button type={"submit"} onClick={handleClick} className={"view-button"}>SPECIES INFO PAGE</button>
         </div>
     </div>

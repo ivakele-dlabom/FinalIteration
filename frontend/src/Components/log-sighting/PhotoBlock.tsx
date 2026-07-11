@@ -1,24 +1,70 @@
 import React, {useCallback, useState} from "react";
 
-export default function PhotoBlock(props) {
-    const[file, setFile] = useState(null)
-    const[error, setError] = useState("")
+export default function PhotoBlock() {
+ const[imageSrc, setImageSrc] = useState(null);
+ const[isDragging, setIsDragging] = useState(false);
 
-    const onDrop = useCallback((acceptedFiles,fileRejections) => {
-        setError("")
-        setFile(null)
+ //Drag over event
+    const handleDragOver = useCallback((e) => {
+        e.preventDefault();
+        setIsDragging(true);
+    },[])
 
-        //Error handling
-        if(fileRejections.length > 0) {
-            const reason = fileRejections[0].errors[0].message;
-            setError("Failed to upload photo" + reason)
-            return;
+    //Drag event over
+    const handleDragEnd = useCallback(() => {
+        setIsDragging(false);
+    },[])
+
+    //Handle actual drop
+    const handleDrop = useCallback((e) =>{
+        e.preventDefault();
+        setIsDragging(false);
+
+        const file = e.dataTransfer.files[0];
+        if(file && file.type.startsWith("image/")){
+            const reader = new FileReader();
+            reader.onload = () => setImageSrc(reader.result)
+            reader.readAsDataURL(file);
         }
+        else
+        {alert("Invalid file type!");}
+    },[])
 
-        const uploadedPhoto = acceptedFiles[0];
-        setFile(Object.assign(uploadedPhoto, {preview: URL.createObjectURL(uploadedPhoto)}));},[])
+    const handleFileSelect = useCallback((e) => {
+        const file = e.target.files[0];
+        if(file && file.type.startsWith("image/")){
+            const reader = new FileReader();
+            reader.onload = () => setImageSrc(reader.result)
+        reader.readAsDataURL(file);
+        }
+        else
+        {alert("Invalid file type!");}
+    },[])
 
-        const {getRootProps, getInputProps, isDragActive} =
+    return (
+        <div className="photo-container">
+            <label htmlFor = "file-input"
+                   onDragOver={handleDragOver}
+                   onDragLeave={handleDragEnd}
+                    onDrop={handleDrop}
+            className="photo-input"
+            style={{border: isDragging ? "3px dashed black": "3px solid black",}}>
+                {imageSrc ? (
+                    <img src = {imageSrc}
+                         alt = "Dropped"
+                         className = "dropped-photo"
+                         />
+                ): (
+                    <div className="block-text">Upload Image</div>
+                )}
+            </label>
 
-    return()
+            <input id="file-input"
+                   type="file"
+                   accept="image/*"
+                   style={{display: "none"}}
+                   onChange={(e) => handleFileSelect(e)}
+                   />
+        </div>
+    )
 }

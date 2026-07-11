@@ -12,10 +12,13 @@ export default function SightingsList(sightings: Sighting[]): JSX.Element {
             <h2 className={"sightings-title"}>RECORDED SIGHTINGS</h2>
             {sightings.map((sightings,index) => (
                 <div key = {index}>
-                    <span className={"sighting-location"}>{sightings.location}</span>
-                    <span className={"sighting-date"}>{sightings.date}</span>
+                    <p className={"sighting-location"}>{index +1}. {sightings.location}</p>
+                   <div className={"sighting-bottom"}>
+                    <p className={"sighting-date"}>{sightings.date}</p>
                     <button key = {index} className = {"edit-button"}>Edit</button>
+                    </div>
                 </div>
+
             ))}
         </div>
     )

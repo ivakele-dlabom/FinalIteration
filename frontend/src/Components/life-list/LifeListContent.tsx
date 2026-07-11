@@ -39,12 +39,14 @@ export default function LifeListContent()
         <div className={"list_content"}>
         <h2 className= "list_title">YOUR LIFE LIST</h2>
             {testingList.map((species, index) => (
-             <div key={index}>
-                 <span className = "entry_name">{species.name}</span>
+             <ol key={index}>
+                 <p className = "entry_name">{index +1}. {species.name}</p>
+                 <div className = "bottom-container">
+                 <p className="entry_count">{species.observations}</p>
                  <button key = {index} className = "view_button"
                          onClick={handleClick}>View</button>
-                 <p className="entry_count">{species.observations}</p>
-             </div>
+                 </div>
+             </ol>
             ))
             }
 

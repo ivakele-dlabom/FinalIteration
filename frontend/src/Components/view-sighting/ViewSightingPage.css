@@ -1,0 +1,138 @@
+{/*Sightings page*/}
+.sightings-page{
+    background-color: #628553;
+    width: 100%;
+    height: 750px;
+}
+
+.sightings-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+{/*Species block*/}
+.species-block{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    float: left;
+    background: #57754b;
+    width:350px;
+    padding-bottom: 10px;
+
+}
+.sp-img{
+    width:350px;
+    height:350px;
+    object-fit: fill;
+    border: 2px solid #3c502e;
+    border-radius: 10px;
+}
+
+.species-title{
+    font-weight: bold;
+    color: white;
+    font-size: 22px;
+    margin-bottom: 10px;
+    border-bottom: 2px #E0EFD9 solid;
+    margin-left: 7px;
+    margin-right: 7px;
+}
+
+.info-page-title{
+    font-weight: bold;
+    color: white;
+    font-size: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px #E0EFD9 solid;
+    margin-left: 7px;
+    margin-right: 7px;
+    padding-top: 5px;
+}
+
+.view-button{
+    color: #E0EFD9;
+    background-color: #7fa96c;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    width: 180px;
+    height: 40px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+{/*Sightings list*/}
+.sightings-list{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    float: left;
+    background: #57754b;
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 580px;
+    overflow-y: auto;
+    scrollbar-color: #7fa96c #628553;
+    max-height: 600px;
+    margin-right: 60px;
+    border-radius: 5px;
+}
+
+.sightings-title{
+    font-weight: bold;
+    color: white;
+    font-size: 20px;
+    margin-bottom: 5px;
+    border-bottom: 2px #E0EFD9 solid;
+    margin-left: 7px;
+    margin-right: 7px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.sighting-location{
+    font-size: 18px;
+    font-weight: bold;
+    font-style: normal;
+    color: white;
+    align-items: flex-start;
+    margin: 0;
+    text-align: left;
+}
+
+.sighting-date{
+    font-size: 18px;
+    font-weight: normal;
+    font-style: normal;
+    color: #cfe1c6;
+
+    align-items: center;
+    text-align: left;
+}
+
+.sighting-bottom{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-bottom: 2px solid #E0EFD9;
+    margin-bottom: 5px;
+    padding-bottom: 10px;
+}
+
+.edit-button{
+    font-size: 15px;
+    font-weight: bold;
+    font-style: normal;
+    color: #cfe1c6;
+    text-align: center;
+    border: 3px solid #7fa96c;
+    padding: 2px;
+    background-color : #7fa96c;
+    border-radius: 5px;
+    display: inline-block;
+    width: 120px;
+    height: 35px;
+}

@@ -8,7 +8,7 @@ import "./LifeListContent.css"
 
 export default function LifeList()
 {return(
-        <div>
+        <div className="container-body">
             <Navbar/>
             <div className = "life-list-container">
                 <GoalsList />

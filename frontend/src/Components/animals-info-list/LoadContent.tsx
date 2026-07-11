@@ -43,11 +43,11 @@ type ListProps<T> ={
 //Render each list
 function List<T>({title,items,renderItem}: ListProps<T>) {
     return(
-        <div style={{ marginBottom: "1rem"}}>
-            <h3>{title}</h3>
-            <ul>
+        <div style={{ marginBottom: "1rem"}} className="list">
+            <h3 className={"list-title"}>{title}</h3>
+            <ul className={"animals-list"}>
                 {items.map((item, index) => (
-                    <li key={index}>{renderItem(item)}</li>
+                    <li key={index} className={"list-item"}>{renderItem(item)}</li>
                 ))}
             </ul>
         </div>
@@ -63,7 +63,7 @@ function loadReptiles(): ReactNode{
     const turtles = animalList.filter((item) => item.type === "Turtles")
 
     return (
-        <div>
+        <div className={"lists-container"}>
             <List
                 title = "Chameleons"
                 items = {chameleons}

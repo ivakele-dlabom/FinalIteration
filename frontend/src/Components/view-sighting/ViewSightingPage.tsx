@@ -1,6 +1,7 @@
 import Navbar from "../navBar/NavBar.tsx";
 import SpeciesBlock from "./SpeciesBlock.tsx";
 import SightingsList from "./SightingsList.tsx";
+import "./ViewSightingPage.css"
 
 type Sighting = {
     location: string,
@@ -20,8 +21,10 @@ export default function ViewSightingPage(sightings: Sighting[],species:string)
    return(
        <div className={"sightings-page"}>
            <Navbar />
+          <div className={"sightings-container"}>
            {SpeciesBlock(species)}
            {SightingsList(sightings)}
+          </div>
        </div>
    )
 }

@@ -1,0 +1,99 @@
+{/*Body formatting*/}
+.animal-list-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.container{
+    background: #628553;
+}
+
+.page-heading{
+    text-align: center;
+    font-size: 30px;
+    background-color: #628553;
+    border-bottom: 2px solid #E0EFD9;
+    margin: 1px;
+    padding: 4px;
+}
+
+{/*Species Block*/}
+.species-block{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    position: relative;
+    justify-content: left;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 16px;
+    border-bottom: 1px solid #E0EFD9;
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+    margin-left: 7px;
+    margin-right: 7px;
+
+}
+
+.species-name{
+    font-weight: bold;
+    font-style: italic;
+    color: white;
+}
+
+.species-scientific-name{
+    font-style: italic;
+    color: #E0EFD9;
+
+}
+
+.species-block button{
+    color: #E0EFD9;
+    background-color: #7fa96c;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+    width: 110px;
+    height: 35px;
+}
+
+{/*List Formatting*/}
+.list-title{
+    font-weight: bold;
+    color: white;
+    font-size: 21px;
+    margin-bottom: 10px;
+    border-bottom: 1px #E0EFD9 solid;
+    margin-left: 7px;
+    margin-right: 7px;
+}
+
+.lists-container{
+    display: block;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+    width: 780px;
+    overflow-y: auto;
+    scrollbar-color: #7fa96c #628553;
+    max-height: 500px;
+}
+
+.list{
+    flex: 1;
+    max-width: 900px;
+    display: block;
+    background-color: #57754b;
+    overflow-y: auto;
+}
+
+.animal-list-container{
+    display: flex;
+    flex-direction: row;
+    background-color: #628553;
+    width: 100%;
+    height: 100%;
+}

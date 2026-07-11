@@ -1,13 +1,14 @@
 import AnimalBlock from "./AnimalBlock.tsx";
 import animalIcons from "./AnimalIcons.tsx"
 import "./AnimalsMenu.css"
+import Navbar from "../navBar/NavBar.tsx";
 
 export default function AnimalsMenu() {
 
     return (
-
+    <div className="menu-container">
+        <Navbar />
         <div className="animals-menu">
-
         <h1 className={"page-heading"}>Explore By Animal Type</h1>
            <span className={"mammals-block"}>
                 <img src = {animalIcons.mongoose_icon} className={"mongoose-img"} alt={"mongoose-icon"}/>
@@ -38,5 +39,6 @@ export default function AnimalsMenu() {
                <img src={animalIcons.toad_icon} className={"toad-img"} alt={"toad-icon"}/>
            </span>
         </div>
+    </div>
     )
 };

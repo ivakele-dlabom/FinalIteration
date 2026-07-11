@@ -24,8 +24,9 @@ export default function SpeciesBlock(species:Species) {
         <div className={"species-block"}>
 
             <p className={"species-name"}>{species.name}</p>
-            <p className={"species-scientificName"}>{species.scientificName}</p>
-            <button className = {"view-" + species.name} onClick = {(e) => handleClick(e)}>VIEW ENTRY</button>
+            <p className={"species-scientific-name"}>{species.scientificName}</p>
+            <button className = {"view-button"}
+                    onClick = {(e) => handleClick(e)}>VIEW ENTRY</button>
         </div>
     )
 }

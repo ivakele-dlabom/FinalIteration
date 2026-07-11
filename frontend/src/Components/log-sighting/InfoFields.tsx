@@ -1,4 +1,5 @@
 import Dropdown from './Dropdown';
+import PhotoBlock from "./PhotoBlock.tsx";
 
 export default function InfoFields(){
 
@@ -9,6 +10,7 @@ export default function InfoFields(){
         <Dropdown />
         <h2 className={"photo-title"}>HAVE A PHOTO? UPLOAD HERE</h2>
         {/*<PhotoBlock/>*/}
+        <PhotoBlock/>
     </div>
    )
 }

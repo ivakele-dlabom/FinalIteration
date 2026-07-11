@@ -19,6 +19,8 @@ const tempList: Species[] = [
     {name: "Helmeted Turtle", scientificName: "Pelomedusa subrufa",}
 ]
 
+tempList.sort((a, b) => a.name.localeCompare(b.name));
+
 export default function SpeciesBlock()
 {const[filteredSuggestions, setFilteredSuggestions] = useState<Species[]>([]);
  const[inputValue, setInputValue] = useState('');
@@ -52,12 +54,13 @@ const handleSelect = (value: Species) => {
 }
 
 const displayList = (list:Species[]) =>{
+
      return (
-         <div>
+         <div className={"species-list"}>
              {list.map((item,index) => (
-                 <div key={index}>
-                     <p>{item.name}</p>
-                     <p>{item.scientificName}</p>
+                 <div key={index} className={"species-item"}>
+                     <p className = "species-name">{item.name}</p>
+                     <p className={"species-scientific-name"}>{item.scientificName}</p>
                  </div>
              ))}
          </div>
@@ -65,9 +68,9 @@ const displayList = (list:Species[]) =>{
 }
 
 return (
-    <div>
-      <h2>*SELECT SPECIES</h2>
-        {/*Species*/}
+    <div className = "species-container">
+      <h2 className={"select-species-title"}>*SELECT SPECIES</h2>
+        {/*Species Select*/}
         <form
             onSubmit = {handleSearch}
             className="search-form">
@@ -90,10 +93,13 @@ return (
             </div>
         </form>
         {/*Species List*/}
-        <h2>SPECIES LIST</h2>
+       <div className={"species-list-container"}>
+        <h2 className={"species-list-title"}>SPECIES LIST</h2>
+           <div className={"species-list"}>
         {filteredSuggestions.length > 0  ?
             (displayList(filteredSuggestions)):
-                (displayList(tempList))}
+                (displayList(tempList))}</div>
+       </div>
     </div>
 )
 
