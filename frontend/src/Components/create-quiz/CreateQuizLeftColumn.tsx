@@ -10,13 +10,13 @@ type QuizType="casual" | "challenge";
 //     closingDay:string;
 // }
 
-    export default function details() {
+    export default function CreateQuizLeftColumn() {
         const [title,setTitle]=useState<string>("");
         const [type,setType]=useState<QuizType>("casual");
         const [description,setDescription]=useState<string>("");
         const [openingDay,setOpening]=useState<string>("");
         const [closingDay,setClosing]=useState<string>("");
-        //const [description,setDescription]=useState<string>(""); change to number of questions
+        const [noQuestions,setNoQuestions]=useState<string>("");
 
         function handleChangeTitle(e: React.ChangeEvent<HTMLInputElement>){
             const value=e.target.value;
@@ -37,6 +37,11 @@ type QuizType="casual" | "challenge";
         function handleChangeClosingDay(e: React.ChangeEvent<HTMLInputElement>){
             const value=e.target.value;
             setClosing(value);
+        }
+
+        function handleChangeNoQuestions(e: React.ChangeEvent<HTMLSelectElement>){
+            const value=e.target.value;
+            setNoQuestions(value);
         }
 
 
@@ -81,8 +86,20 @@ type QuizType="casual" | "challenge";
                 <span className="quiz-field-label">
                     Number of Questions
                 </span>
-                <select>
+                <select value={noQuestions} onChange={handleChangeNoQuestions}>
                     {/*select how many questions should be in the quiz*/}
+                    <option value="">
+
+                    </option>
+                    <option value="10">
+                        10
+                    </option>
+                    <option value="15">
+                        15
+                    </option>
+                    <option value="20">
+                        20
+                    </option>
                 </select>
             </label>
             <label className="quiz-field">
