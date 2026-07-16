@@ -1,0 +1,140 @@
+.send-friend-request-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 26, 17, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.send-friend-request-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 3px solid #7a9a72;
+  border-radius: 20px;
+  padding: 44px 32px 32px;
+  box-shadow: 0 25px 60px rgba(15, 26, 17, 0.3);
+  text-align: center;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.send-friend-request-modal__close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: #7a9a72;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, color 0.2s ease;
+}
+
+.send-friend-request-modal__close-btn:hover {
+  color: #6b8a63;
+  transform: scale(1.1);
+}
+
+.send-friend-request-modal__icon-circle {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: #7a9a72;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.send-friend-request-modal__title {
+  margin: 0 0 20px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #161616;
+}
+
+.send-friend-request-modal__subtitle {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #8a8f8b;
+}
+
+.send-friend-request-modal__name {
+  margin: 0 0 28px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #161616;
+}
+
+.send-friend-request-modal__info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  background: #f2f2f2;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+
+.send-friend-request-modal__info-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #7a9a72;
+}
+
+.send-friend-request-modal__info-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #8a8f8b;
+}
+
+.send-friend-request-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.send-friend-request-modal__cancel-btn {
+  flex: 1;
+  background: transparent;
+  color: #161616;
+  border: 1.5px solid #d8d8d8;
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.send-friend-request-modal__cancel-btn:hover {
+  background: #f5f5f5;
+  transform: translateY(-1px);
+}
+
+.send-friend-request-modal__send-btn {
+  flex: 1;
+  background: #7a9a72;
+  color: #ffffff;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.send-friend-request-modal__send-btn:hover {
+  background: #6b8a63;
+  transform: translateY(-1px);
+}

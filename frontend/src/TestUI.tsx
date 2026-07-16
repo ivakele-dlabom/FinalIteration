@@ -1,12 +1,14 @@
-import React from 'react'
 import "./TestUI.css";
-import {ViewOtherUserProfileWrapper} from "./components/view-other-user-profile/ViewOtherUserProfileWrapper.tsx";
+import SendFriendRequestModalWrapper from "./components/send-friend-request-modal/SendFriendRequestWrapper.tsx";
+import ManageChatGroupWrapper from "./components/manage-chat-group/ManageChatGroupWrapper.tsx";
+import EventDetailWrapper from "./components/view-activity/EventDetailsWrapper.tsx";
+import {ViewActivitiesPage} from "./components/view-activities-page/ViewActivitiesPage.tsx";
+
+
+
 
 export const TestUi = () => {
-
     return (
-        <>
-            <ViewOtherUserProfileWrapper/>
-        </>
+        <ViewActivitiesPage/>
     )
 }

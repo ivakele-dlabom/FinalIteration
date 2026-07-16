@@ -1,0 +1,161 @@
+.friend-request-modal__overlay {
+    position: fixed;
+    inset: 0;
+    background: #0F1A1173;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.friend-request-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 3px solid #7a9a72;
+    border-radius: 20px;
+    padding: 44px 32px 32px;
+    box-shadow: 0 25px 60px rgba(15, 26, 17, 0.3);
+    text-align: center;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.friend-request-modal__close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #7a9a72;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, color 0.2s ease;
+}
+
+.friend-request-modal__close-btn:hover {
+    color: #6b8a63;
+    transform: scale(1.1);
+}
+
+.friend-request-modal__avatar-wrap {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 24px;
+}
+
+.friend-request-modal__avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.friend-request-modal__avatar-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #cfe0c8;
+    color: #6b8a63;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+}
+
+.friend-request-modal__name {
+    margin: 0 0 16px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #161616;
+}
+
+.friend-request-modal__subtitle {
+    margin: 0 0 24px;
+    font-size: 1.1rem;
+    color: #8a8f8b;
+}
+
+.friend-request-modal__mutuals {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.friend-request-modal__mutual-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    background-size: cover;
+    background-position: center;
+    background-color: #7a9a72;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-left: -14px;
+}
+
+.friend-request-modal__mutual-avatar:first-child {
+    margin-left: 0;
+}
+
+.friend-request-modal__mutual-count {
+    margin: 0 0 32px;
+    font-size: 1.05rem;
+    color: #8a8f8b;
+}
+
+.friend-request-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.friend-request-modal__decline-btn {
+    flex: 1;
+    background: transparent;
+    color: #161616;
+    border: 1.5px solid #d8d8d8;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.friend-request-modal__decline-btn:hover {
+    background: #f5f5f5;
+    transform: translateY(-1px);
+}
+
+.friend-request-modal__accept-btn {
+    flex: 1;
+    background: #7a9a72;
+    color: #ffffff;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.friend-request-modal__accept-btn:hover {
+    background: #6b8a63;
+    transform: translateY(-1px);
+}
+
