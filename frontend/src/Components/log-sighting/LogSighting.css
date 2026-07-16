@@ -32,7 +32,7 @@
 
 {/*Info Fields*/}
 .info-fields{
-   margin-top:200px;
+   margin-top:140px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -93,15 +93,16 @@
 
 {/*Species List*/}
 .species-container{
-    padding: 10px 15px 15px;
+    padding: 5px 15px 15px;
     float: left;
+    max-height:480px;
 }
 
 .species-list{
     overflow-y: auto;
     scrollbar-color: #7fa96c #628553;
     max-height: 550px;
-    height: 550px;
+    height: 430px;
 }
 
 .info-text{
@@ -154,7 +155,7 @@
     margin: 0;
     text-align: center;
     border-bottom: 2px solid white;
-    padding-bottom: 5px;
+    padding-bottom: 3px;
 }
 
 .select-species-title{
@@ -168,7 +169,8 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    padding-top: 70px;
+    padding-top: 40px;
+    padding-bottom: 10px;
 }
 
 .log-button{
