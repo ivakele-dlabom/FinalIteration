@@ -103,7 +103,10 @@
     scrollbar-color: #7fa96c #628553;
     max-height: 550px;
     height: 430px;
+    cursor: pointer;
 }
+
+
 
 .info-text{
     font-size: 15px;

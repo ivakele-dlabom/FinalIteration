@@ -1,11 +1,23 @@
+.modal-overlay{
+    top:0;
+    left:0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+}
+
+
 .delete-sighting-modal{
     background: white;
     border-radius: 10px;
     width: 480px;
-    height: 250px;
+    height: 300px;
     position: absolute;
     align-self: center;
+    justify-self: center;
     margin: 200px;
+    top: 20px;
 }
 
 .delete-sighting-title{
@@ -20,7 +32,7 @@
 }
 
 {/*Sightings entry info*/}
-.species-entry{
+.modal-species-entry{
     background: #57754b;
     border-radius: 20px;
     width: 360px;
@@ -29,7 +41,7 @@
     margin-top: 20px;
 }
 
-.entry-title{
+.modal-entry-title{
     text-align: center;
     color: white;
     font-size: 20px;
@@ -38,14 +50,14 @@
     margin-right: 5px;
 }
 
-.sighting-location{
+.modal-sighting-location{
     text-align: left;
     color: white;
     font-weight: bold;
     padding-left: 10px;
 }
 
-.sighting-date{
+.modal-sighting-date{
     text-align: left;
     color: #E0EFD9;
     padding-left: 10px;
@@ -53,7 +65,7 @@
 }
 
 {/*Buttons*/}
-.delete-buttons{
+.modal-delete-buttons{
     display: flex;
     flex-direction: row;
     justify-content: right;
@@ -61,7 +73,7 @@
     padding-right: 20px;
 }
 
-.delete-button{
+.modal-delete-button{
     text-align: center;
     font-size: 15px;
     color: #7a0000;
@@ -74,7 +86,7 @@
     margin-right: 15px;
 }
 
-.cancel-button{
+.modal-cancel-button{
     text-align: center;
     font-size: 15px;
     color: #E0EFD9;

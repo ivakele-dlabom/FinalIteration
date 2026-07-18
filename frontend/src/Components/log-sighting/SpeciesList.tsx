@@ -21,6 +21,7 @@ const tempList: Species[] = [
 
 tempList.sort((a, b) => a.name.localeCompare(b.name));
 
+
 export default function SpeciesBlock()
 {const[filteredSuggestions, setFilteredSuggestions] = useState<Species[]>([]);
  const[inputValue, setInputValue] = useState('');
@@ -55,15 +56,19 @@ const handleSelect = (value: Species) => {
 
 const displayList = (list:Species[]) =>{
 
+    const toggleSelected = {}
+
      return (
-         <div className={"species-list"}>
+         <ul className={"species-list"}>
              {list.map((item,index) => (
-                 <div key={index} className={"species-item"}>
+                 <li key={index} className={"species-item"}
+                 onClick={() => toggleSelected}
+                 >
                      <p className = "species-name">{item.name}</p>
                      <p className={"species-scientific-name"}>{item.scientificName}</p>
-                 </div>
+                 </li>
              ))}
-         </div>
+         </ul>
      )
 }
 
