@@ -68,3 +68,12 @@
     padding: 10px 24px;
 
 }
+.update-activity-btn-delete {
+    background-color: #E74C3C;
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 10px 24px;
+    border: none;
+    cursor: pointer;
+    margin-right: auto;
+}

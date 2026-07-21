@@ -1,6 +1,7 @@
 import {useState} from"react";
 import type { FormEvent } from "react";
 import "./UpdateActivity.css"
+import DeleteActivity from "../delete-activity/DeleteActivity.tsx";
 type Activity = {
     name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private"
 }
@@ -12,10 +13,10 @@ export default function UpdateActivity(){
     const[location, setLocation] = useState("");
     const[description, setDescription] = useState("");
     const [visibility, setVisibility] = useState<"public" | "private">("private");
+   const [deleteConfirm, setDeleteConfirm] = useState(false);
 
     function handleSave(e: FormEvent){
         e.preventDefault();
-        //TODO: backend request
         const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility};
         console.log("Updating activity details", activity);
     }
@@ -28,7 +29,21 @@ export default function UpdateActivity(){
         setVisibility("private");
         console.log("Cancelled");
     }
+    function handleDelete(){
+        setDeleteConfirm(true);
+    }
+    function handleDeleteConfirmation(){
+        console.log("Deleting activity:", name);
+        setDeleteConfirm(false);
+    }
+    function handleDeleteCancel(){
+        setDeleteConfirm(false);
+    }
+    const deletePopup=deleteConfirm&&( <DeleteActivity activityName={name} onConfirm={handleDeleteConfirmation} onCancel={handleDeleteCancel}
+    />
+    );
     return(
+        <>
         <form className = "update-activity" onSubmit={handleSave}>
             <h2 className = "update-activity-heading"> Update Activity</h2>
             <div className="update-activity-form">
@@ -65,12 +80,15 @@ export default function UpdateActivity(){
 
             </div>
             <div className="update-activity-buttons">
+                <button type="button" className="update-activity-btn-delete" onClick={handleDelete}>Delete</button>
                 <button className="update-activity-btn-save" type = "submit">Save</button>
                 <button type = "button" className="update-activity-btn-cancel" onClick={handleCancel}>Cancel</button>
 
             </div>
 
         </form>
+            {deletePopup}
+            </>
     )
 
 
