@@ -1,0 +1,87 @@
+.delete-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.delete-popup {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-radius: 8px;
+    padding: 32px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.delete-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.delete-popup h2 {
+    color:#3C502E;
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+.delete-popup-activity-name {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.delete-popup-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.delete-popup-value {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.delete-popup-warning {
+    font-weight: bold;
+    margin-bottom: 24px;
+}
+
+.delete-popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.delete-popup-btn-delete {
+    background-color: #E74C3C;
+    color: #000000;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-popup-btn-back {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
