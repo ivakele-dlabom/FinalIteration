@@ -1,6 +1,7 @@
 import {useState} from"react";
 import type { FormEvent } from "react";
 import "./UpdateActivity.css"
+import Navbar from "../navBar/NavBar.tsx";
 import DeleteActivity from "../delete-activity/DeleteActivity.tsx";
 type Activity = {
     name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private"
@@ -44,6 +45,7 @@ export default function UpdateActivity(){
     );
     return(
         <>
+            <Navbar/>
         <form className = "update-activity" onSubmit={handleSave}>
             <h2 className = "update-activity-heading"> Update Activity</h2>
             <div className="update-activity-form">
@@ -80,9 +82,9 @@ export default function UpdateActivity(){
 
             </div>
             <div className="update-activity-buttons">
-                <button type="button" className="update-activity-btn-delete" onClick={handleDelete}>Delete</button>
-                <button className="update-activity-btn-save" type = "submit">Save</button>
-                <button type = "button" className="update-activity-btn-cancel" onClick={handleCancel}>Cancel</button>
+                <button type="button" className="update-activity-btn-delete" onClick={handleDelete}>DELETE</button>
+                <button className="update-activity-btn-save" type = "submit">SAVE</button>
+                <button type = "button" className="update-activity-btn-cancel" onClick={handleCancel}>CANCEL</button>
 
             </div>
 

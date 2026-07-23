@@ -1,11 +1,13 @@
 import {useState} from"react";
 import type { FormEvent } from "react";
-import "./NewActivity.css"
+import "./CreateActivity.css"
+import Navbar from "../navBar/NavBar.tsx";
+
 type Activity = {
     name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private", createGroup: boolean
 }
 
-export default function NewActivity(){
+export default function CreateActivity(){
     const[name, setName] = useState("");
     const[date, setDate] = useState("");
     const[time, setTime] = useState("");
@@ -32,6 +34,9 @@ export default function NewActivity(){
         console.log("Cancelled");
     }
     return(
+        <>
+
+        <Navbar/>
         <form className = "new-activity" onSubmit={handleSave}>
             <h2 className = "new-activity-heading"> New Activity</h2>
             <div className="new-activity-form">
@@ -51,7 +56,7 @@ export default function NewActivity(){
                 </div>
                 <div className = "new-activity-right">
                     <label className="new-activity-label" >Description</label>
-                    <textarea id = "description" className = "new-activity-textArea" value = {description} onChange={(e) => setDescription(e.target.value)}/>
+                    <textarea id = "description" className = "new-activity-textArea" placeholder="Describe the activity..." value = {description} onChange={(e) => setDescription(e.target.value)}/>
 
                     <label className="new-activity-label" >Who can join?</label>
                     <div className={"new-activity-visibility"}>
@@ -64,8 +69,8 @@ export default function NewActivity(){
                         Private
                     </label>
                     </div>
-                    <div className="new-activity-inviteBtn">
-                        <button type="button" name="inviteToActivity">Invite Friends</button>
+                    <div className="new-activity-invite">
+                        <button type="button" name="inviteToActivity" className="new-activity-inviteBtn">Invite Friends</button>
                     </div>
 
                     <div className ="new-activity-create-chat">
@@ -79,12 +84,13 @@ export default function NewActivity(){
 
             </div>
             <div className="new-activity-buttons">
-                <button className="new-activity-btn-save" type = "submit">Save</button>
-                <button className="new-activity-btn-cancel" onClick={handleCancel} type = "button">Cancel</button>
+                <button className="new-activity-btn-save" type = "submit">SAVE</button>
+                <button className="new-activity-btn-cancel" onClick={handleCancel} type = "button">CANCEL</button>
 
             </div>
 
         </form>
+        </>
         )
 
 
