@@ -1,7 +1,7 @@
 .register-animal-body{
     background-color: #57754B;
     border-radius:5px;
-    max-width: 1500px;
+    max-width: 1100px;
     margin: 40px auto;
 }
 .register-animal-heading{
@@ -64,7 +64,7 @@
 .register-animal-col2 label,
 .register-animal-col3 label,
 .register-animal-col4 label {
-    font-weight: 500;
+    font-weight: bold;
     margin-top: 5px;
 }
 .register-animal-col1 select,
@@ -96,5 +96,6 @@
     display: flex;
     justify-content: flex-end;
     gap: 16px;
+    font-weight: bold;
 
 }
