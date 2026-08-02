@@ -1,6 +1,5 @@
 import {useEffect, useState} from "react";
 
-
 type Badge={
     id:string;
     name:string;

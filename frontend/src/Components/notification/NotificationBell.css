@@ -1,0 +1,68 @@
+.notification-bell-container {
+    position: relative;
+}
+
+.notification-bell-button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: #c0392b;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    padding: 0.1rem 0.4rem;
+    font-weight: 700;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 2rem;
+    right: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    width: 260px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.notification-empty {
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+.notification-item--unread {
+    background: #f0f5eb;
+    font-weight: 700;
+}
+
+.notification-delete-button {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 0.8rem;
+}

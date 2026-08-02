@@ -1,9 +1,9 @@
-type messagePop={
+type MessagePop={
     message:string;
     onClose:()=>void;
 };
 
-export default function PopUpMessage({message,onClose}:messagePop) {
+export default function PopUpMessage({message,onClose}:MessagePop) {
     return(
         <div className="message-container">
             <span>{message}</span>
