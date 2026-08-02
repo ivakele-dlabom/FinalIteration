@@ -1,7 +1,7 @@
 .add-badge-body{
     background-color: #57754B;
     border-radius:5px;
-    max-width: 1500px;
+    max-width: 700px;
     margin: 40px auto;
 }
 .add-badge-heading{
@@ -26,6 +26,11 @@
     padding: 30px 35px;
     text-align: left;
 
+}
+.add-badge-details label{
+    color: #000000;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 .add-badge-input{
     background-color: #FFFFFF;
@@ -54,5 +59,6 @@
     display: flex;
     justify-content: flex-end;
     gap: 16px;
+    font-weight: bold;
 
 }

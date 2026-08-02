@@ -1,6 +1,7 @@
 import {useState} from "react";
 import type {FormEvent} from "react";
 import "./RegisterAnimal.css"
+import Navbar from "../navBar/NavBar.tsx";
 
 type Animal = {group: string; comName: string; sciName: string; size: string; voice: string; food: string; breeding: string; idFeatures: string; habitat:string; genHabits:string; similarSpecies: string; range: string; IUCN:string; photos:File[]; distributionMap:File|null; }
 
@@ -32,6 +33,8 @@ export default function RegisterAnimal(){
     }
 
     return(
+        <>
+        <Navbar/>
         <div className = "register-animal-body">
             <form className = "register-animal-page" onSubmit = {handleSave}>
                 <div className = "register-animal-heading">
@@ -54,14 +57,16 @@ export default function RegisterAnimal(){
 
                         <label>Size:</label>
                         <input id ="size" className="register-animal-input" type="text" value={animalSize} onChange={(e)=> setSize(e.target.value)}/>
-
                         <label>Voice:</label>
                         <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
 
-                        <label>Food:</label>
-                        <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
+
                     </div>
                     <div className="register-animal-col2">
+
+
+                        <label>Food:</label>
+                        <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
                         <label>Breeding:</label>
                         <input id ="breeding" className="register-animal-input" type="text" value={animalBreeding} onChange={(e)=> setBreeding(e.target.value)}/>
 
@@ -71,6 +76,9 @@ export default function RegisterAnimal(){
                         <label>Habitat:</label>
                         <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
 
+
+                    </div>
+                    <div className="register-animal-col3">
                         <label>General Habits:</label>
                         <input id ="general-habits" className="register-animal-input" type="text" value={animalGenHabits} onChange={(e)=> setGenHabits(e.target.value)}/>
 
@@ -79,11 +87,9 @@ export default function RegisterAnimal(){
 
                         <label>Range:</label>
                         <input id ="range" className="register-animal-input" type="text" value={animalRange} onChange={(e)=> setRange(e.target.value)}/>
-                    </div>
-                    <div className="register-animal-col3">
                         <label>IUCN Status: </label>
                         <select name="IUCN" value={animalIUCN} onChange={event => setIUCN(event.target.value)}>
-                            <option value="">Select IUCN...</option>
+                            <option value="">Select Status...</option>
                             <option value="EX">EX</option>
                             <option value="EW">EW</option>
                             <option value="CR">CR</option>
@@ -105,13 +111,13 @@ export default function RegisterAnimal(){
                     </div>
                 </div>
                 <div className="register-animal-buttons">
-                    <button className="register-animal-btn-save" type="submit">Save</button>
-                    <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>Cancel</button>
+                    <button className="register-animal-btn-save" type="submit">SAVE</button>
+                    <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>CANCEL</button>
                 </div>
 
             </form>
         </div>
-
+        </>
     )
 
 

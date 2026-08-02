@@ -1,6 +1,7 @@
 import { useState} from "react";
 import type {FormEvent} from "react";
 import "./AddBadge.css"
+import Navbar from "../navBar/NavBar.tsx";
 
 type Badge={name:string;
 description:string;
@@ -25,6 +26,8 @@ export default function AddBadge(){
     }
 
         return(
+            <>
+            <Navbar/>
             <div className="add-badge-body">
                 <form className="add-badge-page" onSubmit={handleSave}>
 
@@ -33,7 +36,7 @@ export default function AddBadge(){
                 </div>
 
                 <div className="add-badge-details">
-                    <label className="badge-name">Badge Name:</label>
+                    <label className="badge-name-label">Badge Name:</label>
                     <input id ="name" className="add-badge-input" type = "text" value={badgeName} onChange={(e)=> setBadgeName(e.target.value)}/>
 
                     <label className="badge-description">Description:</label>
@@ -44,14 +47,15 @@ export default function AddBadge(){
                     <input id ="photo" className="add-badge-input" type = "file" accept = "image/*" onChange={(e)=> setBadgeImg(e.target.files?.[0]??null)}/>
 
                     <div className="add-badge-buttons">
-                        <button className="add-badge-btn-save" type = "submit">Save</button>
-                        <button className="add-badge-btn-cancel" onClick={handleCancel} type = "button">Cancel</button>
+                        <button className="add-badge-btn-save" type = "submit">SAVE</button>
+                        <button className="add-badge-btn-cancel" onClick={handleCancel} type = "button">CANCEL</button>
 
                     </div>
                 </div>
 
 </form>
             </div>
+                </>
 
         )
 

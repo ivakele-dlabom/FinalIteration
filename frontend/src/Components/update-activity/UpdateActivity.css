@@ -5,6 +5,12 @@
     padding: 10px 14px;
     display:flex;
     flex-direction: column;
+    min-height: 100vh;
+}
+.update-activity-heading {
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 .update-activity-form {
     display: flex;
@@ -52,13 +58,17 @@
     justify-content: flex-end;
     gap: 16px;
     margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
+
 
 .update-activity-btn-save {
     background-color: #3C502E;
     color: #FFFFFF;
     border-radius: 5px;
     padding: 10px 24px;
+    font-weight: bold;
 }
 
 .update-activity-btn-cancel {
@@ -66,5 +76,16 @@
     color: #FFFFFF;
     border-radius: 5px;
     padding: 10px 24px;
+    font-weight: bold;
 
+}
+.update-activity-btn-delete {
+    background-color: #E74C3C;
+    color: #000000;
+    border-radius: 5px;
+    padding: 10px 24px;
+    border: none;
+    cursor: pointer;
+    margin-right: auto;
+    font-weight: bold;
 }
