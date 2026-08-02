@@ -1,0 +1,73 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+}
+
+.start-quiz {
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #333;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    margin: 0 0 1rem 0;
+    color: #1a1a1a;
+}
+
+.tagline {
+    font-size: 0.95rem;
+    color: #333;
+    margin: 0 0 1.5rem 0;
+}
+
+.icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #333;
+    margin: 0 0 1.75rem 0;
+    line-height: 1.4;
+}
+
+.start-quiz-button {
+    background: #3a5230;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.start-quiz-button:hover {
+    background: #2e4126;
+}

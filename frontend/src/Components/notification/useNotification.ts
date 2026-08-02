@@ -44,7 +44,7 @@ export function useNotifications(){
     }
     async function markAsRead(id: string) {
         try {
-            // TODO: replace with real backend url
+            // replace with real backend url
             await fetch(`/api/notifications/${id}/read`, { method: "PATCH" });
             setNotifications((prev) =>
                 prev.map((item) => (item.id === id ? { ...item, read: true } : item))
@@ -60,7 +60,7 @@ export function useNotifications(){
 
     async function deleteNotification(id: string) {
         try {
-            // TODO: replace with real backend url
+            //replace with real backend url
             await fetch(`/api/notifications/${id}`, { method: "DELETE" });
             setNotifications((prev) => prev.filter((item) => item.id !== id));
         } catch (e) {
