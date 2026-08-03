@@ -1,0 +1,95 @@
+.activity-invite {
+    background-color: #57754B;
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 5px;
+}
+
+.activity-invite-body {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 32px;
+}
+
+.activity-invite-heading {
+    color: #FFFFFF;
+    font-weight: normal;
+    margin: 0 0 24px 0;
+}
+
+.activity-invite-form {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.activity-invite-left,
+.activity-invite-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.activity-invite-field {
+    background-color: #FFFFFF;
+    border-radius: 5px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-invite-description {
+    flex: 1;
+}
+
+.activity-invite-label {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #444444;
+}
+
+.activity-invite-value {
+    font-weight: bold;
+    color: #000000;
+}
+
+.activity-invite-checkbox {
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.activity-invite-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.activity-invite-btn-accept {
+    background-color: #3C502E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.activity-invite-btn-decline {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}

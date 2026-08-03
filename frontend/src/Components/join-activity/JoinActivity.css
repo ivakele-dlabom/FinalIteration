@@ -1,0 +1,95 @@
+.join-activity {
+    background-color: #57754B;
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 5px;
+}
+
+.join-activity-body {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 32px;
+}
+
+.join-activity-heading {
+    color: #FFFFFF;
+    font-weight: normal;
+    margin: 0 0 24px 0;
+}
+
+.join-activity-form {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.join-activity-left,
+.join-activity-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.join-activity-field {
+    background-color: #FFFFFF;
+    border-radius: 5px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.join-activity-description {
+    flex: 1;
+}
+
+.join-activity-label {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #444444;
+}
+
+.join-activity-value {
+    font-weight: bold;
+    color: #000000;
+}
+
+.join-activity-checkbox {
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.join-activity-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.join-activity-btn-accept {
+    background-color: #3C502E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.join-activity-btn-decline {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
