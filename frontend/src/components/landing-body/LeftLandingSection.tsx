@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 import {Quizzes} from "./Quizzes.tsx";
 import {IdentificationGoals} from "./IdentificationGoals.tsx";
 import {BadgeProgress} from "./BadgeProgress.tsx";
