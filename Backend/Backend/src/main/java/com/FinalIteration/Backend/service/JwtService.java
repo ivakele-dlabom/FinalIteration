@@ -37,9 +37,21 @@ public class JwtService {
     }
 
     public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
+        return buildToken(extraClaims, userDetails.getUsername());
+    }
+
+    public String generateTokenWithEmail(String email) {
+        return buildToken(new HashMap<>(), email);
+    }
+
+    public String generateTokenWithEmail(Map<String, Object> extraClaims, String email) {
+        return buildToken(extraClaims, email);
+    }
+
+    private String buildToken(Map<String, Object> extraClaims, String subject) {
         return Jwts.builder()
                 .claims(extraClaims)
-                .subject(userDetails.getUsername())
+                .subject(subject)
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + jwtExpiration))
                 .signWith(getSigningKey())
@@ -47,8 +59,16 @@ public class JwtService {
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-        return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
+        final String email = extractUsername(token);
+        // The subject is now the email; compare against the email used to load user
+        return (email.equals(extractEmailFromUserDetails(userDetails))) && !isTokenExpired(token);
+    }
+
+    private String extractEmailFromUserDetails(UserDetails userDetails) {
+        if (userDetails instanceof com.FinalIteration.Backend.model.User user) {
+            return user.getEmail();
+        }
+        return userDetails.getUsername();
     }
 
     private boolean isTokenExpired(String token) {
