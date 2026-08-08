@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.model;
+package com.FinalIteration.Backend.Model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

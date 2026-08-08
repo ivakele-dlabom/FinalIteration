@@ -1,9 +1,9 @@
-package com.FinalIteration.Backend.service;
+package com.FinalIteration.Backend.Service;
 
 import com.FinalIteration.Backend.dto.AuthResponse;
 import com.FinalIteration.Backend.dto.LoginRequest;
 import com.FinalIteration.Backend.dto.RegisterRequest;
-import com.FinalIteration.Backend.model.User;
+import com.FinalIteration.Backend.Model.User;
 import com.FinalIteration.Backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
