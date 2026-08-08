@@ -1,0 +1,55 @@
+.accept-invite-popup-screen {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.accept-invite-popup {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-radius: 8px;
+    padding: 32px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.accept-invite-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.accept-invite-popup h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+   color: #3C502E;
+}
+
+.accept-invite-popup-activity-name {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.accept-invite-popup-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.accept-invite-popup-value {
+    font-weight: bold;
+    font-size: 16px;
+}
