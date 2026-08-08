@@ -1,0 +1,182 @@
+import React, { useState } from "react";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import "./LoginPage.css";
+import {useNavigate} from "react-router-dom";
+import {useUser} from "../../context/UserContext.tsx";
+
+export interface LoginResponseData {
+  token: string,
+  username: string,
+  email: string,
+  userRole: string
+}
+export interface LoginFormData {
+  email: string;
+  password: string;
+  rememberMe: boolean;
+}
+
+export interface LoginPageProps {
+  backgroundUrl: string;
+  onLogin?: (data: LoginFormData) => void;
+  onForgotPassword?: () => void;
+  onSignUpClick?: () => void;
+}
+
+const LoginPage: React.FC<LoginPageProps> = ({
+  backgroundUrl,
+  onForgotPassword,
+  onSignUpClick,
+}) => {
+  const [formData, setFormData] = useState<LoginFormData>({
+    email: "",
+    password: "",
+    rememberMe: false,
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const {user, setUser} = useUser();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const  response = await fetch('http://localhost:8089/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password,
+        }),
+      });
+
+      // sign in successful
+      const data: LoginResponseData = await response.json();
+      const loggedInUser = {
+        email: data.email,
+        username: data.username,
+        userRole: data.userRole
+      }
+      setUser(loggedInUser);
+      localStorage.setItem('token', data.token);
+      navigate("/home")
+
+
+
+
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+  return (
+    <div
+      className="madibaz-login"
+      style={{ backgroundImage: `url(${backgroundUrl})` }}
+    >
+      <div className="madibaz-login__brand">
+        <h1 className="madibaz-login__brand-title">
+
+          <br />
+          Wild
+        </h1>
+        <p className="madibaz-login__brand-tagline">Log in to start exploring</p>
+      </div>
+
+      <main className="madibaz-login__card">
+        <div className="madibaz-login__header">
+          <h2 className="madibaz-login__title">Welcome!</h2>
+          <p className="madibaz-login__subtitle">
+            Please enter your e-mail and password
+          </p>
+        </div>
+
+        <form className="madibaz-login__form" onSubmit={handleSubmit}>
+          <div className="madibaz-login__field">
+            <Mail size={18} className="madibaz-login__field-icon" />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="E-mail"
+              className="madibaz-login__input"
+              value={formData.email}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, email: e.target.value }))
+              }
+              required
+            />
+          </div>
+
+          <div className="madibaz-login__field">
+            <Lock size={18} className="madibaz-login__field-icon" />
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              className="madibaz-login__input madibaz-login__input--with-toggle"
+              value={formData.password}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, password: e.target.value }))
+              }
+              required
+            />
+            <button
+              type="button"
+              className="madibaz-login__toggle-btn"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
+          <div className="madibaz-login__options-row">
+            <label className="madibaz-login__remember">
+              <input
+                id="remember-me"
+                name="remember-me"
+                type="checkbox"
+                checked={formData.rememberMe}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    rememberMe: e.target.checked,
+                  }))
+                }
+              />
+              Remember me
+            </label>
+
+            <button
+              type="button"
+              className="madibaz-login__forgot-link"
+              onClick={onForgotPassword}
+            >
+              Forgot password?
+            </button>
+          </div>
+
+          <button type="submit" className="madibaz-login__submit-btn">
+            Log In
+          </button>
+        </form>
+
+        <p className="madibaz-login__signup-row">
+          Don&apos;t have an account?{" "}
+          <button
+            type="button"
+            className="madibaz-login__signup-link"
+            onClick={onSignUpClick}
+          >
+            Sign up here
+          </button>
+        </p>
+      </main>
+    </div>
+  );
+};
+
+export default LoginPage;
