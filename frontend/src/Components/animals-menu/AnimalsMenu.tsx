@@ -18,7 +18,7 @@ export default function AnimalsMenu() {
                 <img src = {animalIcons.monkey_icon} className={"monkey-img"} alt={"monkey-icon"}/>
            </span>
             <span className={"birds-block"}>
-               <img src = {animalIcons.eagle_icon} className={"eagle-img"} alt={"eagle-icon"}/>
+                <img src = {animalIcons.eagle_icon} className={"eagle-img"} alt={"eagle-icon"}/>
                <img src = {animalIcons.heron_icon} className={"heron-img"} alt={"heron-icon"}/>
                <img src = {animalIcons.owl_icon} className={"owl-img"} alt={"owl-icon"}/>
                 {AnimalBlock("Birds")}

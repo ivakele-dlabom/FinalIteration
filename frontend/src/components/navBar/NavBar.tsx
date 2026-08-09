@@ -1,15 +1,15 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Search, MessageSquareText, Bell, UserCircle } from "lucide-react";
 import SubNav from "./SubNav.tsx";
+import SearchBar from "../search-bar/SearchBar.tsx";
+
+const tempList = [
+    { name: "Cape Weaver",scientificName:  "Ploceus capensis"},
+    {name: "Southern Masked Weaver", scientificName: "Ploceus velatus"},
+    {name: "Spectacled Weaver", scientificName: "Ploceus ocularis"},
+    {name: "test", scientificName: "test"}]
 
 export default function Navbar() {
-  const [query, setQuery] = useState("");
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: wire up search logic
-    console.log("searching for:", query);
-
-  };
 
   return (
       <div className={"flex-row gap-2"}>
@@ -21,27 +21,7 @@ export default function Navbar() {
         </span>
 
             {/* Search */}
-            <form
-                onSubmit={handleSearch}
-                className="flex-1 max-w-md hidden sm:block"
-            >
-              <div className="flex items-center gap-3 rounded-full bg-white px-5 py-2.5 shadow-sm">
-                <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search for animal..."
-                    className="w-full bg-transparent text-neutral-700 placeholder:text-neutral-400 outline-none text-sm"
-                />
-                <button
-                    type="submit"
-                    aria-label="Search"
-                    className="shrink-0 text-neutral-700 hover:text-neutral-900"
-                >
-                  <Search className="h-5 w-5" />
-                </button>
-              </div>
-            </form>
+              <SearchBar suggestions={tempList} />
 
             {/* Icons */}
             <div className="flex items-center gap-5 shrink-0 text-neutral-800">

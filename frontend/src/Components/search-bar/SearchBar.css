@@ -25,6 +25,7 @@ body {
   width: 100%;
    display: flex;
    align-items: center;
+    justify-content: center;
     gap: 12px;
     border-radius: 20px;
     background-color: white;
@@ -50,20 +51,13 @@ body {
     gap: 20px;
     position: absolute;
     color: white;
-    padding-inline: 20px;
-    padding-block: 20px;
     --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-    top: 4%;
-    left: 36%;
     background-color: #fff;
-    border-top: none;
-    border-radius: 0 0 5px 5px;
+    border-radius: 5px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    list-style: none;
-    padding: 0;
-    margin: 0;
     z-index: 1000;
-    width: 28%;
+    width: 290px;
+    margin-top: 200px;
 }
 
 .suggestion-item {
@@ -72,6 +66,10 @@ body {
     --text-sm: inherit;
     font-size: 14px;
     border-bottom: 2px solid var(--color-neutral-700);
+}
+
+.suggestion-item:hover {
+    cursor: pointer;
 }
 
 .suggestion-name{

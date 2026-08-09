@@ -1,0 +1,212 @@
+{/*Species info page container*/}
+.species-info-page{
+    background-color: #628553;
+    width: 100%;
+    height: 730px;
+    min-height: 100%;
+    overflow-y: auto;
+    scrollbar-color: #7fa96c #628553;
+}
+
+.species-info-container{
+    display: flex;
+    flex-direction: row;
+}
+
+{/*Left species info page*/}
+.left-species-info-body{
+padding-left: 5px;
+padding-right: 10px;
+margin-right: 10px;
+
+min-width: 350px;
+    max-width: 400px;
+}
+
+.species-info-block{
+    border-bottom: 2px solid white;
+    text-align: left;
+}
+
+.species-page-title{
+    font-size: 20px;
+    font-weight: bold;
+    font-style: normal;
+    border-bottom: 2px solid white;
+    text-decoration-color: white;
+    color: white;
+    white-space: nowrap;
+}
+
+.species-information-title{
+    font-size: 20px;
+    font-weight: bold;
+    font-style: normal;
+    border-bottom: 2px solid white;
+    text-decoration-color: white;
+    color: white;
+    white-space: nowrap;
+}
+
+.species-info-title{
+  font-size: 15px;
+  font-weight: bold;
+    color: white;
+}
+
+.species-info-content{
+    font-weight : normal;
+    color: #E0EFD9
+}
+
+.previous-species-button{
+    color: #E0EFD9;
+    background-color: #7fa96c;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    width: 200px;
+    height: 35px;
+}
+
+{/*Middle species info page*/}
+.middle-species-info-body{
+    height:200px;
+    min-width: 250px;
+    max-width: 500px;
+    text-align: left;
+}
+
+.species-log-sighting-container{
+    background: #57754b;
+    border-radius: 5px;
+    padding-bottom: 10px;
+    margin-top: 5px;
+    justify-self: center;
+    width: 450px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.species-log-title{
+    font-size: 20px;
+    font-weight: bold;
+    font-style: normal;
+    border-bottom: 2px solid white;
+    text-decoration-color: white;
+    color: white;
+    white-space: nowrap;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.general-info-block{
+    border-bottom: 2px solid white;
+    border-top: 2px solid white;
+    margin-top: 5px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.identifying-features-block{
+    border-bottom: 2px solid white;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.habitat-block{
+    border-bottom: 2px solid white;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.general-habits-info{
+    border-bottom: 2px solid white;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.similar-species-block{
+    display: flex;
+    flex-direction: row;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid white;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.similar-species-title{
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    padding-right: 5px;
+}
+
+.similar-species-item{
+    font-size: 15px;
+    font-weight : normal;
+    color: #E0EFD9;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.species-page-log-button{
+    color: #E0EFD9;
+    background-color: #7fa96c;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    width: 200px;
+    height: 35px;
+}
+
+{/*Right Species Info Page*/}
+.right-species-info-body{
+    align-items: center;
+    padding-right: 5px;
+    padding-left: 10px;
+    margin-left: 10px;
+
+    min-width: 350px;
+    max-width: 400px;
+}
+
+.distribution-title{
+    font-size: 20px;
+    font-weight: bold;
+    font-style: normal;
+    border-bottom: 2px solid white;
+    text-decoration-color: white;
+    color: white;
+    white-space: nowrap;
+}
+
+.range-title{
+    font-size: 20px;
+    font-weight: bold;
+    font-style: normal;
+    border-bottom: 2px solid white;
+    text-decoration-color: white;
+    color: white;
+    white-space: nowrap;
+}
+
+.range-info-content{
+    font-size: 15px;
+    font-weight : normal;
+    color: #E0EFD9;
+    text-align: left;
+}
+
+.next-species-button{
+    color: #E0EFD9;
+    background-color: #7fa96c;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    width: 200px;
+    height: 35px;
+}
+
