@@ -1,5 +1,5 @@
-package com.FinalIteration.Backend.Service;
-
+package com.FinalIteration.Backend.service;
+import com.FinalIteration.Backend.repository.UserRepository;
 import com.FinalIteration.Backend.dto.AuthResponse;
 import com.FinalIteration.Backend.dto.LoginRequest;
 import com.FinalIteration.Backend.dto.RegisterRequest;
@@ -17,7 +17,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final JwtService jwtService;
+    private final com.FinalIteration.Backend.Service.JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
     public AuthResponse register(RegisterRequest request) {

@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.Service;
+package com.FinalIteration.Backend.service;
 
 import com.FinalIteration.Backend.Model.LifeList;
 import com.FinalIteration.Backend.Model.LifeListEntry;
@@ -23,6 +23,6 @@ public class LifeListService {
     public List<LifeListEntry> getAllLifeListEntries(User user)
     {LifeList lifeList = getLifeListByUserID(user);
 
-
+    return null;
     }
 }
