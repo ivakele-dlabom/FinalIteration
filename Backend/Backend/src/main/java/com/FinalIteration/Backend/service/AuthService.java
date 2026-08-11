@@ -1,15 +1,17 @@
 package com.FinalIteration.Backend.Service;
 
-import com.FinalIteration.Backend.dto.AuthResponse;
-import com.FinalIteration.Backend.dto.LoginRequest;
-import com.FinalIteration.Backend.dto.RegisterRequest;
-import com.FinalIteration.Backend.Model.User;
-import com.FinalIteration.Backend.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.FinalIteration.Backend.Model.User;
+import com.FinalIteration.Backend.Repository.UserRepository;
+import com.FinalIteration.Backend.dto.AuthResponse;
+import com.FinalIteration.Backend.dto.LoginRequest;
+import com.FinalIteration.Backend.dto.RegisterRequest;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -33,7 +35,7 @@ public class AuthService {
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .userPassword(passwordEncoder.encode(request.getPassword()))
-                .userRole(request.getUserRole() != null ? request.getUserRole() : "USER")
+                .userRole("USER")
                 .build();
 
         userRepository.save(user);
