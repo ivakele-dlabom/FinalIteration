@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.Repository;
+package com.FinalIteration.Backend.repository;
 
 import com.FinalIteration.Backend.Model.User;
 import org.springframework.data.jpa.repository.JpaRepository;

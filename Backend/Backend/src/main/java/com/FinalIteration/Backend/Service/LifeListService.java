@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.Service;
+package com.FinalIteration.Backend.service;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,8 +21,15 @@ public class LifeListService {
     }
 
     //Get all life list entries for given life list
+<<<<<<< HEAD
     public List<LifeListEntry> getAllLifeListEntries(User user) {
         LifeList lifeList = getLifeListByUserID(user);
         return new ArrayList<>();
+=======
+    public List<LifeListEntry> getAllLifeListEntries(User user)
+    {LifeList lifeList = getLifeListByUserID(user);
+
+    return null;
+>>>>>>> a8177f52aa18fbbe898ba066fbe7f1bd55afbda1
     }
 }

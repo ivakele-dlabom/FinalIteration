@@ -1,9 +1,9 @@
-package com.FinalIteration.Backend.Controller;
+package com.FinalIteration.Backend.controller;
 
 import com.FinalIteration.Backend.dto.AuthResponse;
 import com.FinalIteration.Backend.dto.LoginRequest;
 import com.FinalIteration.Backend.dto.RegisterRequest;
-import com.FinalIteration.Backend.Service.AuthService;
+import com.FinalIteration.Backend.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
