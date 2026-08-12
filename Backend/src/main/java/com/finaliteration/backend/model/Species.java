@@ -19,9 +19,11 @@ public class Species {
     @Column(name = "speciesID")
     private Integer speciesId;
 
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @Getter
     @JoinColumn(name = "animalID", nullable = false)
-    private AnimalGroup animalID;
+    private AnimalGroup animalGroup;
 
     @Column (name = "scientificName", nullable = false, length = 50)
     @Getter @Setter
@@ -35,6 +37,8 @@ public class Species {
     @Getter @Setter
     private String iUCNStatus;
 
+    @Lob
+    @Basic(fetch = FetchType.LAZY)
     @Column (name = "rangeMap", nullable = false)
     @Getter @Setter
     private byte[] rangeMap;
