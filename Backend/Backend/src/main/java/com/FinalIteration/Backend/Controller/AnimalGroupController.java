@@ -1,7 +1,7 @@
-package com.FinalIteration.Backend.Controller;
+package com.finaliteration.backend.controller;
 
-import com.FinalIteration.Backend.Model.AnimalGroup;
-import com.FinalIteration.Backend.Service.AnimalGroupService;
+import com.finaliteration.backend.model.AnimalGroup;
+import com.finaliteration.backend.service.AnimalGroupService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,11 +23,11 @@ public class AnimalGroupController {
     public List<AnimalGroup> getAllAnimalGroups()
     {return animalGroupService.getAllAnimalGroups();}
 
-    @GetMapping
-    public AnimalGroup getAnimalGroupByID(Integer id)
+    @GetMapping("/{id}")
+    public AnimalGroup getAnimalGroupByID(@PathVariable Integer id)
     {return animalGroupService.findById(id);}
 
-    @GetMapping
-    public AnimalGroup getAnimalGroupByName(String name)
+    @GetMapping("/name/{name}")
+    public AnimalGroup getAnimalGroupByName(@PathVariable String name)
     {return animalGroupService.findByName(name);}
 }

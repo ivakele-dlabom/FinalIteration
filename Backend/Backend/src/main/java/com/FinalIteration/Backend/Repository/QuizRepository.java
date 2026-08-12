@@ -1,7 +1,7 @@
-package com.FinalIteration.Backend.Repository;
+package com.finaliteration.backend.repository;
 
-import com.FinalIteration.Backend.Model.Quiz;
-import com.FinalIteration.Backend.Model.QuizType;
+import com.finaliteration.backend.model.Quiz;
+import com.finaliteration.backend.model.QuizType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

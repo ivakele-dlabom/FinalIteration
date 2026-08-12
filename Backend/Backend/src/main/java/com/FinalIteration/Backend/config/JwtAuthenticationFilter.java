@@ -1,6 +1,6 @@
-package com.FinalIteration.Backend.config;
+package com.finaliteration.backend.config;
 
-import com.FinalIteration.Backend.Service.JwtService;
+import com.finaliteration.backend.service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

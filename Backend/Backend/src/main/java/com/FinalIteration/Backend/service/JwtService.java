@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.Service;
+package com.finaliteration.backend.service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -65,7 +65,7 @@ public class JwtService {
     }
 
     private String extractEmailFromUserDetails(UserDetails userDetails) {
-        if (userDetails instanceof com.FinalIteration.Backend.Model.User user) {
+        if (userDetails instanceof com.finaliteration.backend.model.User user) {
             return user.getEmail();
         }
         return userDetails.getUsername();

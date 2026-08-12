@@ -1,6 +1,6 @@
-package com.FinalIteration.Backend.Repository;
+package com.finaliteration.backend.repository;
 
-import com.FinalIteration.Backend.Model.Species;
+import com.finaliteration.backend.model.Species;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

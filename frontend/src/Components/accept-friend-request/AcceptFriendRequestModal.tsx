@@ -55,14 +55,14 @@ const AcceptFriendRequestModal: React.FC<AcceptFriendRequestModalProps> = ({
         <div className="friend-request-modal__avatar-wrap">
           <img src={avatarUrl} alt={name} className="friend-request-modal__avatar" />
           <div className="friend-request-modal__avatar-badge">
-            <UserPlus size={16} />
+            <UserPlus size={20} />
           </div>
         </div>
 
         <h2 id="friend-request-name" className="friend-request-modal__name">
           {name}
         </h2>
-        <p className="friend-request-modal__subtitle">Sent you a friend request</p>
+        <p className="friend-request-modal__subtitle mx-auto">Sent you a friend request</p>
 
         <div className="friend-request-modal__mutuals">
           {mutualAcceptFriends.map((friend) => (

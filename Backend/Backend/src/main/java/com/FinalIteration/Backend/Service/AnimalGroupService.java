@@ -1,7 +1,7 @@
-package com.FinalIteration.Backend.Service;
+package com.finaliteration.backend.service;
 
-import com.FinalIteration.Backend.Repository.AnimalGroupRepository;
-import com.FinalIteration.Backend.Model.AnimalGroup;
+import com.finaliteration.backend.repository.AnimalGroupRepository;
+import com.finaliteration.backend.model.AnimalGroup;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

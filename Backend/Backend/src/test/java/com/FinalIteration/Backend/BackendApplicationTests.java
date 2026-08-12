@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend;
+package com.finaliteration.backend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

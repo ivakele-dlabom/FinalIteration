@@ -79,14 +79,14 @@ const SignUpPage: React.FC<SignUpPageProps> = ({
           <br />
           Wild
         </h1>
-        <p className="signup-page__brand-tagline">Signup to start exploring</p>
+        <p className="signup-page__brand-tagline font-bold"> Signup to start exploring</p>
       </div>
 
       <div className="signup-page__card">
         <h2 className="signup-page__title">Welcome to MadibazWild!</h2>
         <p className="signup-page__subtitle">Please enter your details below</p>
 
-        <form className="signup-page__form" onSubmit={handleSubmit}>
+        <form className="signup-page__form mx-auto" onSubmit={handleSubmit}>
           <div className="signup-page__field">
             <User size={20} className="signup-page__field-icon" />
             <input

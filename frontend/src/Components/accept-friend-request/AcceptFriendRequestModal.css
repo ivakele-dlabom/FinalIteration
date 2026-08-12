@@ -80,7 +80,7 @@
 }
 
 .friend-request-modal__subtitle {
-    margin: 0 0 24px;
+    margin: 0 auto 1rem auto;
     font-size: 1.1rem;
     color: #8a8f8b;
 }
@@ -113,7 +113,7 @@
 }
 
 .friend-request-modal__mutual-count {
-    margin: 0 0 32px;
+    margin: 0 auto 2rem auto;
     font-size: 1.05rem;
     color: #8a8f8b;
 }

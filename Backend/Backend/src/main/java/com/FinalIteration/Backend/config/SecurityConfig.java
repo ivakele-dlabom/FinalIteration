@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.config;
+package com.finaliteration.backend.config;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;

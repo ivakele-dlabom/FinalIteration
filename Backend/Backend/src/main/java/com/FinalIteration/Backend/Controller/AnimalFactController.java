@@ -1,8 +1,8 @@
-package com.FinalIteration.Backend.Controller;
+package com.finaliteration.backend.controller;
 
-import com.FinalIteration.Backend.Model.AnimalFact;
-import com.FinalIteration.Backend.Service.AnimalFactService;
-import com.FinalIteration.Backend.Model.Species;
+import com.finaliteration.backend.model.AnimalFact;
+import com.finaliteration.backend.service.AnimalFactService;
+import com.finaliteration.backend.model.Species;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

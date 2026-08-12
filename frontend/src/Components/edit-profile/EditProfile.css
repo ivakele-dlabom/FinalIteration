@@ -1,6 +1,6 @@
 .edit-profile {
-    width: 100%;
-    margin: 0 auto;
+    width: 70%;
+    margin: 3.5rem auto 0 auto;
     overflow: hidden;
     background: #2b4530;
     color: #f4f7f2;
@@ -111,7 +111,6 @@
     flex: 1;
     resize: vertical;
     background: transparent;
-    border: none;
     color: rgba(244, 247, 242, 0.72);
     font-size: 0.9rem;
     line-height: 1.5;

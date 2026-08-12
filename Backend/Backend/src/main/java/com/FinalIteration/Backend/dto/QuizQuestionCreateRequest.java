@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.dto;
+package com.finaliteration.backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,9 +1,9 @@
-package com.FinalIteration.Backend.Controller;
+package com.finaliteration.backend.controller;
 
-import com.FinalIteration.Backend.Model.QuizType;
-import com.FinalIteration.Backend.Service.QuizService;
-import com.FinalIteration.Backend.dto.*;
-import com.FinalIteration.Backend.exception.InvalidQuizDataException;
+import com.finaliteration.backend.model.QuizType;
+import com.finaliteration.backend.service.QuizService;
+import com.finaliteration.backend.dto.*;
+import com.finaliteration.backend.exception.InvalidQuizDataException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,6 +1,6 @@
-package com.FinalIteration.Backend.service;
+package com.finaliteration.backend.service;
 
-import com.FinalIteration.Backend.repository.UserRepository;
+import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

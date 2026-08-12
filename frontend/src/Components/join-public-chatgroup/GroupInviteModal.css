@@ -1,0 +1,241 @@
+.group-invite-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 26, 17, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.group-invite-modal {
+  --nature-green: #89a873;
+  --nature-green-light: #e5ece0;
+  --nature-green-dark: #5d7c49;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --icon-color: #759062;
+  --border-soft: #d1d5db;
+
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 48px 24px 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.group-invite-modal__close-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: var(--icon-color);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.group-invite-modal__close-btn:hover {
+  color: var(--nature-green-dark);
+}
+
+/* ---------- Header ---------- */
+
+.group-invite-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.group-invite-modal__icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 18px;
+  background-color: #e5e7eb;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-invite-modal__icon-fallback {
+  color: var(--icon-color);
+}
+
+.group-invite-modal__name {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.group-invite-modal__visibility {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.group-invite-modal__visibility svg {
+  color: #6366f1;
+}
+
+/* ---------- Description ---------- */
+
+.group-invite-modal__description {
+  margin: 0 0 32px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+/* ---------- Stats ---------- */
+
+.group-invite-modal__stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding: 0 8px;
+}
+
+.group-invite-modal__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.group-invite-modal__stat-icon {
+  color: var(--icon-color);
+  margin-bottom: 2px;
+}
+
+.group-invite-modal__stat-value {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #111827;
+}
+
+.group-invite-modal__stat-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* ---------- Features ---------- */
+
+.group-invite-modal__features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.group-invite-modal__feature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.group-invite-modal__feature-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--nature-green-light);
+  color: var(--icon-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.group-invite-modal__feature-title {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.group-invite-modal__feature-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+/* ---------- Actions ---------- */
+
+.group-invite-modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.group-invite-modal__join-btn {
+  width: 100%;
+  background: var(--nature-green);
+  color: #ffffff;
+  border: none;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.group-invite-modal__join-btn:hover {
+  background: var(--nature-green-dark);
+}
+
+.group-invite-modal__cancel-btn {
+  width: 100%;
+  background: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.group-invite-modal__cancel-btn:hover {
+  background: #f9fafb;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 420px) {
+  .group-invite-modal {
+    padding: 44px 18px 18px;
+  }
+
+  .group-invite-modal__icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .group-invite-modal__name {
+    font-size: 1.3rem;
+  }
+}

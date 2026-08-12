@@ -46,7 +46,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
     return (
         <>
             <Navbar/>
-    <div className="view-profile">
+    <div className="view-profile w-3/4 mx-auto rounded-md">
         <div
             className="view-profile__cover"
             style={{ backgroundImage: `url(${coverUrl})` }}

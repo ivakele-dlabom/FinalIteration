@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.Model;
+package com.finaliteration.backend.model;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -16,7 +16,7 @@ public class Species {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column
+    @Column(name = "speciesID")
     private Integer speciesId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

@@ -48,7 +48,7 @@ const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
                     {title}
                 </h2>
 
-                <p className="delete-profile-modal__description">{description}</p>
+                <p className="delete-profile-modal__description text-black font-bold">{description}</p>
 
                 <label className="delete-profile-modal__checkbox-row">
                     <input
@@ -57,7 +57,7 @@ const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
                         checked={understood}
                         onChange={(e) => setUnderstood(e.target.checked)}
                     />
-                    <span>I understand that this action is permanent.</span>
+                    <span className={"font-bold"}>I understand that this action is permanent.</span>
                 </label>
 
                 <div className="delete-profile-modal__footer">

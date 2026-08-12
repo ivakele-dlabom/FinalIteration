@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.exception;
+package com.finaliteration.backend.exception;
 
 public class ForbiddenActionException extends RuntimeException {
     public ForbiddenActionException(String message) {

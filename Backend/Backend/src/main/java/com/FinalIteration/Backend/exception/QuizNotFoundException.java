@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.exception;
+package com.finaliteration.backend.exception;
 
 public class QuizNotFoundException extends RuntimeException {
     public QuizNotFoundException(String message) {

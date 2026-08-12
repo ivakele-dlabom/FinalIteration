@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Camera, Pencil } from "lucide-react";
 import "./EditProfile.css";
+import { useUser } from "../../context/UserContext";
 
 export interface EditProfileFormData {
     fullName: string;
@@ -30,19 +31,19 @@ const EditProfile: React.FC<EditProfileProps> = ({
                                                  }) => {
     const [formData, setFormData] = useState<EditProfileFormData>(initialData);
 
+    const {user} = useUser();
     const handleChange = (field: keyof EditProfileFormData) => (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
         setFormData((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
-    // TODO: backend request
     const handleSave = () => {
         onSave?.(formData);
     };
 
     return (
-        <div className="edit-profile">
+        <div className="edit-profile rounded-md">
             <div
                 className="edit-profile__cover"
                 style={{ backgroundImage: `url(${coverUrl})` }}
@@ -74,7 +75,7 @@ const EditProfile: React.FC<EditProfileProps> = ({
             <div className="edit-profile__body">
                 <div className="edit-profile__bio-row">
           <textarea
-              className="edit-profile__bio"
+              className="edit-profile__bio rounded-md border border-[#F4F7F259]"
               value={formData.bio}
               onChange={handleChange("bio")}
               rows={3}

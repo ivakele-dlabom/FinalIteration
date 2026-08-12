@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.Service;
+package com.finaliteration.backend.service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -10,23 +10,23 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
-import com.FinalIteration.Backend.Model.Quiz;
-import com.FinalIteration.Backend.Model.QuizAttempt;
-import com.FinalIteration.Backend.Model.QuizQuestion;
-import com.FinalIteration.Backend.Model.QuizType;
-import com.FinalIteration.Backend.Model.User;
-import com.FinalIteration.Backend.Repository.QuizAttemptRepository;
-import com.FinalIteration.Backend.Repository.QuizQuestionRepository;
-import com.FinalIteration.Backend.Repository.QuizRepository;
-import com.FinalIteration.Backend.dto.QuizCreateRequest;
-import com.FinalIteration.Backend.dto.QuizQuestionCreateRequest;
-import com.FinalIteration.Backend.dto.QuizQuestionResponse;
-import com.FinalIteration.Backend.dto.QuizResponse;
-import com.FinalIteration.Backend.dto.QuizSubmissionRequest;
-import com.FinalIteration.Backend.dto.QuizSubmissionResponse;
-import com.FinalIteration.Backend.exception.ForbiddenActionException;
-import com.FinalIteration.Backend.exception.InvalidQuizDataException;
-import com.FinalIteration.Backend.exception.QuizNotFoundException;
+import com.finaliteration.backend.model.Quiz;
+import com.finaliteration.backend.model.QuizAttempt;
+import com.finaliteration.backend.model.QuizQuestion;
+import com.finaliteration.backend.model.QuizType;
+import com.finaliteration.backend.model.User;
+import com.finaliteration.backend.repository.QuizAttemptRepository;
+import com.finaliteration.backend.repository.QuizQuestionRepository;
+import com.finaliteration.backend.repository.QuizRepository;
+import com.finaliteration.backend.dto.QuizCreateRequest;
+import com.finaliteration.backend.dto.QuizQuestionCreateRequest;
+import com.finaliteration.backend.dto.QuizQuestionResponse;
+import com.finaliteration.backend.dto.QuizResponse;
+import com.finaliteration.backend.dto.QuizSubmissionRequest;
+import com.finaliteration.backend.dto.QuizSubmissionResponse;
+import com.finaliteration.backend.exception.ForbiddenActionException;
+import com.finaliteration.backend.exception.InvalidQuizDataException;
+import com.finaliteration.backend.exception.QuizNotFoundException;
 
 import lombok.RequiredArgsConstructor;
 

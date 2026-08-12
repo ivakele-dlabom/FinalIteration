@@ -44,7 +44,7 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                                                  }) => {
     return (
         <>
-            <div className="view-profile">
+            <div className="view-profile rounded-2xl">
                 <div
                     className="view-profile__cover"
                     style={{ backgroundImage: `url(${coverUrl})` }}

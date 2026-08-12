@@ -1,38 +1,84 @@
-import  {useState} from 'react'
+import {useState} from 'react'
 import AcceptFriendRequestModal, {type MutualFriend} from "./AcceptFriendRequestModal.tsx";
 
-export const AcceptFriendRequestModalWrapper = () => {
-    const mutualFriends: MutualFriend[] = [
-        { id: "1", avatarUrl: "/avatars/friend1.jpg" },
-        { id: "2", initial: "I", color: "#1a9e9e" },
-        { id: "3", initial: "B", color: "#9c3fa8" },
-        { id: "4", avatarUrl: "/avatars/friend4.jpg" },
-        { id: "5", initial: "S", color: "#b7cba6" },
-    ];
- const [isOpen, setIsOpen] = useState(true);
+export interface FriendRequestData {
+    requestId: number;
+    senderUsername: string;
+    senderEmail: string;
+    avatarUrl?: string;
+}
 
- const handleOnAccept = () => {
-     // TODO: make the connection in backend
- }
+interface AcceptFriendRequestModalWrapperProps {
+    friendRequest: FriendRequestData;
+    mutualFriends?: MutualFriend[];
+    mutualFriendsCount?: number;
+    onResolved?: () => void;
+}
 
+export const AcceptFriendRequestModalWrapper = ({
+    friendRequest,
+    mutualFriends = [],
+    mutualFriendsCount = 0,
+    onResolved,
+}: AcceptFriendRequestModalWrapperProps) => {
+    const [isOpen, setIsOpen] = useState(true);
 
- const handleOnDecline = () => {
-     setIsOpen(false);
-     // TODO: Remove from the notification
+    const handleOnAccept = async () => {
+        try {
+            const token = localStorage.getItem('token');
+            const response = await fetch(`http://localhost:8089/api/friends/accept/${friendRequest.requestId}`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
+            });
 
+            if (response.ok) {
+                setIsOpen(false);
+                onResolved?.();
+            } else {
+                console.error("Failed to accept friend request");
+            }
+        } catch (error) {
+            console.error("Error accepting friend request:", error);
+        }
+    }
 
- }
+    const handleOnDecline = async () => {
+        try {
+            const token = localStorage.getItem('token');
+            const response = await fetch(`http://localhost:8089/api/friends/decline/${friendRequest.requestId}`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
+            });
 
-  return (
-    <AcceptFriendRequestModal
-      isOpen={isOpen}
-      name="Ivakele Dlabom"
-      avatarUrl="/avatars/ivakele.jpg"
-      mutualAcceptFriends={mutualFriends}
-      mutualAcceptFriendsCount={5}
-      onClose={() => setIsOpen(false)}
-      onDecline={handleOnDecline}
-      onAccept={handleOnAccept}
-    />
-  )
+            if (response.ok) {
+                setIsOpen(false);
+                onResolved?.();
+            } else {
+                console.error("Failed to decline friend request");
+            }
+        } catch (error) {
+            console.error("Error declining friend request:", error);
+        }
+    }
+
+    const handleClose = () => {
+        setIsOpen(false);
+    }
+
+    return (
+        <AcceptFriendRequestModal
+            isOpen={isOpen}
+            name={friendRequest.senderUsername}
+            avatarUrl={friendRequest.avatarUrl ?? "/avatars/default.jpg"}
+            mutualAcceptFriends={mutualFriends}
+            mutualAcceptFriendsCount={mutualFriendsCount}
+            onClose={handleClose}
+            onDecline={handleOnDecline}
+            onAccept={handleOnAccept}
+        />
+    )
 }

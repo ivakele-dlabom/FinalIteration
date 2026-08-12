@@ -1,4 +1,4 @@
-package com.FinalIteration.Backend.exception;
+package com.finaliteration.backend.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

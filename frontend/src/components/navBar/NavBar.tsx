@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { Search, MessageSquareText, Bell, UserCircle } from "lucide-react";
+import { MessageSquareText, Bell, UserCircle } from "lucide-react";
 import SubNav from "./SubNav.tsx";
 import SearchBar from "../search-bar/SearchBar.tsx";
 

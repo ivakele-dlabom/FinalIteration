@@ -1,28 +1,15 @@
-<<<<<<< HEAD
-package com.FinalIteration.Backend.Service;
+package com.finaliteration.backend.service;
 
-=======
-package com.FinalIteration.Backend.service;
-import com.FinalIteration.Backend.repository.UserRepository;
-import com.FinalIteration.Backend.dto.AuthResponse;
-import com.FinalIteration.Backend.dto.LoginRequest;
-import com.FinalIteration.Backend.dto.RegisterRequest;
-import com.FinalIteration.Backend.Model.User;
-import com.FinalIteration.Backend.repository.UserRepository;
+import com.finaliteration.backend.dto.AuthResponse;
+import com.finaliteration.backend.dto.LoginRequest;
+import com.finaliteration.backend.dto.RegisterRequest;
+import com.finaliteration.backend.model.User;
+import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
->>>>>>> a8177f52aa18fbbe898ba066fbe7f1bd55afbda1
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import com.FinalIteration.Backend.Model.User;
-import com.FinalIteration.Backend.Repository.UserRepository;
-import com.FinalIteration.Backend.dto.AuthResponse;
-import com.FinalIteration.Backend.dto.LoginRequest;
-import com.FinalIteration.Backend.dto.RegisterRequest;
-
-import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -30,7 +17,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final com.FinalIteration.Backend.Service.JwtService jwtService;
+    private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
     public AuthResponse register(RegisterRequest request) {
