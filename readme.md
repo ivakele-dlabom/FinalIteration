@@ -2,6 +2,21 @@
 
 animal api: https://api-ninjas.com/api/animals
 
+# To Do before the formal Review
+## We should try to have these finished by this Tuesday to allow time to test the UI.
+## FSSB updates
+- Update flow of events for use cases and respond to any feedback (update Ui, missing database content etc.)
+- Update landing page to add a navigation for new identification goals (Update frontend too)
+- Update database diagrams
+- Update database attribute lists
+
+## Frontend
+- Make sure all UI created is up to date with what is in the FSSB if you made any changes
+- NB: Add error prevention and user feedback where possible.
+
+## Backend
+- Make sure backend functionality for all relevant use cases are created and working correctly
+- Make sure All CRUD functions successfully update the database
 
 # Environment Variables
 
