@@ -1,8 +1,8 @@
 package com.finaliteration.backend.service;
 
 
-import com.finaliteration.backend.dto.request.SightingRequest;
-import com.finaliteration.backend.dto.response.SightingResponse;
+import com.finaliteration.backend.dto.SightingRequest;
+import com.finaliteration.backend.dto.SightingResponse;
 import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.LifeList;
 import com.finaliteration.backend.model.Sighting;
