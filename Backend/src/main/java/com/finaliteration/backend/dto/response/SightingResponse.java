@@ -21,12 +21,12 @@ public class SightingResponse {
 
     public static SightingResponse from(Sighting sighting) {
         return SightingResponse.builder()
-                .sightingID(sighting.getSightingId())
-                .speciesID(sighting.getSpeciesID().getSpeciesId())
-                .listID(sighting.getListID())
+                .sightingID(sighting.getId())
+                .speciesID(sighting.getSpeciesId().getSpeciesId())
+                .listID(sighting.getListId().getId())
                 .location(sighting.getLocation())
                 .sightingDate(sighting.getSightingDate())
-                .pictureURL("/api/species/" + sighting.getSightingId() + "/picture")
+                .pictureURL("/api/sighting/" + sighting.getId() + "/picture")
                 .build();
     }
 }

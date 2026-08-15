@@ -1,5 +1,4 @@
 package com.finaliteration.backend.controller;
-
 import com.finaliteration.backend.dto.request.AnimalGroupRequest;
 import com.finaliteration.backend.dto.response.AnimalGroupResponse;
 import com.finaliteration.backend.service.AnimalGroupService;

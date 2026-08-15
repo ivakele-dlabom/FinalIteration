@@ -19,7 +19,6 @@ public class Species {
     @Column(name = "speciesID")
     private Integer speciesId;
 
-
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @Getter
     @JoinColumn(name = "animalID", nullable = false)

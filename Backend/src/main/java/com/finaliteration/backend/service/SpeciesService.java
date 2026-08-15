@@ -37,7 +37,7 @@ public class SpeciesService {
         if(!animalGroupRepository.existsById(id))
             throw new ResourceNotFoundException("Animal group with id " + id + " does not exist");
 
-        return speciesRepository.findByAnimalGroupAnimalId(id)
+        return speciesRepository.findByAnimalGroupAnimalID(id)
                 .stream()
                 .map(SpeciesResponse::from)
                 .toList();

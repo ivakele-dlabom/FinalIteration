@@ -62,7 +62,7 @@ public class SightingService {
      List<SightingResponse>  allSightingsByListAndSpeciesID = new ArrayList<>();
 
         for (Sighting sighting : allSightingsByList) {
-            if (sighting.getSpeciesID().getSpeciesId().equals(speciesId))
+            if (sighting.getSpeciesId().getSpeciesId().equals(speciesId))
                 allSightingsByListAndSpeciesID.add(SightingResponse.from(sighting));
         }
 
@@ -91,15 +91,15 @@ public class SightingService {
 
     //Create new sighting
     public SightingResponse createSighting(SightingRequest sightingRequest) throws IOException {
-        Species species = speciesRepository.findById(sightingRequest.getSpeciesID())
+        Species species = speciesRepository.findBySpeciesId(sightingRequest.getSpeciesID())
                 .orElseThrow(() -> new ResourceNotFoundException("Species with id " + sightingRequest.getSpeciesID()));
 
         LifeList lifeList = lifeListRepository.findById(sightingRequest.getListID())
                 .orElseThrow(() -> new ResourceNotFoundException("List with id " + sightingRequest.getListID()));
 
         Sighting sighting = new Sighting();
-        sighting.setSpeciesID(species);
-        sighting.setListID(lifeList);
+        sighting.setSpeciesId(species);
+        sighting.setListId(lifeList);
 
          MultipartFile picture = sightingRequest.getPictureURL();
 
@@ -139,8 +139,8 @@ public class SightingService {
         Species species = speciesRepository.findById(sightingRequest.getSpeciesID()).
                 orElseThrow(() -> new ResourceNotFoundException("Cannot find species with id " + sightingRequest.getSpeciesID()));
 
-        sighting.setSpeciesID(species);
-        sighting.setListID(lifeList);
+        sighting.setSpeciesId(species);
+        sighting.setListId(lifeList);
 
         sighting.setLocation(sightingRequest.getLocation());
         sighting.setSightingDate(sightingRequest.getSightingDate());

@@ -11,18 +11,19 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "sighting")
 public class Sighting {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "sightingID", nullable = false)
-    private Integer sightingId;
+    @Column(name = "sightingID")
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "speciesID", nullable = false)
-    private Species speciesID;
+    private Species speciesId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "listID", nullable = false)
-    private LifeList listID;
+    private LifeList listId;
 
     @Column(name = "location", nullable = false, length = 50)
     private String location;
