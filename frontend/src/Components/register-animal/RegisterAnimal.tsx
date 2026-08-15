@@ -1,6 +1,8 @@
 import {useState} from "react";
 import type {FormEvent} from "react";
 import "./RegisterAnimal.css"
+import PhotoUpload from "./PhotoUpload.tsx";
+import MultiPhotoUpload from "./MultiPhotoUpload.tsx";
 import Navbar from "../navBar/NavBar.tsx";
 
 type Animal = {group: string; comName: string; sciName: string; size: string; voice: string; food: string; breeding: string; idFeatures: string; habitat:string; genHabits:string; similarSpecies: string; range: string; IUCN:string; photos:File[]; distributionMap:File|null; }
@@ -21,12 +23,22 @@ export default function RegisterAnimal(){
     const[animalIUCN, setIUCN]=useState("");
     const[animalPhotos, setPhotos] = useState<File[]>([]);
     const[animalDistributionMap, setDistributionMap] = useState<File|null>(null);
+    const[error, setError] = useState("");
 
     function handleCancel(){
         console.log("Cancelled");
     }
     function handleSave(e: FormEvent){
         e.preventDefault();
+        if (!animalGroup || !animalComName.trim() || !animalSciName.trim() || !animalIUCN) {
+                setError("Please fill in all fields.");
+                return;
+            }
+        if (animalPhotos.length === 0) {
+                setError("Please upload at least one photo.");
+                return;
+            }
+        setError("");
 
         const animal: Animal= {group:animalGroup,comName:animalComName,sciName:animalSciName,size:animalSize, voice:animalVoice,food:animalFood, breeding:animalBreeding,idFeatures:animalIdFeatures, habitat:animalHabitat, genHabits:animalGenHabits, similarSpecies:animalSimilarSpecies, range:animalRange, IUCN:animalIUCN, photos:animalPhotos,distributionMap:animalDistributionMap};
         console.log("Animal Saved ", animal);
@@ -102,14 +114,13 @@ export default function RegisterAnimal(){
                         </select>
                     </div>
                     <div className="register-animal-col4">
-                        <label className="animal">Photo:</label>
-                        {/*not sure how to fix this error*/}
-                        <input id ="photo" className="add-badge-input" type = "file" accept = "image/*" onChange={(e) => setPhotos(e.target.files ? Array.from(e.target.files) : [])}/>
-                        <label className="animal">Distribution Status:</label>
-                        {/*not sure how to fix this error*/}
-                        <input id ="distribution-map" className="add-badge-input" type = "file" accept = "image/*" onChange={(e)=> setDistributionMap(e.target.files?.[0]??null)}/>
+                       <label className="animal">Photo:</label>
+                       <MultiPhotoUpload value={animalPhotos} onChange={setPhotos} inputId="animal-photos-input"/>
+                       <label className="animal">Distribution Map:</label>
+                       <PhotoUpload value={animalDistributionMap} onChange={setDistributionMap} inputId="animal-distribution-map-input"/>
                     </div>
                 </div>
+                {error && <p className="register-animal-error">{error}</p>}
                 <div className="register-animal-buttons">
                     <button className="register-animal-btn-save" type="submit">SAVE</button>
                     <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>CANCEL</button>

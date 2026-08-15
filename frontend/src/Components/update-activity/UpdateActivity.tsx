@@ -15,9 +15,14 @@ export default function UpdateActivity(){
     const[description, setDescription] = useState("");
     const [visibility, setVisibility] = useState<"public" | "private">("private");
    const [deleteConfirm, setDeleteConfirm] = useState(false);
+   const [error, setError] = useState("");
 
     function handleSave(e: FormEvent){
         e.preventDefault();
+        if (!name.trim() || !date || !time || !location.trim()) {
+                setError("Please fill in all fields before saving.");
+                return;
+            }
         const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility};
         console.log("Updating activity details", activity);
     }
@@ -40,6 +45,9 @@ export default function UpdateActivity(){
     function handleDeleteCancel(){
         setDeleteConfirm(false);
     }
+function handleInviteFriends(){
+    console.log("Invite Friends clicked");
+}
     const deletePopup=deleteConfirm&&( <DeleteActivity activityName={name} onConfirm={handleDeleteConfirmation} onCancel={handleDeleteCancel}
     />
     );
@@ -59,8 +67,13 @@ export default function UpdateActivity(){
                     <label className="update-activity-label" >Edit Time</label>
                     <input id = "time" className = "update-activity-input" type ="time" value = {time} onChange={(e) => setTime(e.target.value)}/>
 
-                    <label className="update-activity-label" >Edit start location</label>
-                    <input id = "location" className = "update-activity-input" type = "text" value = {location} onChange={(e) => setLocation(e.target.value)}/>
+                    <label className="update-activity-label">Edit start location</label>
+                                        <select id="location" className="update-activity-input" value={location} onChange={(e) => setLocation(e.target.value)}>
+                                            <option value="">Select location</option>
+                                            <option value="North Campus">North Campus</option>
+                                            <option value="South Campus">South Campus</option>
+                                            <option value="Grysbok Trail">Grysbok Trail</option>
+                                        </select>
 
                 </div>
                 <div className = "update-activity-right">
@@ -78,9 +91,17 @@ export default function UpdateActivity(){
                             Private
                         </label>
                     </div>
+                    {visibility === "private" && (
+                        <div className="update-activity-invite">
+                            <button type="button" name="inviteToActivity" className="update-activity-inviteBtn" onClick={handleInviteFriends}>
+                                Invite Friends
+                            </button>
+                        </div>
+                    )}
                 </div>
 
             </div>
+            {error && <p className="update-activity-error">{error}</p>}
             <div className="update-activity-buttons">
                 <button type="button" className="update-activity-btn-delete" onClick={handleDelete}>DELETE</button>
                 <button className="update-activity-btn-save" type = "submit">SAVE</button>

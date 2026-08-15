@@ -15,13 +15,24 @@ export default function CreateActivity(){
     const[description, setDescription] = useState("");
     const [visibility, setVisibility] = useState<"public" | "private">("private");
     const[createChatGroup, setCreateChatGroup] = useState(false);
+    const [error, setError] = useState("");
 
     //not sure if this save is correct
     function handleSave(e: FormEvent){
         e.preventDefault();
-        // TODO: we have to do a backend request to save
+        if (!name.trim() || !date || !time || !location.trim()) {
+                setError("Please fill in all fields before saving.");
+                return;
+            }
+
+            setError("");
+        // have to do a backend request to save
         const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility, createGroup:createChatGroup};
         console.log("Saving Activity", activity);
+    }
+function handleInviteFriends(){
+        // need to figure this out once have invite friends use case
+        console.log("Invite Friends clicked");
     }
     function handleCancel(){
         setName("");
@@ -50,8 +61,13 @@ export default function CreateActivity(){
                     <label className="new-activity-label" >Time</label>
                     <input id = "time" className = "new-activity-input" type ="time" value = {time} onChange={(e) => setTime(e.target.value)}/>
 
-                    <label className="new-activity-label" >Start location</label>
-                    <input id = "location" className = "new-activity-input" type = "text" value = {location} onChange={(e) => setLocation(e.target.value)}/>
+                    <label className="new-activity-label">Start location</label>
+                    <select id="location" className="new-activity-input" value={location} onChange={(e) => setLocation(e.target.value)}>
+                        <option value="">Select location</option>
+                        <option value="North Campus">North Campus</option>
+                        <option value="South Campus">South Campus</option>
+                        <option value="Grysbok Trail">Grysbok Trail</option>
+                    </select>
 
                 </div>
                 <div className = "new-activity-right">
@@ -70,7 +86,7 @@ export default function CreateActivity(){
                     </label>
                     </div>
                     <div className="new-activity-invite">
-                        <button type="button" name="inviteToActivity" className="new-activity-inviteBtn">Invite Friends</button>
+                    <button type="button" name="inviteToActivity" className="new-activity-inviteBtn" onClick={handleInviteFriends}>Invite Friends</button>
                     </div>
 
                     <div className ="new-activity-create-chat">
@@ -83,6 +99,7 @@ export default function CreateActivity(){
                 </div>
 
             </div>
+            {error && <p className="new-activity-error">{error}</p>}
             <div className="new-activity-buttons">
                 <button className="new-activity-btn-save" type = "submit">SAVE</button>
                 <button className="new-activity-btn-cancel" onClick={handleCancel} type = "button">CANCEL</button>

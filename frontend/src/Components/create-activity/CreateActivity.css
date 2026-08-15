@@ -80,5 +80,9 @@
     border-radius: 5px;
     padding: 10px 24px;
     font-weight: bold;
-
+}
+.new-activity-error {
+    color: #FF3131;
+    font-weight: bold;
+    margin-top: 12px;
 }

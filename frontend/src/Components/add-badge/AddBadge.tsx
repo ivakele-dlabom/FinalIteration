@@ -1,6 +1,7 @@
 import { useState} from "react";
 import type {FormEvent} from "react";
 import "./AddBadge.css"
+import PhotoUpload from "./PhotoUpload.tsx";
 import Navbar from "../navBar/NavBar.tsx";
 
 type Badge={name:string;
@@ -11,13 +12,48 @@ export default function AddBadge(){
         const[badgeName, setBadgeName]=useState("");
         const[badgeDescr, setBadgeDescr] = useState("");
         const[badgeImg, setBadgeImg] = useState<File|null>(null);
+        const[error, setError] = useState("");
 
-    function handleSave(e: FormEvent){
-        e.preventDefault();
-        //TODO: backend request
-        const badge: Badge= {name:badgeName,description:badgeDescr,photo:badgeImg};
-        console.log("Saving Badge", badge);
-    }
+   async function handleSave(e: FormEvent){
+       e.preventDefault();
+
+       if (!badgeName.trim() || !badgeDescr.trim()) {
+           setError("Please fill in all fields before saving.");
+           return;
+       }
+       setError("");
+
+       const formData = new FormData();
+       formData.append("name", badgeName);
+       formData.append("description", badgeDescr);
+       if (badgeImg) {
+           formData.append("photo", badgeImg);
+       }
+
+       try {
+           const response = await fetch("http://localhost:8080/badges", {
+               method: "POST",
+               body: formData,
+           });
+
+          if (!response.ok) {
+              const errData = await response.json();
+              if (errData.error) {
+                  setError(errData.error);
+              } else {
+                  setError("Failed to save badge.");
+              }
+              return;
+          }
+
+           const savedBadge = await response.json();
+           console.log("Badge saved:", savedBadge);
+           handleCancel();
+       } catch (err) {
+           setError("Could not connect to the server.");
+           console.error(err);
+       }
+   }
     function handleCancel(){
         setBadgeName("");
         setBadgeDescr("");
@@ -42,11 +78,10 @@ export default function AddBadge(){
                     <label className="badge-description">Description:</label>
                     <input id ="description" className="add-badge-input" type = "text" value={badgeDescr} onChange={(e)=> setBadgeDescr(e.target.value)}/>
 
-                    <label className="badge-photo">Photo:</label>
-                    {/*not sure how to fix this error*/}
-                    <input id ="photo" className="add-badge-input" type = "file" accept = "image/*" onChange={(e)=> setBadgeImg(e.target.files?.[0]??null)}/>
-
-                    <div className="add-badge-buttons">
+                   <label className="badge-photo">Photo:</label>
+                   <PhotoUpload value={badgeImg} onChange={setBadgeImg} inputId="badge-photo-input"/>
+                   {error && <p className="add-badge-error">{error}</p>}
+                         <div className="add-badge-buttons">
                         <button className="add-badge-btn-save" type = "submit">SAVE</button>
                         <button className="add-badge-btn-cancel" onClick={handleCancel} type = "button">CANCEL</button>
 

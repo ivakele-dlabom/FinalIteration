@@ -97,5 +97,9 @@
     justify-content: flex-end;
     gap: 16px;
     font-weight: bold;
-
+}
+.register-animal-error {
+    color: #FF3131;
+    font-weight: bold;
+    padding: 0 35px 15px;
 }
