@@ -1,8 +1,13 @@
 package com.finaliteration.backend.controller;
 
+import com.finaliteration.backend.dto.request.QuizCreateRequest;
+import com.finaliteration.backend.dto.request.QuizQuestionCreateRequest;
+import com.finaliteration.backend.dto.request.QuizSubmissionRequest;
+import com.finaliteration.backend.dto.response.QuizQuestionResponse;
+import com.finaliteration.backend.dto.response.QuizResponse;
+import com.finaliteration.backend.dto.response.QuizSubmissionResponse;
 import com.finaliteration.backend.model.QuizType;
 import com.finaliteration.backend.service.QuizService;
-import com.finaliteration.backend.dto.*;
 import com.finaliteration.backend.exception.InvalidQuizDataException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

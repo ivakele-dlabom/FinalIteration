@@ -1,7 +1,7 @@
 package com.finaliteration.backend.controller;
 
-import com.finaliteration.backend.dto.AnimalGroupRequest;
-import com.finaliteration.backend.dto.AnimalGroupResponse;
+import com.finaliteration.backend.dto.request.AnimalGroupRequest;
+import com.finaliteration.backend.dto.response.AnimalGroupResponse;
 import com.finaliteration.backend.service.AnimalGroupService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

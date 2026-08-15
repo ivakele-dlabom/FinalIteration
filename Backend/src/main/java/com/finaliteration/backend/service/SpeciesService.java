@@ -1,8 +1,8 @@
 package com.finaliteration.backend.service;
 
-import com.finaliteration.backend.dto.SpeciesRequest;
-import com.finaliteration.backend.dto.SpeciesResponse;
-import com.finaliteration.backend.dto.SpeciesSearchRequest;
+import com.finaliteration.backend.dto.request.SpeciesRequest;
+import com.finaliteration.backend.dto.response.SpeciesResponse;
+import com.finaliteration.backend.dto.request.SpeciesSearchRequest;
 import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.AnimalGroup;
 import com.finaliteration.backend.model.Species;
@@ -37,7 +37,7 @@ public class SpeciesService {
         if(!animalGroupRepository.existsById(id))
             throw new ResourceNotFoundException("Animal group with id " + id + " does not exist");
 
-        return speciesRepository.findByAnimalGroupAnimalID(id)
+        return speciesRepository.findByAnimalGroupAnimalId(id)
                 .stream()
                 .map(SpeciesResponse::from)
                 .toList();

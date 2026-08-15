@@ -14,14 +14,15 @@ public class Sighting {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "sightingID", nullable = false)
-    private Integer id;
+    private Integer sightingId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "speciesID", nullable = false)
     private Species speciesID;
 
-    @Column(name = "listID", nullable = false)
-    private Integer listID;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "listID", nullable = false)
+    private LifeList listID;
 
     @Column(name = "location", nullable = false, length = 50)
     private String location;

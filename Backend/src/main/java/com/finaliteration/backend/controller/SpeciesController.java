@@ -1,9 +1,8 @@
 package com.finaliteration.backend.controller;
 
-import com.finaliteration.backend.dto.SpeciesRequest;
-import com.finaliteration.backend.dto.SpeciesResponse;
-import com.finaliteration.backend.dto.SpeciesSearchRequest;
-import com.finaliteration.backend.model.Species;
+import com.finaliteration.backend.dto.request.SpeciesRequest;
+import com.finaliteration.backend.dto.response.SpeciesResponse;
+import com.finaliteration.backend.dto.request.SpeciesSearchRequest;
 import com.finaliteration.backend.service.SpeciesService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

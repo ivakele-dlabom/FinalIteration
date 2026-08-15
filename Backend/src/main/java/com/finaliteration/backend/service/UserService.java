@@ -1,6 +1,6 @@
 package com.finaliteration.backend.service;
 
-import com.finaliteration.backend.dto.UpdateUserRequest;
+import com.finaliteration.backend.dto.request.UpdateUserRequest;
 import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

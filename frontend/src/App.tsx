@@ -1,9 +1,9 @@
 import './App.css'
-import LogSightingPage from "./Components/log-sighting/LogSightingPage.tsx";
+import LifeList from "./Components/life-list/LifeList.tsx";
 
 function App() {
   return (
-    <LogSightingPage/>
+    <LifeList/>
   )
 }
 

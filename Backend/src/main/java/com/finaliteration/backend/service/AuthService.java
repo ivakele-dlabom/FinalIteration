@@ -1,8 +1,8 @@
 package com.finaliteration.backend.service;
 
-import com.finaliteration.backend.dto.AuthResponse;
-import com.finaliteration.backend.dto.LoginRequest;
-import com.finaliteration.backend.dto.RegisterRequest;
+import com.finaliteration.backend.dto.response.AuthResponse;
+import com.finaliteration.backend.dto.request.LoginRequest;
+import com.finaliteration.backend.dto.request.RegisterRequest;
 import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
