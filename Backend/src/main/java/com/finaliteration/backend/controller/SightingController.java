@@ -1,7 +1,7 @@
 package com.finaliteration.backend.controller;
 
-import com.finaliteration.backend.dto.request.SightingRequest;
-import com.finaliteration.backend.dto.response.SightingResponse;
+import com.finaliteration.backend.dto.SightingRequest;
+import com.finaliteration.backend.dto.SightingResponse;
 import com.finaliteration.backend.service.SightingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

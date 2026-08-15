@@ -1,4 +1,4 @@
-package com.finaliteration.backend.dto.request;
+package com.finaliteration.backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,11 +11,13 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class QuizCreateRequest {
+public class QuizResponse {
+    private Integer id;
     private String title;
     private String type;
     private String description;
     private Integer numberOfQuestions;
     private LocalDateTime openingDate;
     private LocalDateTime closingDate;
+    private String createdByUsername;
 }

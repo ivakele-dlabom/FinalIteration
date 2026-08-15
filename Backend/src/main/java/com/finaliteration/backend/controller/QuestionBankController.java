@@ -1,7 +1,7 @@
 package com.finaliteration.backend.controller;
 
 import com.finaliteration.backend.service.QuizService;
-import com.finaliteration.backend.dto.response.QuizQuestionResponse;
+import com.finaliteration.backend.dto.QuizQuestionResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,4 +1,4 @@
-package com.finaliteration.backend.dto.response;
+package com.finaliteration.backend.dto;
 
 import com.finaliteration.backend.model.AnimalGroup;
 import lombok.AllArgsConstructor;

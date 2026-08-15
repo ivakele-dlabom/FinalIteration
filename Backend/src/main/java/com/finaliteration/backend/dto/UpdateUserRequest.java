@@ -1,4 +1,4 @@
-package com.finaliteration.backend.dto.request;
+package com.finaliteration.backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -7,12 +7,10 @@ import lombok.NoArgsConstructor;
 
 @Data
 @Builder
-@AllArgsConstructor
 @NoArgsConstructor
-public class RegisterRequest {
-
+@AllArgsConstructor
+public class UpdateUserRequest {
     private String username;
     private String email;
-    private String password;
-    private String userRole;
+    private String userBio;
 }

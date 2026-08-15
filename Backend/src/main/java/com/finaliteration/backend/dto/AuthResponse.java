@@ -1,4 +1,4 @@
-package com.finaliteration.backend.dto.request;
+package com.finaliteration.backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,8 +9,10 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class LoginRequest {
+public class AuthResponse {
 
+    private String token;
+    private String username;
     private String email;
-    private String password;
+    private String userRole;
 }

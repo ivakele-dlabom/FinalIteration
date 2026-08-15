@@ -1,4 +1,4 @@
-package com.finaliteration.backend.dto.response;
+package com.finaliteration.backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,9 +11,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class QuizQuestionResponse {
-    private Integer id;
-    private Integer quizId;
+public class QuizQuestionCreateRequest {
     private String questionText;
     private String correctAnswer;
     private List<String> incorrectAnswers;
