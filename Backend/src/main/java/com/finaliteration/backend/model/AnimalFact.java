@@ -21,5 +21,4 @@ public class AnimalFact {
     @JoinColumn(name = "speciesID", nullable = false)
     private Species speciesID;
 
-
 }

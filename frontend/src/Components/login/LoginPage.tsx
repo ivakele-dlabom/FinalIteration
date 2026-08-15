@@ -51,6 +51,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
         }),
       });
 
+
       // sign in successful
       const data: LoginResponseData = await response.json();
       const loggedInUser = {
@@ -60,7 +61,9 @@ const LoginPage: React.FC<LoginPageProps> = ({
       }
       setUser(loggedInUser);
       localStorage.setItem('token', data.token);
-      navigate("/home")
+      // TODO: fix redirect
+      navigate("/profile")
+      return;
 
 
 

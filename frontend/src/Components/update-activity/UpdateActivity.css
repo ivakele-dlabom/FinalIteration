@@ -80,7 +80,7 @@
 
 }
 .update-activity-btn-delete {
-    background-color: #E74C3C;
+    background-color: #FF3131;
     color: #000000;
     border-radius: 5px;
     padding: 10px 24px;
@@ -88,4 +88,9 @@
     cursor: pointer;
     margin-right: auto;
     font-weight: bold;
+}
+.update-activity-error {
+    color: #FF3131;
+    font-weight: bold;
+    margin-top: 12px;
 }

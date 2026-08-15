@@ -16,18 +16,19 @@ export default function JoinActivity() {
     const [joinGroup, setJoinGroup] = useState(false);
 
     function handleAccept() {
-        //backend
-        console.log("Accepted");
+        console.log("Joined activity:", name);
+
+        if (joinGroup) {
+            console.log("Invoking C101 - joining chat group");
+        }
     }
 
     function handleDecline() {
-        //backend
         console.log("Declined");
     }
 
     return (
         <>
-
             <Navbar/>
             <div className="join-activity" >
                 <div className="join-activity-body" >

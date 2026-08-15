@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./ViewActivityInvite.css"
+import AcceptActivityInvite from "../accept-activity-invite/AcceptActivityInvite.tsx";
+import DeclineActivityInvite from "../decline-activity-invite/DeclineActivityInvite.tsx";
 import Navbar from "../navBar/NavBar.tsx";
 
 type Activity = {
@@ -14,20 +16,34 @@ export default function ViewActivityInvite() {
     const [description, setDescription] = useState("Description");
     const [visibility, setVisibility] = useState<"public" | "private">("private");
     const [joinGroup, setJoinGroup] = useState(false);
+    const [showAccept, setShowAccept] = useState(false);
+    const [showDecline, setShowDecline] = useState(false);
 
     function handleAccept() {
-        //backend
-        console.log("Accepted");
+        console.log("Accepted invite for activity:", name);
+        console.log("Adding activity to user's upcoming activities");
+
+        if (joinGroup) {
+            console.log("Invoking C101 - joining chat group");
+        }
+
+        setShowAccept(true);
     }
 
     function handleDecline() {
-        //backend
+        setShowDecline(true);
         console.log("Declined");
+    }
+
+    function handleDeclineConfirm() {
+        console.log("Declined invite for activity:", name);
+        console.log("User not stored as member");
+        console.log("Deleting notification for this invite");
+        setShowDecline(false);
     }
 
     return (
         <>
-
             <Navbar/>
             <div className="activity-invite" >
                 <div className="activity-invite-body" >
@@ -81,6 +97,19 @@ export default function ViewActivityInvite() {
                     </div>
                     </div>
             </div>
+            {showAccept && (
+                <AcceptActivityInvite
+                    activityName={name}
+                    onClose={() => setShowAccept(false)}
+                />
+            )}
+            {showDecline && (
+                <DeclineActivityInvite
+                    activityName={name}
+                    onConfirm={handleDeclineConfirm}
+                    onCancel={() => setShowDecline(false)}
+                />
+            )}
         </>
     )
 }
