@@ -18,9 +18,8 @@ function App() {
           <Route path="/signup" element={<SignupPageWrapper />} />
             <Route path={"/home"} element={<LandingBody/>}/>
             <Route path={"/login"} element={<LoginPageWrapper/>}/>
-            <Route path={"/view-profile"} element={<ViewProfilePageWrapper/>}/>
           <Route path={"/edit-profile"} element={<EditProfileWrapper/>} />
-          <Route path={"/test"} element={<ViewProfilePageWrapper />} />
+          <Route path={"/profile"} element={<ViewProfilePageWrapper/>}/>
         </Routes>
       </BrowserRouter>
     </UserProvider>
