@@ -51,7 +51,13 @@ public class AnimalGroupService {
   }
 
   public AnimalGroupResponse updateAnimalGroup(Integer id, AnimalGroupRequest request)
-  {AnimalGroup animalGroup = getAnimalGroupByEntityID(id);
+  {if(request.getAnName() == null || request.getAnName().isEmpty())
+      {throw new IllegalArgumentException("Animal name is required");}
+
+  if(request.getAnDescription() == null || request.getAnDescription().isEmpty())
+      {throw new IllegalArgumentException("Animal description is required");}
+
+  AnimalGroup animalGroup = getAnimalGroupByEntityID(id);
 
   animalGroup.setAnName(request.getAnName());
   animalGroup.setAnDescription(request.getAnDescription());

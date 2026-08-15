@@ -32,7 +32,7 @@ public class SpeciesResponse {
         return SpeciesResponse.builder()
                 .speciesId(species.getSpeciesId())
                 .animalId(species.getAnimalGroup() != null
-                        ? species.getAnimalGroup().getId()
+                        ? species.getAnimalGroup().getAnimalID()
                         : null)
                 .animalGroupName(species.getAnimalGroup() != null
                         ? species.getAnimalGroup().getAnName()

@@ -12,12 +12,9 @@ import java.util.Optional;
 @Repository
 public interface SpeciesRepository extends JpaRepository<Species, Integer> {
 
-    @EntityGraph(attributePaths = {"animalGroup"})
     List<Species> findAll();
 
-    @EntityGraph(attributePaths = {"animalGroup"})
-    Optional<Species> findById(int id);
+    Optional<Species> findBySpeciesId(int id);
 
-    @EntityGraph(attributePaths = {"animalGroup"})
     List<Species> findByAnimalGroupAnimalID(Integer animalGroupAnimalID);
 }

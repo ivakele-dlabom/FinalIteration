@@ -17,7 +17,7 @@ public class AnimalGroupResponse {
 
     public static AnimalGroupResponse from(AnimalGroup animalGroup) {
         return AnimalGroupResponse.builder()
-                .id(animalGroup.getId())
+                .id(animalGroup.getAnimalID())
                 .anName(animalGroup.getAnName())
                 .anDescription(animalGroup.getAnDescription())
                 .build();

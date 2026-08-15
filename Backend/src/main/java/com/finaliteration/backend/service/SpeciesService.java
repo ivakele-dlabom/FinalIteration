@@ -123,7 +123,7 @@ public class SpeciesService {
     }
 
     private Species getSpeciesEntityById(Integer speciesID) {
-        return speciesRepository.findById(speciesID)
+        return speciesRepository.findBySpeciesId(speciesID)
                 .orElseThrow(() -> new ResourceNotFoundException("Species not found with id " + speciesID));
     }
 
@@ -188,8 +188,5 @@ public class SpeciesService {
 
         if(speciesRequest.getRangeDesc() == null)
             {throw new IllegalArgumentException("Range desc is required");}
-
-
-
     }
 }
