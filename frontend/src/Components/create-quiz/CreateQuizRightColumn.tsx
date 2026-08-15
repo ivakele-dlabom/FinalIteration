@@ -1,69 +1,57 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { sampleQuestions } from "./SampleData.ts";
 
-type Bank={
-    id:string;
-    text:string;
+type Props = {
+    selectedIds: string[];
+    addedIds: string[];
+    onToggle: (id: string) => void;
+    onAddSelected: () => void;
 };
 
-const sampleQuestions: Bank[] = [
-    { id: "1", text: "What is this animal?" },
-    { id: "2", text: "How many different snakes..." },
-    { id: "3", text: "What bird is this?" },
-    { id: "4", text: "What is this animal?" },
-];
+export default function CreateQuizRightColumn({ selectedIds, addedIds, onToggle, onAddSelected }: Props) {
+    const [search, setSearch] = useState("");
+    const questions = sampleQuestions.filter((q) =>
+        q.text.toLowerCase().includes(search.toLowerCase())
+    );
 
-export default function CreateQuizRightColumn() {
-    const [search,setSearch] = useState<string>("");
-    const [selected,setSelected] = useState<string[]>([]);
-    const questions=sampleQuestions.filter((q) =>q.text.toLowerCase().includes(search.toLowerCase()));
-    function handleChangeSearch(e: React.ChangeEvent<HTMLInputElement>) {
-        const value=e.target.value;
-        setSearch(value);
-    }
-
-    function handleAdd(){
-        console.log("Adding:", selected)
-    }
-
-    function handleSelectQuestion(id: string) {
-        if (selected.includes(id)){
-            setSelected(selected.filter((selected)=>selected !== id));
-        }else{
-            setSelected([...selected,id]);
-        }
-    }
-
-    return(
+    return (
         <div className="select-bank-container">
-            <h2 className="selection-bank-title">
-                Select From Bank
-            </h2>
+            <h2 className="selection-bank-title">Select From Bank</h2>
             <div className="search">
                 <input
                     type="text"
                     placeholder="Search"
                     value={search}
-                    onChange={handleChangeSearch}
+                    onChange={(e) => setSearch(e.target.value)}
                 />
             </div>
             <ul className="list">
-                {questions.map((q)=>(
-                       <li key={q.id} className="item">
-                       <label>
-                           <input
-                               type="checkbox"
-                               checked={selected.includes(q.id)}
-                               onChange={()=>handleSelectQuestion(q.id)}
-                           />
-                           {q.text}
-                       </label>
-                       </li>
-                       )
-                   )
-                }
+                {questions.map((q) => {
+                    const isAdded = addedIds.includes(q.id);
+                    return (
+                        <li key={q.id} className={isAdded ? "item item-added" : "item"}>
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    checked={isAdded || selectedIds.includes(q.id)}
+                                    disabled={isAdded}
+                                    onChange={() => onToggle(q.id)}
+                                />
+                                <span>{q.text}</span>
+                                {isAdded && <span className="added-badge">Added</span>}
+                            </label>
+                        </li>
+                    );
+                })}
+                {questions.length === 0 && <li className="empty">No questions match "{search}".</li>}
             </ul>
-            <button type="button" className="add-to-quiz-button" onClick={handleAdd}>
-                {`+ Add (${selected.length}) to Quiz`}
+            <button
+                type="button"
+                className="add-to-quiz-button"
+                onClick={onAddSelected}
+                disabled={selectedIds.length === 0}
+            >
+                {`+ Add (${selectedIds.length}) to Quiz`}
             </button>
         </div>
     );
