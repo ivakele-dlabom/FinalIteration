@@ -15,7 +15,7 @@ public class AnimalGroup {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "animalID", nullable = false)
-    private Integer id;
+    private Integer animalID;
 
     @Column(name = "anName", nullable = false, length = 50)
     private String anName;
