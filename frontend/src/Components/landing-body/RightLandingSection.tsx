@@ -1,4 +1,5 @@
 import martialTest from "../../assets/Martial_Test.jpg";
+import "./RightLandingSection.css"
 export default function RightLandingSection()
 {
     return (
