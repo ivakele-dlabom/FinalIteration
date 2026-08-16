@@ -17,18 +17,46 @@ export default function CreateActivity(){
     const[createChatGroup, setCreateChatGroup] = useState(false);
     const [error, setError] = useState("");
 
-    //not sure if this save is correct
-    function handleSave(e: FormEvent){
+    async function handleSave(e: FormEvent){
         e.preventDefault();
         if (!name.trim() || !date || !time || !location.trim()) {
                 setError("Please fill in all fields before saving.");
                 return;
             }
+        setError("");
 
-            setError("");
-        // have to do a backend request to save
-        const activity: Activity= {name:name, date:date, time:time,location:location,description:description,visibility:visibility, createGroup:createChatGroup};
-        console.log("Saving Activity", activity);
+        try {
+            const token = localStorage.getItem("token");
+            const response = await fetch("http://localhost:8089/api/activities", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    title: name,
+                    description: description,
+                    location: location,
+                    activityDate: date,
+                    activityTime: time,
+                    visibility: visibility,
+                    createChatGroup: createChatGroup,
+                }),
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                setError(errData.error ?? "Failed to save activity.");
+                return;
+            }
+
+            const savedActivity = await response.json();
+            console.log("Activity saved:", savedActivity);
+            handleCancel();
+        } catch (err) {
+            setError("Could not connect to the server.");
+            console.error(err);
+        }
     }
 function handleInviteFriends(){
         // need to figure this out once have invite friends use case

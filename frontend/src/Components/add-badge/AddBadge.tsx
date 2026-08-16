@@ -31,28 +31,32 @@ export default function AddBadge(){
        }
 
        try {
-           const response = await fetch("http://localhost:8080/badges", {
-               method: "POST",
-               body: formData,
-           });
+                  const token = localStorage.getItem("token");
+                  const response = await fetch("http://localhost:8089/api/badges", {
+                      method: "POST",
+                      headers: {
+                          Authorization: `Bearer ${token}`,
+                      },
+                      body: formData,
+                  });
 
-          if (!response.ok) {
-              const errData = await response.json();
-              if (errData.error) {
-                  setError(errData.error);
-              } else {
-                  setError("Failed to save badge.");
+                 if (!response.ok) {
+                     const errData = await response.json();
+                     if (errData.error) {
+                         setError(errData.error);
+                     } else {
+                         setError("Failed to save badge.");
+                     }
+                     return;
+                 }
+
+                  const savedBadge = await response.json();
+                  console.log("Badge saved:", savedBadge);
+                  handleCancel();
+              } catch (err) {
+                  setError("Could not connect to the server.");
+                  console.error(err);
               }
-              return;
-          }
-
-           const savedBadge = await response.json();
-           console.log("Badge saved:", savedBadge);
-           handleCancel();
-       } catch (err) {
-           setError("Could not connect to the server.");
-           console.error(err);
-       }
    }
     function handleCancel(){
         setBadgeName("");
