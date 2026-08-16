@@ -20,5 +20,5 @@ public class ActivityRequest {
     private LocalDate activityDate;
     private LocalTime activityTime;
     private String visibility;
-    private boolean createChatGroup;
+    private Boolean createChatGroup;
 }

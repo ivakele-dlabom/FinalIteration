@@ -55,7 +55,7 @@ public class ActivityService {
         Activity activity = new Activity();
         applyActivityRequest(activity, request);
 
-        if (request.isCreateChatGroup()) {
+        if (Boolean.TRUE.equals(request.getCreateChatGroup())) {
             ChatGroup chatGroup = ChatGroup.builder()
                     .chatAdmin(creator)
                     .publicStatus(request.getVisibility())

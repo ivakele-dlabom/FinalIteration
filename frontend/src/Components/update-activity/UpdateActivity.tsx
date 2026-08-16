@@ -52,14 +52,15 @@ export default function UpdateActivity({
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({
-                    title: name,
-                    description: description,
-                    location: location,
-                    activityDate: date,
-                    activityTime: time,
-                    visibility: visibility,
-                }),
+               body: JSON.stringify({
+                   title: name,
+                   description: description,
+                   location: location,
+                   activityDate: date,
+                   activityTime: time,
+                   visibility: visibility,
+                   createChatGroup: false,
+               }),
             });
 
             if (!response.ok) {
