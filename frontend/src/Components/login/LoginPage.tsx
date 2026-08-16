@@ -62,7 +62,13 @@ const LoginPage: React.FC<LoginPageProps> = ({
       setUser(loggedInUser);
       localStorage.setItem('token', data.token);
       // TODO: fix redirect
-      navigate("/profile")
+      // navigate("/profile")
+      // return;
+      if (data.userRole=="ADMIN"){
+        navigate("/admin")
+      }else{
+        navigate("/home")
+      }
       return;
 
 
