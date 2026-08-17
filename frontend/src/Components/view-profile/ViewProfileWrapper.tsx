@@ -5,6 +5,8 @@ import Cover from "./assets/avatar.png";
 import DeleteProfileModal from "../delete-profile/DeleteProfileModal.tsx";
 import {useUser} from "../../context/UserContext.tsx";
 import {useNavigate} from "react-router-dom";
+import { toast } from '@/Components/ui/toast.tsx'
+
 type ResponseUser  = {
     username: string,
     email: string,
@@ -16,29 +18,46 @@ export default function ViewProfileWrapper()  {
     const { user, setUser } = useUser();
     const [responseUser, setResponseUser] = useState<ResponseUser | undefined>()
     const navigate = useNavigate();
+    const token = localStorage.getItem("token")
 
-    if (user == null) {
+    if (!user) {
+      return;
+    }
+
+    if (token == null) {
         console.log("not logged in")
         navigate("/login");
         return ;
     }
 
-    useEffect(() => {
-        const fetchUser = async () => {
-            // Get the token from the storage
-            const token = localStorage.getItem("token")
-            const response = await fetch(`http://localhost:8089/${user.email}`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`,
-                },
-            })
+    const fetchUser = async () => {
+                // Get the token from the storage
+                const response = await fetch(`http://localhost:8089/${user.email}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                    },
+                })
 
-            const data: ResponseUser = await response.json();
-            setResponseUser(data);
+                const data: ResponseUser = await response.json();
+                setResponseUser(data);
+            }
+
+    useEffect(() => {
+
+        try {
+            fetchUser();
+        } catch (err) {
+
+          // Did not fetch the user, navigate to login
+          toast.add({
+            type: "error",
+            description: "User not found. Please log in again.",
+          })
+          navigate("/login");
         }
-    })
+    }, [fetchUser])
 
     const onEditProfile = () => {
         navigate("/edit-profile");
