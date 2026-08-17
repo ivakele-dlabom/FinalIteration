@@ -1,4 +1,5 @@
 //create css file then import it
+import "./MiddleLandingTop.css"
 
 type Sighting = {
     id: string;

@@ -1,0 +1,45 @@
+.right-landing-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.right-landing-section .sighting-title,
+.right-landing-section .fact-title {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #3C502E;
+    margin: 0;
+}
+
+.right-landing-section button[name="log"] {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+}
+
+.fact-img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.fact-info-box {
+    background-color: #E0EFD9;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+.fact-info-text {
+    margin: 4px 0 0 0;
+    color: #444444;
+}

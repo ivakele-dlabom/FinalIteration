@@ -1,5 +1,5 @@
 import {Search} from "lucide-react";
-import {useState} from "react";
+import {useState, useEffect} from "react";
 
 type Species = {
     name: string,
@@ -25,6 +25,36 @@ tempList.sort((a, b) => a.name.localeCompare(b.name));
 export default function SpeciesBlock()
 {const[filteredSuggestions, setFilteredSuggestions] = useState<Species[]>([]);
  const[inputValue, setInputValue] = useState('');
+ const[speciesList,setSpeciesList] = useState<Species[]>([]);
+ const[loading,setLoading] = useState(true);
+ const[error, setError] = useState(null);
+
+ useEffect(() =>{
+     async function fetchSpecies(){
+         try{
+             const response = await fetch("/api/species/species-search")
+
+             if(!response.ok)
+                 throw new Error("Failed to fetch species");
+
+             const data = await response.json();
+             setSpeciesList(data);
+         }
+         catch(err:any)
+         {setError(err.message);}
+         finally {
+             setLoading(false)
+         }
+     }
+
+     fetchSpecies();
+ },[]);
+
+ if(loading)
+     return <p>Loading species list...</p>;
+
+    if(error)
+        return <p>Error: {error}</p>
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -33,7 +63,7 @@ export default function SpeciesBlock()
 
     };
 
- const handleChange = (event) =>{
+ const handleChange = (event:any) =>{
      const inputValue = event.target.value;
 
      //Empty query
@@ -60,7 +90,7 @@ const displayList = (list:Species[]) =>{
 
      return (
          <ul className={"species-list"}>
-             {list.map((item,index) => (
+             {list.map((item:Species, index) => (
                  <li key={index} className={"species-item"}
                  onClick={() => toggleSelected}
                  >
@@ -103,7 +133,7 @@ return (
            <div className={"species-list"}>
         {filteredSuggestions.length > 0  ?
             (displayList(filteredSuggestions)):
-                (displayList(tempList))}</div>
+                (displayList(speciesList))}</div>
        </div>
     </div>
 )

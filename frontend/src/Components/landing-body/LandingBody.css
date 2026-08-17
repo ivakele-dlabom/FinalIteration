@@ -1,5 +1,26 @@
-.landing-body-container{
+.landing-body-container {
     display: flex;
     flex-direction: row;
     justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+}
+
+.left-landing-section {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.middle-landing-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    max-width: 620px;
+}
+
+.right-landing-section {
+    width: 220px;
+    flex-shrink: 0;
 }

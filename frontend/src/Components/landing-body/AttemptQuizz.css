@@ -1,4 +1,4 @@
-.modal-overlay {
+.overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.35);
@@ -8,7 +8,7 @@
     z-index: 500;
 }
 
-.attempt-quizz-modal {
+.attempt-quizz {
     position: relative;
     background: #fff;
     border-radius: 12px;
@@ -20,7 +20,7 @@
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 }
 
-.modal-close-button {
+.close-button {
     position: absolute;
     top: 1rem;
     right: 1.25rem;
@@ -31,7 +31,7 @@
     color: #333;
 }
 
-.modal-title {
+.title {
     font-weight: 700;
     font-size: 1.1rem;
     letter-spacing: 0.05em;
@@ -39,18 +39,18 @@
     color: #1a1a1a;
 }
 
-.modal-tagline {
+.tagline {
     font-size: 0.95rem;
     color: #333;
     margin: 0 0 1.5rem 0;
 }
 
-.modal-icon {
+.icon {
     font-size: 3.5rem;
     margin-bottom: 1.5rem;
 }
 
-.modal-description {
+.description {
     font-size: 0.9rem;
     color: #333;
     margin: 0 0 1.75rem 0;

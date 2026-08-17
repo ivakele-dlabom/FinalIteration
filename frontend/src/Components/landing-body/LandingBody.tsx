@@ -5,17 +5,18 @@ import RightLandingSection from "./RightLandingSection.tsx";
 import "./LandingBody.css";
 import {LeftLandingSection} from "./LeftLandingSection.tsx";
 
-
-export default function LandingBody()
-{return(
-<>
-    <Navbar/>
-    <div className = "landing-body-container">
-        <LeftLandingSection/>
-    <MiddleLandingTop />
-    <MiddleLandingSectionBottom />
-        </div>
-    <RightLandingSection />
-</>
-)
+export default function LandingBody() {
+    return (
+        <>
+            <Navbar/>
+            <div className="landing-body-container">
+                <LeftLandingSection/>
+                <div className="middle-landing-column">
+                    <MiddleLandingTop/>
+                    <MiddleLandingSectionBottom/>
+                </div>
+                <RightLandingSection/>
+            </div>
+        </>
+    )
 }

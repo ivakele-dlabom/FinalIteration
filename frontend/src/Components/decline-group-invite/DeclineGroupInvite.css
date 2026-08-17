@@ -1,0 +1,100 @@
+.decline-invite-popup-screen {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.decline-invite-popup {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-radius: 8px;
+    padding: 32px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.decline-invite-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.decline-invite-popup h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+    color: #3C502E;
+}
+
+.decline-invite-popup-activity-name {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.decline-invite-popup-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.decline-invite-popup-value {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.decline-invite-popup-warning {
+    font-weight: bold;
+    margin-bottom: 24px;
+}
+
+.decline-invite-popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.decline-invite-popup-btn-decline {
+    background-color: #E74C3C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.decline-invite-popup-btn-back {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+.decline-invite-popup-group-name {
+    background-color: #7FA96C;
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}

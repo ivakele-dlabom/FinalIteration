@@ -2,9 +2,45 @@ import AnimalBlock from "./AnimalBlock.tsx";
 import animalIcons from "./AnimalIcons.tsx"
 import "./AnimalsMenu.css"
 import Navbar from "../navBar/NavBar.tsx";
+import {useState, useEffect} from "react";
 
 export default function AnimalsMenu() {
+const [animalGroups, setAnimalGroups] = useState([]);
+const [loading, setLoading] = useState(true)
+const [error, setError] = useState(null);
+const getAnNameAtIndex = <T,> (arr: T[], index:number): T | undefined =>{
+    if(!Array.isArray(arr))
+        throw new Error ("Error with input array");
 
+    if(index < 0 || index >= length)
+    {console.warn(`Index ${index} is out of bounds`)
+    return undefined;}
+
+    return arr[index];
+}
+
+        useEffect(() => {
+            async function fetchAnimalGroups() {
+                try {
+                    const response = await fetch("/api/animal-groups");
+
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch animal groups");
+                    }
+
+                    const data = await response.json();
+                    setAnimalGroups(data);
+                } catch (err:any) {
+                    setError(err.message);
+                } finally {
+                    setLoading(false);
+                }
+            }
+
+            fetchAnimalGroups();
+        }, []);
+
+//Todo link to pulled animal groups
     return (
     <div className="menu-container">
         <Navbar />

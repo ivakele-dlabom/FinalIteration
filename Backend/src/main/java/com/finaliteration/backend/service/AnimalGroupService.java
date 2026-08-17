@@ -1,32 +1,71 @@
 package com.finaliteration.backend.service;
 
-import com.finaliteration.backend.repository.AnimalGroupRepository;
+import com.finaliteration.backend.dto.AnimalGroupRequest;
+import com.finaliteration.backend.dto.AnimalGroupResponse;
+import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.AnimalGroup;
+import com.finaliteration.backend.repository.AnimalGroupRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
+@Transactional
 public class AnimalGroupService {
 
     private final AnimalGroupRepository animalGroupRepository;
 
-    public AnimalGroupService(AnimalGroupRepository animalGroupRepository) {
-        this.animalGroupRepository = animalGroupRepository;
-    }
-
     //Return database list
-    public List<AnimalGroup> getAllAnimalGroups(){
-        return animalGroupRepository.findAll();
-    }
+  @Transactional(readOnly = true)
+    public List<AnimalGroupResponse> getAllAnimalGroups() {
+      return animalGroupRepository.findAll()
+              .stream()
+              .map(AnimalGroupResponse::from)
+              .toList();
+  }
 
-    //Find by wanted ID
-    public AnimalGroup findById(int id){
-        return animalGroupRepository.findById(id).orElse(null);
-    }
+  @Transactional(readOnly = true)
+    public AnimalGroupResponse getAnimalGroupById(Integer id) {
+      AnimalGroup animalGroup = getAnimalGroupByEntityID(id);
+      return AnimalGroupResponse.from(animalGroup);
+  }
 
-    //Find by group name
-    public AnimalGroup findByName(String name){
-        return animalGroupRepository.findByAnName(name).orElseThrow();
-    }
+  public AnimalGroupResponse createAnimalGroup(AnimalGroupRequest request)
+  {if(request.getAnName() == null || request.getAnName().isEmpty())
+    {throw new IllegalArgumentException("Animal name is required");}
+
+  if(request.getAnDescription() == null || request.getAnDescription().isEmpty())
+      {throw new IllegalArgumentException("Animal description is required");}
+
+      AnimalGroup animalGroup = AnimalGroup.builder()
+          .anName(request.getAnName())
+          .anDescription(request.getAnDescription())
+          .build();
+
+      AnimalGroup savedAnimalGroup = animalGroupRepository.save(animalGroup);
+      return AnimalGroupResponse.from(savedAnimalGroup);
+  }
+
+  public AnimalGroupResponse updateAnimalGroup(Integer id, AnimalGroupRequest request)
+  {if(request.getAnName() == null || request.getAnName().isEmpty())
+      {throw new IllegalArgumentException("Animal name is required");}
+
+  if(request.getAnDescription() == null || request.getAnDescription().isEmpty())
+      {throw new IllegalArgumentException("Animal description is required");}
+
+  AnimalGroup animalGroup = getAnimalGroupByEntityID(id);
+
+  animalGroup.setAnName(request.getAnName());
+  animalGroup.setAnDescription(request.getAnDescription());
+
+  AnimalGroup savedAnimalGroup = animalGroupRepository.save(animalGroup);
+  return AnimalGroupResponse.from(savedAnimalGroup);
+  }
+
+    private AnimalGroup getAnimalGroupByEntityID(Integer id)
+    {return animalGroupRepository.findById(id).orElseThrow(() ->
+            new ResourceNotFoundException("Animal group with id " + id + " not found"));}
 }
