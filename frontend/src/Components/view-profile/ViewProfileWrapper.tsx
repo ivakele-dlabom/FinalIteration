@@ -53,6 +53,7 @@ export default function ViewProfileWrapper()  {
 
     if (token == null) {
         console.log("not logged in")
+        toast.add({type: "Error", description: "User is unknown. Please try to login again."})
         navigate("/login");
         return ;
     }
@@ -150,6 +151,7 @@ export default function ViewProfileWrapper()  {
                 setUser(null);
                 localStorage.removeItem('token');
                 setIsOpen(false);
+                toast.add({type: "Success", description: "Account successfully deleted"})
                 navigate("/login");
             } else {
                 console.error("Failed to delete profile");

@@ -1,26 +1,20 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 export interface ModalContextType {
-  editProfile: () => void;
-  setEditProfile: (value: boolean) => void;
+  sendGroupInvite: boolean,
+  setSendGroupInvite: (value: boolean) => void
 }
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export const ModalProvider = ({ children }: { children: ReactNode }) => {
-  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const [sendGroupInvite, setSendGroupInvite] = useState(false);
 
-  const editProfile = () => {
-    setIsEditProfileOpen((prev) => !prev);
-  };
 
-  const setEditProfile = (value: boolean) => {
-    setIsEditProfileOpen(value);
-  };
 
   const value: ModalContextType = {
-    editProfile,
-    setEditProfile,
+    sendGroupInvite,
+    setSendGroupInvite
   };
 
   return (

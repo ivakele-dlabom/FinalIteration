@@ -5,9 +5,9 @@ import Cover from "./assets/cover.png";
 import type {ProfileStats} from "../view-profile/ViewProfile.tsx";
 import ViewOtherUserProfile from "./ViewOtherUserProfile.tsx";
 import "./ViewOtherUserProfile.css";
-import {useUser} from "../../context/UserContext.tsx";
-import {useParams} from "react-router-dom";
+import {useNavigate, useParams} from "react-router-dom";
 import SendFriendRequestModalWrapper from "../send-friend-request-modal/SendFriendRequestWrapper.tsx";
+import {toast} from "@/Components/ui/toast.tsx";
 
 interface OtherUserData {
     username: string;
@@ -18,10 +18,10 @@ interface OtherUserData {
 
 export const ViewOtherUserProfileWrapper = () => {
     const {email} = useParams<{ email: string }>();
-    const {user} = useUser();
     const [otherUser, setOtherUser] = useState<OtherUserData | null>(null);
     const [requestSent, setRequestSent] = useState(false);
     const [showFriendModal, setShowFriendModal] = useState(false);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -37,10 +37,12 @@ export const ViewOtherUserProfileWrapper = () => {
                     const data = await response.json();
                     setOtherUser(data);
                 } else {
-                    console.error("Failed to fetch user profile");
+                    toast.add({type: "Error", description: "This user is not found."})
+                    navigate(-1);
                 }
             } catch (error) {
-                console.error("Error fetching user profile:", error);
+               toast.add({type: "Error", description: "Unable to view user."})
+                navigate(-1);
             }
         };
         fetchUser();
