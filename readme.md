@@ -2,6 +2,10 @@
 
 animal api: https://api-ninjas.com/api/animals
 
+# TODO
+# 1. Profile storage
+- how do we store profile pictures
+
 # To Do before the formal Review
 ## We should try to have these finished by this Tuesday to allow time to test the UI.
 ## FSSB updates

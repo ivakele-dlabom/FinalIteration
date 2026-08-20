@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Camera, Pencil } from "lucide-react";
 import "./EditProfile.css";
-import { useUser } from "../../context/UserContext";
 
 export interface EditProfileFormData {
     fullName: string;
@@ -31,7 +30,6 @@ const EditProfile: React.FC<EditProfileProps> = ({
                                                  }) => {
     const [formData, setFormData] = useState<EditProfileFormData>(initialData);
 
-    const {user} = useUser();
     const handleChange = (field: keyof EditProfileFormData) => (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
