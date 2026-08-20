@@ -1,6 +1,8 @@
 import { MessageSquareText, Bell, UserCircle } from "lucide-react";
 import SubNav from "./SubNav.tsx";
 import SearchBar from "../search-bar/SearchBar.tsx";
+import { useNavigate } from "react-router-dom";
+
 
 const tempList = [
     { name: "Cape Weaver",scientificName:  "Ploceus capensis"},
@@ -9,6 +11,7 @@ const tempList = [
     {name: "test", scientificName: "test"}]
 
 export default function Navbar() {
+  const navigate = useNavigate();
 
   return (
       <div className={"flex-row gap-2"}>
@@ -40,7 +43,7 @@ export default function Navbar() {
               {/*
           TODO: Add the view profile logic
           */}
-              <button aria-label="Profile" className="hover:text-neutral-950">
+              <button onClick={() => navigate("/profile")} aria-label="Profile" className="hover:cursor-pointer hover:text-neutral-950">
                 <UserCircle className="h-7 w-7" />
               </button>
             </div>

@@ -68,4 +68,10 @@ public class FriendService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return friendRequestRepository.findByReceiverAndStatus(user, "PENDING");
     }
+
+    public List<FriendList> getFriends(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return friendListRepository.findByUser1IdOrUser2Id(user.getUserId(), user.getUserId());
+    }
 }

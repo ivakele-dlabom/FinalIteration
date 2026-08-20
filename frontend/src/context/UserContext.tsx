@@ -30,9 +30,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const fetchUser = useCallback(
     async (token: string) => {
       try {
-        const res = await fetch("/api/user/me", {
+        const res = await fetch("http://localhost:8089/api/users/me", {
+          method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
           },
         });
 

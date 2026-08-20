@@ -4,6 +4,8 @@ import com.finaliteration.backend.dto.UpdateUserRequest;
 import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +17,19 @@ import java.util.Map;
 public class UserController {
 
     private final UserService userService;
+    private final Logger logger = LoggerFactory.getLogger(UserController.class);
+
+    @GetMapping("/me")
+    public ResponseEntity<Map<String, String>> getCurrentUser(@RequestHeader("Authorization") String token) {
+        logger.info("Received token: {}", token);
+        User user = userService.getCurrentUser(token);
+        logger.info("User: {}", user);
+        return ResponseEntity.ok(Map.of(
+                "username", user.getUsername(),
+                "email", user.getEmail(),
+                "userRole", user.getUserRole()
+        ));
+    }
 
     @GetMapping("/{email}")
     public ResponseEntity<Map<String, String>> getUser(@PathVariable String email) {

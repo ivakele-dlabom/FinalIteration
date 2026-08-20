@@ -1,5 +1,6 @@
 package com.finaliteration.backend.controller;
 
+import com.finaliteration.backend.model.FriendList;
 import com.finaliteration.backend.model.FriendRequest;
 import com.finaliteration.backend.service.FriendService;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,18 @@ import java.util.Map;
 public class FriendController {
 
     private final FriendService friendService;
+
+    @GetMapping("/{email}")
+    public ResponseEntity<List<Map<String, Object>>> getFriends(@PathVariable String email) {
+        List<FriendList> friends = friendService.getFriends(email);
+        List<Map<String, Object>> response = friends.stream()
+                .map(f -> Map.<String, Object>of(
+                        "userId1", f.getUser1Id(),
+                        "userId2", f.getUser2Id()
+                ))
+                .toList();
+        return ResponseEntity.ok(response);
+    }
 
     @PostMapping("/request")
     public ResponseEntity<Map<String, String>> sendFriendRequest(@RequestBody Map<String, String> body) {

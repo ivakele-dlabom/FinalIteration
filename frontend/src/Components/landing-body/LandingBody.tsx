@@ -7,7 +7,7 @@ import {LeftLandingSection} from "./LeftLandingSection.tsx";
 
 export default function LandingBody() {
     return (
-        <>
+        <section className="mt-22">
             <Navbar/>
             <div className="landing-body-container">
                 <LeftLandingSection/>
@@ -17,6 +17,6 @@ export default function LandingBody() {
                 </div>
                 <RightLandingSection/>
             </div>
-        </>
+        </section>
     )
 }

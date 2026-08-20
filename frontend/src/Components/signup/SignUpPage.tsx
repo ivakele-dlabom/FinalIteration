@@ -2,6 +2,10 @@ import React, { useState } from "react";
 import { User, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import "./SignUpPage.css";
 import {useNavigate} from "react-router-dom";
+import { toast } from "@/Components/ui/toast.tsx";
+
+
+
 export interface SignupResponse {
   token: string,
   username: string,
@@ -59,10 +63,11 @@ const SignUpPage: React.FC<SignUpPageProps> = ({
       });
 
       // sign in successful
+      toast.add({ title: "Success", description: "You have been signed up successfully!" })
       navigate("/login")
 
     } catch (error) {
-      console.error('Error:', error);
+      toast.add({ title: "Error", description: "Failed to sign up. Please try again." })
     }
   };
 

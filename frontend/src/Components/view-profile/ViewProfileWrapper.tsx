@@ -7,6 +7,28 @@ import {useUser} from "../../context/UserContext.tsx";
 import {useNavigate} from "react-router-dom";
 import { toast } from '@/Components/ui/toast.tsx'
 
+interface Friend {
+  userId1: number;
+  userId2: number;
+}
+
+interface Badge {
+    "badgeId": number,
+    "badgeName": string,
+    "badgeDescription": string,
+    "dateEarned": string
+  }
+
+  interface ChatRoom {
+    roomId: number;
+    groupName: string;
+    publicStatus: "public" | "private"; // adjust union if there are other possible values
+    groupInfo: string;
+    descr: string;
+    createdDate: string; // ISO date string (e.g. "2026-05-10")
+
+  }
+
 type ResponseUser  = {
     username: string,
     email: string,
@@ -14,7 +36,12 @@ type ResponseUser  = {
     userBio: string
 }
 export default function ViewProfileWrapper()  {
-    const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [friends, setFriends] = useState<Friend[]>([]);
+  const [badges, setBadges] = useState<Badge[]>([]);
+  const [chatRooms, setChatRooms] = useState<ChatRoom[]>([]);
+
+
     const { user, setUser } = useUser();
     const [responseUser, setResponseUser] = useState<ResponseUser | undefined>()
     const navigate = useNavigate();
@@ -31,23 +58,62 @@ export default function ViewProfileWrapper()  {
     }
 
     const fetchUser = async () => {
-                // Get the token from the storage
-                const response = await fetch(`http://localhost:8089/${user.email}`, {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`,
-                    },
-                })
+      // Get the token from the storage
+      const response = await fetch(`http://localhost:8089/api/users/${user.email}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+      })
 
-                const data: ResponseUser = await response.json();
-                setResponseUser(data);
-            }
+      const data: ResponseUser = await response.json();
+      setResponseUser(data);
+    }
+
+    const fetchFriends = async () => {
+        const response = await fetch(`http://localhost:8089/api/friends/${encodeURIComponent(user.email)}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+            },
+        });
+        const data: Friend[] = await response.json();
+        setFriends(data);
+    }
+
+    const fetchBadges = async () => {
+        const response = await fetch(`http://localhost:8089/api/badges-earned/${encodeURIComponent(user.email)}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+            },
+        });
+        const data: Badge[] = await response.json();
+        setBadges(data);
+    }
+
+    const fetchChatRooms = async () => {
+        const response = await fetch(`http://localhost:8089/api/chat-group/${encodeURIComponent(user.email)}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+            },
+        });
+        const data: ChatRoom[] = await response.json();
+        setChatRooms(data);
+    }
 
     useEffect(() => {
 
         try {
             fetchUser();
+            fetchFriends();
+            fetchBadges();
+            fetchChatRooms();
         } catch (err) {
 
           // Did not fetch the user, navigate to login
@@ -55,6 +121,8 @@ export default function ViewProfileWrapper()  {
             type: "error",
             description: "User not found. Please log in again.",
           })
+          // Resetting the user state and navigating to login
+          setUser(null);
           navigate("/login");
         }
     }, [fetchUser])
@@ -91,14 +159,14 @@ export default function ViewProfileWrapper()  {
         }
     }
 
-    const dummyStats: ProfileStats = {
-        friends: 34,
-        badges: 5,
-        chatRooms: 6
+    const stats: ProfileStats = {
+        friends: friends.length,
+        badges: badges.length,
+        chatRooms: chatRooms.length
     }
     return (
         <section className={"bg-[#6d9370] h-screen"}>
-            <ViewProfile stats={dummyStats} avatarUrl={AvatarImage} bio={ responseUser? responseUser.userBio: ""} name={user?.username ?? "Unknown"} coverUrl={Cover} achievements={[
+            <ViewProfile stats={stats} avatarUrl={AvatarImage} bio={ responseUser? responseUser.userBio: ""} name={user?.username ?? "Unknown"} coverUrl={Cover} achievements={[
                 {
                     id: "first",
                     title: "something",

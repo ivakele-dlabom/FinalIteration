@@ -3,6 +3,7 @@ package com.finaliteration.backend.service;
 import com.finaliteration.backend.dto.UpdateUserRequest;
 import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.repository.UserRepository;
+import com.finaliteration.backend.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final JwtService jwtService;
 
     public User getUserByEmail(String email) {
         return userRepository.findByEmail(email)
@@ -38,5 +40,11 @@ public class UserService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
         userRepository.delete(user);
+    }
+
+    public User getCurrentUser(String token) {
+        String username = jwtService.extractUsername(token);
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found with username: " + username));
     }
 }

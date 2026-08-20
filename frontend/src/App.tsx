@@ -10,18 +10,19 @@ import ViewProfileWrapper from "./Components/view-profile/ViewProfileWrapper.tsx
 
 function App() {
   return (
+    <BrowserRouter>
       <UserProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/signup" element={<SignUpPageWrapper />} />
-            <Route path={"/home"} element={<LandingBody/>}/>
-            <Route path={"/login"} element={<LoginPageWrapper/>}/>
-            <Route path={"/edit-profile"} element={<EditProfileWrapper/>} />
-            <Route path={"/profile"} element={<ViewProfileWrapper/>} />
-            <Route path={"/admin"} element={<AdminLandingPage/>}/>
-          </Routes>
-        </BrowserRouter>
+        <Routes>
+          <Route path="/signup" element={<SignUpPageWrapper />} />
+          <Route path={"/home"} element={<LandingBody/>}/>
+          <Route path={"/login"} element={<LoginPageWrapper/>}/>
+          <Route path={"/edit-profile"} element={<EditProfileWrapper/>} />
+          <Route path={"/profile"} element={<ViewProfileWrapper/>} />
+          <Route path={"/admin"} element={<AdminLandingPage/>}/>
+
+        </Routes>
       </UserProvider>
+    </BrowserRouter>
   )
 }
 
