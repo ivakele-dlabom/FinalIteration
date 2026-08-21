@@ -1,5 +1,9 @@
 import {useState} from 'react'
 import AcceptFriendRequestModal, {type MutualFriend} from "./AcceptFriendRequestModal.tsx";
+import {useModal} from "../../context/ModalContext.tsx";
+import {toast} from '@/Components/ui/toast.tsx';
+
+
 
 export interface FriendRequestData {
     requestId: number;
@@ -21,7 +25,7 @@ export const AcceptFriendRequestModalWrapper = ({
     mutualFriendsCount = 0,
     onResolved,
 }: AcceptFriendRequestModalWrapperProps) => {
-    const [isOpen, setIsOpen] = useState(true);
+  const {friendRequest: friendRequestState, setFriendRequest} = useModal();
 
     const handleOnAccept = async () => {
         try {
@@ -34,10 +38,10 @@ export const AcceptFriendRequestModalWrapper = ({
             });
 
             if (response.ok) {
-                setIsOpen(false);
+                setFriendRequest(false);
                 onResolved?.();
             } else {
-                console.error("Failed to accept friend request");
+                toast.add({ type: 'error', description: 'Failed to accept friend request' });
             }
         } catch (error) {
             console.error("Error accepting friend request:", error);
@@ -55,23 +59,23 @@ export const AcceptFriendRequestModalWrapper = ({
             });
 
             if (response.ok) {
-                setIsOpen(false);
+                setFriendRequest(false);
                 onResolved?.();
             } else {
-                console.error("Failed to decline friend request");
+              toast.add({ type: 'error', description: 'Failed to decline friend request' });
             }
         } catch (error) {
-            console.error("Error declining friend request:", error);
+          toast.add({ type: 'error', description: 'Failed to decline friend request' });
         }
     }
 
     const handleClose = () => {
-        setIsOpen(false);
+        setFriendRequest(false);
     }
 
     return (
         <AcceptFriendRequestModal
-            isOpen={isOpen}
+            isOpen={friendRequestState}
             name={friendRequest.senderUsername}
             avatarUrl={friendRequest.avatarUrl ?? "/avatars/default.jpg"}
             mutualAcceptFriends={mutualFriends}

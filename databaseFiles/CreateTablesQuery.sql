@@ -67,6 +67,17 @@ foreign key (chatAdminUserID) references SystemUser(userID),
 groupInfo varchar (1000),
 descr varchar (1000)
 );
+-- created to record chat group membership
+CREATE TABLE GroupMembership (
+    membershipID INT AUTO_INCREMENT PRIMARY KEY,
+    roomID INT NOT NULL,
+    userID INT NOT NULL,
+    joinedDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    memberStatus VARCHAR(20) DEFAULT 'active',
+    FOREIGN KEY (roomID) REFERENCES ChatGroup(roomID),
+    FOREIGN KEY (userID) REFERENCES SystemUser(userID),
+    UNIQUE KEY unique_membership (roomID, userID)
+);
 
 CREATE TABLE Activity
 (activityID INT auto_increment primary key,

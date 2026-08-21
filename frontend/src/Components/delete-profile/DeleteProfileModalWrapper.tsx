@@ -1,15 +1,16 @@
 import DeleteProfileModal from "./DeleteProfileModal.tsx";
 import {useUser} from "../../context/UserContext.tsx";
 import {useNavigate} from "react-router-dom";
+import {useModal} from "@/context/ModalContext.tsx";
+import {toast} from "@/Components/ui/toast.tsx";
 
-interface DeleteProfileModalWrapperProps {
-    isOpen: boolean;
-    onClose: () => void;
-}
 
-export default function DeleteProfileModalWrapper({isOpen, onClose}: DeleteProfileModalWrapperProps) {
+
+export default function DeleteProfileModalWrapper() {
     const {user, setUser} = useUser();
     const navigate = useNavigate();
+    const {deleteProfile, setDeleteProfile} = useModal();
+
 
     const handleConfirm = async () => {
         if (!user) return;
@@ -25,23 +26,23 @@ export default function DeleteProfileModalWrapper({isOpen, onClose}: DeleteProfi
             if (response.ok) {
                 setUser(null);
                 localStorage.removeItem('token');
-                onClose();
+                setDeleteProfile(false);
                 navigate("/login");
             } else {
-                console.error("Failed to delete profile");
+                toast.add({type: "error", description: "Failed to delete profile"})
             }
         } catch (error) {
-            console.error("Error deleting profile:", error);
+          toast.add({type: "error", description: "Failed to delete profile"})
         }
     }
 
     const handleCancel = () => {
-        onClose();
+        setDeleteProfile(false);
     }
 
     return (
         <DeleteProfileModal
-            isOpen={isOpen}
+            isOpen={deleteProfile}
             onConfirm={handleConfirm}
             onCancel={handleCancel}
         />

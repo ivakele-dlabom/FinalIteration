@@ -1,6 +1,7 @@
 package com.finaliteration.backend.controller;
 
 import com.finaliteration.backend.model.ChatGroup;
+import com.finaliteration.backend.model.GroupMembership;
 import com.finaliteration.backend.service.ChatGroupService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -32,5 +33,28 @@ public class ChatGroupController {
                 })
                 .toList();
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/join")
+    public ResponseEntity<Map<String, Object>> joinGroup(@RequestBody Map<String, Object> request) {
+        String email = (String) request.get("email");
+        Integer roomId = (Integer) request.get("roomId");
+
+        if (email == null || roomId == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "email and roomId are required"));
+        }
+
+        try {
+            GroupMembership membership = chatGroupService.joinGroup(email, roomId);
+            Map<String, Object> response = Map.of(
+                    "message", "Successfully joined the group",
+                    "userId", membership.getUserId(),
+                    "roomId", membership.getRoomId(),
+                    "joinedDate", membership.getJoinedDate().toString()
+            );
+            return ResponseEntity.ok(response);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
     }
 }
