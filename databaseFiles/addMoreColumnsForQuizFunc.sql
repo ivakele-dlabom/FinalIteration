@@ -45,3 +45,29 @@ ALTER TABLE challengequiz ADD CONSTRAINT chk_challenge_type CHECK (typeID = 1);
 ALTER TABLE quiz DROP COLUMN quizType;
 
 ALTER TABLE casualquiz MODIFY averageResult INT NULL;
+
+/*only if you have duplicates lik insert did*/
+/*ALTER TABLE species
+DROP COLUMN scientific_name,
+    DROP COLUMN common_name,
+    DROP COLUMN animal_type,
+    DROP COLUMN general_info,
+    DROP COLUMN identifying_features,
+    DROP COLUMN range_desc,
+    DROP COLUMN similar_species,
+    DROP COLUMN range_map,
+    MODIFY COLUMN spDescription VARCHAR(255) NULL;*/
+
+INSERT INTO species (animalID, scientificName, commonName, IUCNStatus, rangeMap, animalType, generalInfo, size, voice, diet, habitat, identifyingFeatures, breeding, similarSpecies, rangeDesc) VALUES (3, 'Python natalensis', 'Southern African Python', 'Least Concern', '', 'Reptile', 'A large non-venomous constrictor snake found in the nature reserve.', 'Up to 4.5 meters', 'Hissing sound when threatened', 'Small mammals birds and reptiles', 'Rocky outcrops grasslands and forest edges', 'Dark blotched pattern heavy body triangular head', 'Lays eggs female coils around clutch until hatching', 'African Rock Python', 'Found throughout the eastern regions of Southern Africa');
+
+SELECT * FROM species;
+
+
+
+
+
+
+
+
+
+
