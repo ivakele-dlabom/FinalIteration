@@ -2,39 +2,37 @@ package com.finaliteration.backend.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDateTime;
-import java.util.Map;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "quiz_attempt")
+@Table(name = "quizattempt")
 public class QuizAttempt {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "quizAttemptID", nullable = false)
-    private Integer id;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "quizID", nullable = false)
-    private Quiz quiz;
+    @Column(name = "attemptID")
+    private Integer attemptId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "userID", nullable = false)
     private User user;
 
-    @ElementCollection
-    @CollectionTable(name = "quiz_attempt_answers", joinColumns = @JoinColumn(name = "quizAttemptID"))
-    @MapKeyColumn(name = "question_id")
-    @Column(name = "selected_answer", length = 500)
-    private Map<String, String> answers;
+    @Column(name = "quizID")
+    private Integer quizId;
 
-    @Column(name = "score", nullable = false)
-    private Integer score;
+    @Column(name = "typeID")
+    private Integer typeId;
 
-    @Column(name = "submittedAt", nullable = false)
-    private LocalDateTime submittedAt;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumns({
+            @JoinColumn(name = "quizID", referencedColumnName = "quizID", insertable = false, updatable = false),
+            @JoinColumn(name = "typeID", referencedColumnName = "typeID", insertable = false, updatable = false)
+    })
+    private Quiz quiz;
+
+    @Column(name = "result")
+    private Integer result;
 }

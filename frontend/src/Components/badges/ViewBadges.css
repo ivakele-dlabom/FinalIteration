@@ -1,0 +1,78 @@
+.view-badges-page {
+    min-height: 100vh;
+    background-color: #a8c98a;
+    padding: 40px 60px;
+    font-family: "Agrandir", sans-serif;
+}
+
+.your-badges {
+    text-align: center;
+    color: #2e3d23;
+    font-family: "Agrandir", sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+}
+
+.badge-status {
+    text-align: center;
+    color: #3c502e;
+    font-family: "Agrandir", sans-serif;
+}
+
+.badge-error {
+    text-align: center;
+    color: #ff3131;
+    font-family: "Agrandir", sans-serif;
+}
+
+.view-badges-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.badge-section {
+    background-color: #3c502e;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.badge-picture {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.badge-name {
+    color: #ffffff;
+    font-family: "Agrandir", sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.badge-description {
+    color: #e0efd9;
+    font-family: "Agrandir", sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.badge-date {
+    background-color: #7fa96c;
+    color: #ffffff;
+    font-family: "Agrandir", sans-serif;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 8px;
+}

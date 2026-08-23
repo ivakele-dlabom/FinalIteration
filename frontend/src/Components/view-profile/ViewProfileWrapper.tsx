@@ -108,6 +108,7 @@ export default function ViewProfileWrapper()  {
         setChatRooms(data);
     }
 
+
     useEffect(() => {
 
         try {

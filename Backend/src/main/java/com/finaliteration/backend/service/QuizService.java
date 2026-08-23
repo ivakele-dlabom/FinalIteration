@@ -3,27 +3,15 @@ package com.finaliteration.backend.service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import com.finaliteration.backend.model.Quiz;
-import com.finaliteration.backend.model.QuizAttempt;
-import com.finaliteration.backend.model.QuizQuestion;
-import com.finaliteration.backend.model.QuizType;
-import com.finaliteration.backend.model.User;
-import com.finaliteration.backend.repository.QuizAttemptRepository;
-import com.finaliteration.backend.repository.QuizQuestionRepository;
-import com.finaliteration.backend.repository.QuizRepository;
-import com.finaliteration.backend.dto.QuizCreateRequest;
-import com.finaliteration.backend.dto.QuizQuestionCreateRequest;
-import com.finaliteration.backend.dto.QuizQuestionResponse;
-import com.finaliteration.backend.dto.QuizResponse;
-import com.finaliteration.backend.dto.QuizSubmissionRequest;
-import com.finaliteration.backend.dto.QuizSubmissionResponse;
+import com.finaliteration.backend.model.*;
+import com.finaliteration.backend.repository.*;
+import com.finaliteration.backend.dto.*;
 import com.finaliteration.backend.exception.ForbiddenActionException;
 import com.finaliteration.backend.exception.InvalidQuizDataException;
 import com.finaliteration.backend.exception.QuizNotFoundException;
@@ -37,7 +25,13 @@ public class QuizService {
     private final QuizRepository quizRepository;
     private final QuizQuestionRepository quizQuestionRepository;
     private final QuizAttemptRepository quizAttemptRepository;
+    private final QuestionRepository questionRepository;
+    private final QuizOptionRepository quizOptionRepository;
+    private final SpeciesRepository speciesRepository;
+    private final CasualQuizRepository casualQuizRepository;
+    private final ChallengeQuizRepository challengeQuizRepository;
 
+    @Transactional
     public QuizResponse createQuiz(QuizCreateRequest request) {
         User currentUser = getCurrentUser();
         requireAdmin(currentUser);
@@ -46,8 +40,8 @@ public class QuizService {
         QuizType type = parseQuizType(request.getType());
 
         Quiz quiz = Quiz.builder()
-                .title(request.getTitle())
                 .type(type)
+                .title(request.getTitle())
                 .description(request.getDescription())
                 .numberOfQuestions(request.getNumberOfQuestions())
                 .openingDate(request.getOpeningDate())
@@ -56,6 +50,74 @@ public class QuizService {
                 .build();
 
         quiz = quizRepository.save(quiz);
+        if (type == QuizType.CASUAL) {
+            CasualQuiz casualQuiz = CasualQuiz.builder()
+                    .quizId(quiz.getId())
+                    .typeId(0)
+                    .averageResult(null)
+                    .build();
+            casualQuizRepository.save(casualQuiz);
+        } else {
+            ChallengeQuiz challengeQuiz = ChallengeQuiz.builder()
+                    .quizId(quiz.getId())
+                    .typeId(1)
+                    .attempted(false)
+                    .build();
+            challengeQuizRepository.save(challengeQuiz);
+        }
+
+        List<Integer> questionIds = new ArrayList<>();
+
+        if (request.getNewQuestions() != null) {
+            for (NewQuestionRequest nq : request.getNewQuestions()) {
+                Species species = speciesRepository.findById(nq.getSpeciesId())
+                        .orElseThrow(() -> new InvalidQuizDataException(
+                                "Species not found: " + nq.getSpeciesId()));
+
+                Question question = new Question();
+                question.setSpeciesID(species);
+                question.setQuestionText(nq.getQuestionText());
+                question = questionRepository.save(question);
+
+                QuizOption correct = QuizOption.builder()
+                        .question(question)
+                        .optionText(nq.getCorrectAnswer())
+                        .isCorrect(true)
+                        .build();
+                quizOptionRepository.save(correct);
+
+                for (String incorrect : nq.getIncorrectAnswers()) {
+                    QuizOption wrong = QuizOption.builder()
+                            .question(question)
+                            .optionText(incorrect)
+                            .isCorrect(false)
+                            .build();
+                    quizOptionRepository.save(wrong);
+                }
+
+                questionIds.add(question.getId());
+            }
+        }
+
+        // Handle questions selected from the bank
+        if (request.getExistingQuestionIds() != null) {
+            for (Integer qid : request.getExistingQuestionIds()) {
+                if (!questionRepository.existsById(qid)) {
+                    throw new InvalidQuizDataException("Question not found: " + qid);
+                }
+                questionIds.add(qid);
+            }
+        }
+
+        for (Integer qid : questionIds) {
+            QuizQuestion link = QuizQuestion.builder()
+                    .quizId(quiz.getId())
+                    .quizType(type)
+                    .question(qid)
+                    .build();
+            quizQuestionRepository.save(link);
+        }
+
         return toQuizResponse(quiz);
     }
 
@@ -66,18 +128,10 @@ public class QuizService {
 
     private void validateQuizCreateRequest(QuizCreateRequest request) {
         List<String> missing = new ArrayList<>();
-        if (request.getTitle() == null || request.getTitle().isBlank()) {
-            missing.add("title");
-        }
-        if (request.getType() == null || request.getType().isBlank()) {
-            missing.add("type");
-        }
-        if (request.getOpeningDate() == null) {
-            missing.add("openingDate");
-        }
-        if (request.getClosingDate() == null) {
-            missing.add("closingDate");
-        }
+        if (request.getTitle() == null || request.getTitle().isBlank()) missing.add("title");
+        if (request.getType() == null || request.getType().isBlank()) missing.add("type");
+        if (request.getOpeningDate() == null) missing.add("openingDate");
+        if (request.getClosingDate() == null) missing.add("closingDate");
         if (!missing.isEmpty()) {
             throw new InvalidQuizDataException("Missing required fields: " + String.join(", ", missing));
         }
@@ -85,118 +139,46 @@ public class QuizService {
 
     private QuizType parseQuizType(String typeStr) {
         try {
-            return QuizType.valueOf(typeStr);
+            return QuizType.valueOf(typeStr.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new InvalidQuizDataException("Invalid quiz type: " + typeStr);
         }
     }
 
-    public QuizQuestionResponse addQuestion(Integer quizId, QuizQuestionCreateRequest request) {
-        User currentUser = getCurrentUser();
-        requireAdmin(currentUser);
-
-        Quiz quiz = quizRepository.findById(quizId)
-                .orElseThrow(() -> new QuizNotFoundException("Quiz not found: " + quizId));
-
-        validateQuestionCreateRequest(request);
-
-        QuizQuestion question = QuizQuestion.builder()
-                .quiz(quiz)
-                .questionText(request.getQuestionText())
-                .correctAnswer(request.getCorrectAnswer())
-                .incorrectAnswers(request.getIncorrectAnswers())
-                .imageUrl(request.getImageUrl())
-                .build();
-
-        question = quizQuestionRepository.save(question);
-        return toQuestionResponse(question);
-    }
-
-    private void validateQuestionCreateRequest(QuizQuestionCreateRequest request) {
-        List<String> missing = new ArrayList<>();
-        if (request.getQuestionText() == null || request.getQuestionText().isBlank()) {
-            missing.add("questionText");
-        }
-        if (request.getCorrectAnswer() == null || request.getCorrectAnswer().isBlank()) {
-            missing.add("correctAnswer");
-        }
-        if (request.getIncorrectAnswers() == null || request.getIncorrectAnswers().size() != 3) {
-            missing.add("incorrectAnswers (must contain exactly 3 entries)");
-        }
-        if (!missing.isEmpty()) {
-            throw new InvalidQuizDataException("Invalid question data: " + String.join(", ", missing));
-        }
-    }
-
     public List<QuizQuestionResponse> getQuestionsForQuiz(Integer quizId) {
-        if (!quizRepository.existsById(quizId)) {
-            throw new QuizNotFoundException("Quiz not found: " + quizId);
+        List<QuizQuestion> links = quizQuestionRepository.findByQuizId(quizId);
+        if (links.isEmpty()) {
+            throw new QuizNotFoundException("Quiz not found or has no questions: " + quizId);
         }
-        return quizQuestionRepository.findByQuizId(quizId)
-                .stream().map(this::toQuestionResponse).toList();
-    }
-
-    public QuizSubmissionResponse submitQuizAttempt(Integer quizId, QuizSubmissionRequest request) {
-        User currentUser = getCurrentUser();
-        Quiz quiz = quizRepository.findById(quizId)
-                .orElseThrow(() -> new QuizNotFoundException("Quiz not found: " + quizId));
-
-        List<QuizQuestion> questions = quizQuestionRepository.findByQuizId(quizId);
-        Map<Integer, String> correctById = questions.stream()
-                .collect(Collectors.toMap(QuizQuestion::getId, QuizQuestion::getCorrectAnswer));
-
-        Map<String, String> submitted = request.getAnswers() == null ? Map.of() : request.getAnswers();
-        int score = 0;
-        for (Map.Entry<String, String> entry : submitted.entrySet()) {
-            Integer questionId = parseQuestionIdOrNull(entry.getKey());
-            if (questionId == null || !correctById.containsKey(questionId)) {
-                continue; // unknown question id excluded from scoring
-            }
-            if (correctById.get(questionId).equals(entry.getValue())) {
-                score++;
-            }
-        }
-
-        QuizAttempt attempt = QuizAttempt.builder()
-                .quiz(quiz)
-                .user(currentUser)
-                .answers(submitted)
-                .score(score)
-                .submittedAt(LocalDateTime.now())
-                .build();
-        attempt = quizAttemptRepository.save(attempt);
-
-        return QuizSubmissionResponse.builder()
-                .attemptId(attempt.getId())
-                .score(score)
-                .totalQuestions(questions.size())
-                .submittedAt(attempt.getSubmittedAt())
-                .build();
-    }
-
-    private Integer parseQuestionIdOrNull(String key) {
-        try {
-            return Integer.valueOf(key);
-        } catch (NumberFormatException e) {
-            return null;
-        }
+        return links.stream().map(link -> toQuestionResponse(link.getQuestionRef())).toList();
     }
 
     public List<QuizQuestionResponse> searchQuestionBank(String search) {
-        List<QuizQuestion> results = (search == null || search.isBlank())
-                ? quizQuestionRepository.findAll()
-                : quizQuestionRepository.findByQuestionTextContainingIgnoreCase(search);
+        List<Question> results = (search == null || search.isBlank())
+                ? questionRepository.findAll()
+                : questionRepository.findByQuestionTextContainingIgnoreCase(search);
         return results.stream().map(this::toQuestionResponse).toList();
     }
 
-    private QuizQuestionResponse toQuestionResponse(QuizQuestion question) {
+    private QuizQuestionResponse toQuestionResponse(Question question) {
+        List<QuizOption> options = quizOptionRepository.findByQuestion_Id(question.getId());
+        List<QuizQuestionResponse.OptionResponse> optionResponses = options.stream()
+                .map(o -> QuizQuestionResponse.OptionResponse.builder()
+                        .optionId(o.getOptionId())
+                        .optionText(o.getOptionText())
+                        .isCorrect(o.getIsCorrect())
+                        .build())
+                .toList();
+
+        Integer speciesId = question.getSpeciesID() != null
+                ? question.getSpeciesID().getSpeciesId()
+                : null;
+
         return QuizQuestionResponse.builder()
-                .id(question.getId())
-                .quizId(question.getQuiz().getId())
+                .questionId(question.getId())
                 .questionText(question.getQuestionText())
-                .correctAnswer(question.getCorrectAnswer())
-                .incorrectAnswers(question.getIncorrectAnswers())
-                .imageUrl(question.getImageUrl())
+                .speciesId(speciesId)
+                .options(optionResponses)
                 .build();
     }
 

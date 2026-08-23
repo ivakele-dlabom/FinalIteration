@@ -2,36 +2,37 @@ package com.finaliteration.backend.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.util.List;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "quiz_question")
+@Table(name = "quizquestion")
+@IdClass(QuizQuestionId.class)
 public class QuizQuestion {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "quizQuestionID", nullable = false)
-    private Integer id;
+    @Column(name = "quizID")
+    private Integer quizId;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "quizID", nullable = false)
+    @Id
+    @Enumerated(EnumType.ORDINAL)
+    @Column(name = "typeID")
+    private QuizType quizType;
+
+    @Id
+    @Column(name = "questionID")
+    private Integer question;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumns({
+            @JoinColumn(name = "quizID", referencedColumnName = "quizID", insertable = false, updatable = false),
+            @JoinColumn(name = "typeID", referencedColumnName = "typeID", insertable = false, updatable = false)
+    })
     private Quiz quiz;
 
-    @Column(name = "questionText", nullable = false, length = 1000)
-    private String questionText;
-
-    @Column(name = "correctAnswer", nullable = false, length = 500)
-    private String correctAnswer;
-
-    @ElementCollection
-    @CollectionTable(name = "quiz_question_incorrect_answers", joinColumns = @JoinColumn(name = "quizQuestionID"))
-    @Column(name = "incorrectAnswer", length = 500)
-    private List<String> incorrectAnswers;
-
-    @Column(name = "imageUrl", length = 1000)
-    private String imageUrl;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "questionID", insertable = false, updatable = false)
+    private Question questionRef;
 }

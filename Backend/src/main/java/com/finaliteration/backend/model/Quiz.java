@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Entity
 @Table(name = "quiz")
+@IdClass(QuizId.class)
 public class Quiz {
 
     @Id
@@ -17,12 +18,13 @@ public class Quiz {
     @Column(name = "quizID", nullable = false)
     private Integer id;
 
+    @Id
+    @Enumerated(EnumType.ORDINAL)
+    @Column(name = "typeID", nullable = false)
+    private QuizType type;
+
     @Column(name = "title", nullable = false, length = 200)
     private String title;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "quizType", nullable = false, length = 20)
-    private QuizType type;
 
     @Column(name = "description", length = 1000)
     private String description;
