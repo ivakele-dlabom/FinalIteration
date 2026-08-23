@@ -31,6 +31,8 @@
 
 .delete-popup h2 {
     color:#3C502E;
+    font-family: "Georgia", serif;
+    font-weight: 400;
     font-size: 22px;
     margin-bottom: 24px;
 }
@@ -58,6 +60,7 @@
 .delete-popup-warning {
     font-weight: bold;
     margin-bottom: 24px;
+    text-align:center;
 }
 
 .delete-popup-buttons {
@@ -67,12 +70,14 @@
 }
 
 .delete-popup-btn-delete {
-    background-color: #E74C3C;
-    color: #000000;
+    background-color: #FF3131;
+    color: #FFFFFF;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 10px 20px;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
     cursor: pointer;
 }
 
@@ -80,8 +85,10 @@
     background-color: #7FA96C;
     color: #FFFFFF;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 10px 20px;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
     cursor: pointer;
 }
