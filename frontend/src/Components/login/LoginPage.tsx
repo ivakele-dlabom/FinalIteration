@@ -61,10 +61,15 @@ const LoginPage: React.FC<LoginPageProps> = ({
         username: data.username,
         userRole: data.userRole
       }
-      setUser(loggedInUser);
-      localStorage.setItem('token', data.token);
-      navigate("/home");
-      return;
+     setUser(loggedInUser);
+     localStorage.setItem('token', data.token);
+
+     if (data.userRole === "ADMIN") {
+       navigate("/admin");
+     } else {
+       navigate("/home");
+     }
+     return;
 
 
 
