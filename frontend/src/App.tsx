@@ -13,6 +13,8 @@ import CreateActivity from "./Components/create-activity/CreateActivity.tsx"
 import UpdateActivityWrapper from "./Components/update-activity/UpdateActivityWrapper.tsx"
 import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
 import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
+import CreateQuizPage from "./Components/create-quiz/CreateQuizPage.tsx";
+import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";
 
 function App() {
   return (
@@ -32,6 +34,8 @@ function App() {
             <Route path={"/new-goal"} element={<SetIdentificationGoal/>}/>
            <Route path={"/update-activity/:activityId"} element={<UpdateActivityWrapper/>}/>
            <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
+           <Route path={"/set-quiz"} element={<CreateQuizPage/>}/>
+           <Route path={"/register-animal"} element={<RegisterAnimal/>}/>
 
         </Routes>
       </UserProvider>
