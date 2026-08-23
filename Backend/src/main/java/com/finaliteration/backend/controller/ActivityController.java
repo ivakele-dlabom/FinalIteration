@@ -62,6 +62,13 @@ public class ActivityController {
         activityService.joinActivity(activityId, currentUser);
         return ResponseEntity.ok().build();
     }
+    @PostMapping("/{activityId}/invite/{friendUserId}")
+    public ResponseEntity<Void> inviteFriend(@PathVariable Integer activityId,
+                                             @PathVariable Integer friendUserId,
+                                             @AuthenticationPrincipal User currentUser) {
+        activityService.inviteFriendToActivity(activityId, currentUser, friendUserId);
+        return ResponseEntity.ok().build();
+    }
 
     @DeleteMapping("/{activityId}/leave")
     public ResponseEntity<Void> leaveActivity(@PathVariable Integer activityId,

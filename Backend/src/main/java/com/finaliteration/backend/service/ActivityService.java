@@ -7,15 +7,21 @@ import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.Activity;
 import com.finaliteration.backend.model.ActivityMember;
 import com.finaliteration.backend.model.ChatGroup;
+import com.finaliteration.backend.model.Notification;
 import com.finaliteration.backend.model.User;
+import com.finaliteration.backend.model.UserNotification;
 import com.finaliteration.backend.repository.ActivityMemberRepository;
 import com.finaliteration.backend.repository.ActivityRepository;
 import com.finaliteration.backend.repository.ChatGroupRepository;
+import com.finaliteration.backend.repository.NotificationRepository;
+import com.finaliteration.backend.repository.UserNotificationRepository;
+import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -26,6 +32,9 @@ public class ActivityService {
     private final ActivityRepository activityRepository;
     private final ActivityMemberRepository activityMemberRepository;
     private final ChatGroupRepository chatGroupRepository;
+    private final NotificationRepository notificationRepository;
+    private final UserNotificationRepository userNotificationRepository;
+    private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
     public List<ActivityResponse> getPublicActivities() {
@@ -125,6 +134,36 @@ public class ActivityService {
                 .orElseThrow(() -> new ResourceNotFoundException("You are not a member of this activity"));
 
         activityMemberRepository.delete(membership);
+    }
+
+    public void inviteFriendToActivity(Integer activityId, User inviter, Integer friendUserId) {
+        Activity activity = getActivityEntityById(activityId);
+
+        checkIsActivityAdmin(activityId, inviter.getUserId());
+
+        User friend = userRepository.findById(friendUserId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + friendUserId));
+
+        if (activityMemberRepository.existsByUserIdAndActivityId(friendUserId, activityId)) {
+            throw new IllegalArgumentException("This user is already a member of the activity");
+        }
+
+        Notification notification = Notification.builder()
+                .sender(inviter)
+                .recipient(friend)
+                .activity(activity)
+                .description(inviter.getUsername() + " invited you to " + activity.getTitle())
+                .timeToSend(LocalTime.now())
+                .dateToSend(LocalDate.now())
+                .type("ACTIVITY_INVITE")
+                .build();
+        Notification savedNotification = notificationRepository.save(notification);
+
+        UserNotification userNotification = UserNotification.builder()
+                .userId(friend.getUserId())
+                .notificationId(savedNotification.getNotificationId())
+                .build();
+        userNotificationRepository.save(userNotification);
     }
 
     private Activity getActivityEntityById(Integer activityId) {

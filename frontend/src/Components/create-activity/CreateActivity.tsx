@@ -2,6 +2,7 @@ import {useState} from"react";
 import type { FormEvent } from "react";
 import "./CreateActivity.css"
 import Navbar from "../navBar/NavBar.tsx";
+import InviteFriendsToActivityWrapper from "./invite-friends/InviteFriendsToActivityWrapper.tsx";
 
 type Activity = {
     name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private", createGroup: boolean
@@ -16,6 +17,36 @@ export default function CreateActivity(){
     const [visibility, setVisibility] = useState<"public" | "private">("private");
     const[createChatGroup, setCreateChatGroup] = useState(false);
     const [error, setError] = useState("");
+    const [showInviteFriends, setShowInviteFriends] = useState(false);
+    const [selectedFriendIds, setSelectedFriendIds] = useState<Set<string>>(new Set());
+
+    function handleToggleFriend(friendId: string) {
+        setSelectedFriendIds((prev) => {
+            const next = new Set(prev);
+            if (next.has(friendId)) {
+                next.delete(friendId);
+            } else {
+                next.add(friendId);
+            }
+            return next;
+        });
+    }
+
+    async function sendInvites(activityId: number) {
+        const token = localStorage.getItem("token");
+        for (const friendId of selectedFriendIds) {
+            try {
+                await fetch(`http://localhost:8089/api/activities/${activityId}/invite/${friendId}`, {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+            } catch (err) {
+                console.error(`Failed to invite friend ${friendId}`, err);
+            }
+        }
+    }
 
     async function handleSave(e: FormEvent){
         e.preventDefault();
@@ -52,6 +83,11 @@ export default function CreateActivity(){
 
             const savedActivity = await response.json();
             console.log("Activity saved:", savedActivity);
+
+            if (selectedFriendIds.size > 0) {
+                await sendInvites(savedActivity.activityId);
+            }
+
             handleCancel();
         } catch (err) {
             setError("Could not connect to the server.");
@@ -59,8 +95,7 @@ export default function CreateActivity(){
         }
     }
 function handleInviteFriends(){
-        // need to figure this out once have invite friends use case
-        console.log("Invite Friends clicked");
+        setShowInviteFriends(true);
     }
     function handleCancel(){
         setName("");
@@ -70,6 +105,7 @@ function handleInviteFriends(){
         setDescription("");
         setVisibility("private");
         setCreateChatGroup(false);
+        setSelectedFriendIds(new Set());
         console.log("Cancelled");
     }
     return(
@@ -114,7 +150,7 @@ function handleInviteFriends(){
                     </label>
                     </div>
                     <div className="new-activity-invite">
-                    <button type="button" name="inviteToActivity" className="new-activity-inviteBtn" onClick={handleInviteFriends}>Invite Friends</button>
+                    <button type="button" name="inviteToActivity" className="new-activity-inviteBtn" onClick={handleInviteFriends}>Invite Friends{selectedFriendIds.size > 0 ? ` (${selectedFriendIds.size})` : ""}</button>
                     </div>
 
                     <div className ="new-activity-create-chat">
@@ -135,6 +171,13 @@ function handleInviteFriends(){
             </div>
 
         </form>
+        {showInviteFriends && (
+            <InviteFriendsToActivityWrapper
+                selectedIds={selectedFriendIds}
+                onToggle={handleToggleFriend}
+                onClose={() => setShowInviteFriends(false)}
+            />
+        )}
         </>
         )
 
