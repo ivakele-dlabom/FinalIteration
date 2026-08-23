@@ -25,6 +25,9 @@ public class Badge {
     @Column(name = "badgeDescription", nullable = false, length = 100)
     private String badgeDescription;
 
+    @Column(name = "badgeImgType", length = 50)
+    private String badgeImgType;
+
     @Lob
     @Basic(fetch = FetchType.LAZY)
     @Column(name = "badgeImg")

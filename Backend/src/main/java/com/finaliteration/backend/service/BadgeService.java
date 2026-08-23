@@ -48,6 +48,7 @@ public class BadgeService {
         MultipartFile photo = badgeRequest.getPhoto();
         if (photo != null && !photo.isEmpty()) {
             badge.setBadgeImg(photo.getBytes());
+            badge.setBadgeImgType(photo.getContentType());
         }
 
         Badge savedBadge = badgeRepository.save(badge);
@@ -101,4 +102,5 @@ public class BadgeService {
             throw new IllegalArgumentException("Badge description is required");
         }
     }
+
 }
