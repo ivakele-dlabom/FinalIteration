@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface IdentificationGoalRepository extends JpaRepository<IdentificationGoal, Integer> {
-    List<IdentificationGoal> findByUser(User user);
+    List<IdentificationGoal> findByUser_UserId(Integer userId);
 }

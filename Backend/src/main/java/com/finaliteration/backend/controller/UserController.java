@@ -26,6 +26,7 @@ public class UserController {
         User user = userService.getCurrentUser(token);
         logger.info("User: {}", user);
         return ResponseEntity.ok(Map.of(
+                "userId", user.getUserId().toString(),
                 "username", user.getUsername(),
                 "email", user.getEmail(),
                 "userRole", user.getUserRole()
