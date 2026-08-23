@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -20,20 +21,14 @@ public class SpeciesController {
 
     private final SpeciesService speciesService;
 
-    //Get all species
     @GetMapping
     public ResponseEntity<List<SpeciesResponse>> getAllSpecies() {
         List<SpeciesResponse> response = speciesService.getAllSpecies();
         return ResponseEntity.ok(response);
     }
 
-    //Get all species by animalID
-    @GetMapping("/{animalId}")
+    @GetMapping("/by-animal-group/{animalId}")
     public ResponseEntity<List<SpeciesResponse>> getSpeciesByAnimalGroupId(@PathVariable Integer animalId) {
-        if(animalId == null) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
-
         List<SpeciesResponse> response = speciesService.getSpeciesByAnimalGroupId(animalId);
         return ResponseEntity.ok(response);
     }
@@ -54,23 +49,26 @@ public class SpeciesController {
     }
 
     @GetMapping("/species-search")
-    public ResponseEntity<List<SpeciesSearchRequest>> getSpeciesSearchList()
-    {List<SpeciesSearchRequest> response = speciesService.getAllSpeciesSearchNames();
+    public ResponseEntity<List<SpeciesSearchRequest>> getSpeciesSearchList() {
+        List<SpeciesSearchRequest> response = speciesService.getAllSpeciesSearchNames();
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<SpeciesResponse> createSpecies(@ModelAttribute SpeciesRequest request) throws IOException {
         SpeciesResponse response = speciesService.createSpecies(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PutMapping(value = "{speciesId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping(value = "/{speciesId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<SpeciesResponse> updateSpecies(@PathVariable Integer speciesId, @ModelAttribute SpeciesRequest request) throws IOException {
         SpeciesResponse response = speciesService.updatedSpecies(speciesId, request);
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{speciesId}")
     public ResponseEntity<Void> deleteSpecies(@PathVariable Integer speciesId) {
         speciesService.deleteSpecies(speciesId);

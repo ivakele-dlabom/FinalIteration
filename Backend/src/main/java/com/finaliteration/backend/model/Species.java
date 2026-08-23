@@ -38,7 +38,7 @@ public class Species {
 
     @Lob
     @Basic(fetch = FetchType.LAZY)
-    @Column (name = "rangeMap", nullable = false)
+    @Column(name = "rangeMap", nullable = false, columnDefinition = "LONGBLOB")
     @Getter @Setter
     private byte[] rangeMap;
 

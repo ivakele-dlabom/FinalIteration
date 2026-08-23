@@ -1,14 +1,24 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import type {FormEvent} from "react";
+import {useNavigate} from "react-router-dom";
 import "./RegisterAnimal.css"
 import PhotoUpload from "./PhotoUpload.tsx";
 import MultiPhotoUpload from "./MultiPhotoUpload.tsx";
 import Navbar from "../navBar/NavBar.tsx";
 
-type Animal = {group: string; comName: string; sciName: string; size: string; voice: string; food: string; breeding: string; idFeatures: string; habitat:string; genHabits:string; similarSpecies: string; range: string; IUCN:string; photos:File[]; distributionMap:File|null; }
+type AnimalGroupOption = {
+    animalID: number;
+    anName: string;
+    anDescription: string;
+};
 
 export default function RegisterAnimal(){
-    const[animalGroup, setGroup]=useState("");
+    const navigate = useNavigate();
+
+    const[animalGroups, setAnimalGroups] = useState<AnimalGroupOption[]>([]);
+    const[groupsLoading, setGroupsLoading] = useState(true);
+
+    const[animalGroupId, setAnimalGroupId]=useState("");
     const[animalComName, setComName] = useState("");
     const[animalSciName, setSciName]=useState("");
     const[animalSize, setSize] = useState("");
@@ -17,31 +27,125 @@ export default function RegisterAnimal(){
     const[animalBreeding, setBreeding]=useState("");
     const[animalIdFeatures, setIdFeatures] = useState("");
     const[animalHabitat, setHabitat]=useState("");
-    const[animalGenHabits, setGenHabits] = useState("");
+    const[animalGeneralInfo, setGeneralInfo] = useState("");
     const[animalSimilarSpecies, setSimilarSpecies]=useState("");
     const[animalRange, setRange] = useState("");
     const[animalIUCN, setIUCN]=useState("");
     const[animalPhotos, setPhotos] = useState<File[]>([]);
     const[animalDistributionMap, setDistributionMap] = useState<File|null>(null);
     const[error, setError] = useState("");
+    const[saving, setSaving] = useState(false);
+
+    useEffect(() => {
+        async function fetchAnimalGroups() {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await fetch("http://localhost:8089/api/animal-group", {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch animal groups");
+                }
+
+                const data: AnimalGroupOption[] = await response.json();
+                setAnimalGroups(data);
+            } catch (err) {
+                console.error(err);
+                setError("Could not load animal groups.");
+            } finally {
+                setGroupsLoading(false);
+            }
+        }
+
+        fetchAnimalGroups();
+    }, []);
 
     function handleCancel(){
-        console.log("Cancelled");
-    }
-    function handleSave(e: FormEvent){
-        e.preventDefault();
-        if (!animalGroup || !animalComName.trim() || !animalSciName.trim() || !animalIUCN) {
-                setError("Please fill in all fields.");
-                return;
-            }
-        if (animalPhotos.length === 0) {
-                setError("Please upload at least one photo.");
-                return;
-            }
+        setAnimalGroupId("");
+        setComName("");
+        setSciName("");
+        setSize("");
+        setVoice("");
+        setFood("");
+        setBreeding("");
+        setIdFeatures("");
+        setHabitat("");
+        setGeneralInfo("");
+        setSimilarSpecies("");
+        setRange("");
+        setIUCN("");
+        setPhotos([]);
+        setDistributionMap(null);
         setError("");
+    }
 
-        const animal: Animal= {group:animalGroup,comName:animalComName,sciName:animalSciName,size:animalSize, voice:animalVoice,food:animalFood, breeding:animalBreeding,idFeatures:animalIdFeatures, habitat:animalHabitat, genHabits:animalGenHabits, similarSpecies:animalSimilarSpecies, range:animalRange, IUCN:animalIUCN, photos:animalPhotos,distributionMap:animalDistributionMap};
-        console.log("Animal Saved ", animal);
+    async function handleSave(e: FormEvent){
+        e.preventDefault();
+
+        if (!animalGroupId || !animalComName.trim() || !animalSciName.trim() || !animalIUCN || !animalGeneralInfo.trim()) {
+            setError("Please fill in all fields.");
+            return;
+        }
+        if (animalPhotos.length === 0) {
+            setError("Please upload at least one photo.");
+            return;
+        }
+        setError("");
+        setSaving(true);
+
+        const selectedGroup = animalGroups.find(g => g.animalID === Number(animalGroupId));
+
+        const formData = new FormData();
+        formData.append("animalId", animalGroupId);
+        formData.append("scientificName", animalSciName);
+        formData.append("commonName", animalComName);
+        formData.append("iucnStatus", animalIUCN);
+        formData.append("animalType", selectedGroup?.anName ?? "");
+        formData.append("generalInfo", animalGeneralInfo);
+        formData.append("size", animalSize);
+        formData.append("voice", animalVoice);
+        formData.append("diet", animalFood);
+        formData.append("habitat", animalHabitat);
+        formData.append("breeding", animalBreeding);
+        formData.append("identifyingFeatures", animalIdFeatures);
+        formData.append("similarSpecies", animalSimilarSpecies);
+        formData.append("rangeDesc", animalRange);
+
+        if (animalDistributionMap) {
+            formData.append("rangeMapFile", animalDistributionMap);
+        }
+        animalPhotos.forEach(photo => {
+            formData.append("photos", photo);
+        });
+
+        try {
+            const token = localStorage.getItem("token");
+            const response = await fetch("http://localhost:8089/api/species", {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+                body: formData,
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                setError(errData.error ?? "Failed to save animal.");
+                return;
+            }
+
+            const savedSpecies = await response.json();
+            console.log("Animal saved:", savedSpecies);
+            navigate("/admin");
+        } catch (err) {
+            setError("Could not connect to the server.");
+            console.error(err);
+        } finally {
+            setSaving(false);
+        }
     }
 
     return(
@@ -55,10 +159,11 @@ export default function RegisterAnimal(){
                 <div className="register-animal">
                     <div className="register-animal-col1">
                         <label>Animal Group: </label>
-                        <select name="group" value={animalGroup} onChange={event => setGroup(event.target.value)}>
-                            <option value="">Select Group...</option>
-                            <option value="Mammal">Mammal</option>
-                            <option value="Bird">Bird</option>
+                        <select name="group" value={animalGroupId} onChange={event => setAnimalGroupId(event.target.value)}>
+                            <option value="">{groupsLoading ? "Loading..." : "Select Group..."}</option>
+                            {animalGroups.map(group => (
+                                <option key={group.animalID} value={group.animalID}>{group.anName}</option>
+                            ))}
                         </select>
 
                         <label>Common Name:</label>
@@ -91,8 +196,8 @@ export default function RegisterAnimal(){
 
                     </div>
                     <div className="register-animal-col3">
-                        <label>General Habits:</label>
-                        <input id ="general-habits" className="register-animal-input" type="text" value={animalGenHabits} onChange={(e)=> setGenHabits(e.target.value)}/>
+                        <label>General Info:</label>
+                        <input id ="general-info" className="register-animal-input" type="text" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
 
                         <label>Similar Species:</label>
                         <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
@@ -122,7 +227,7 @@ export default function RegisterAnimal(){
                 </div>
                 {error && <p className="register-animal-error">{error}</p>}
                 <div className="register-animal-buttons">
-                    <button className="register-animal-btn-save" type="submit">SAVE</button>
+                    <button className="register-animal-btn-save" type="submit" disabled={saving}>{saving ? "SAVING..." : "SAVE"}</button>
                     <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>CANCEL</button>
                 </div>
 
@@ -130,7 +235,4 @@ export default function RegisterAnimal(){
         </div>
         </>
     )
-
-
-
 }

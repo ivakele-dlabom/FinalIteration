@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -26,6 +28,7 @@ public class SpeciesResponse {
     private String similarSpecies;
     private String rangeDesc;
     private String rangeMapURL;
+    private List<String> photoURLs;
 
     public static SpeciesResponse from(Species species) {
         return SpeciesResponse.builder()
@@ -43,7 +46,7 @@ public class SpeciesResponse {
                 .identifyingFeatures(species.getIdentifyingFeatures())
                 .similarSpecies(species.getSimilarSpecies())
                 .rangeDesc(species.getRangeDesc())
-                .rangeMapURL("/api/species/"+species.getSpeciesId()+"/range-map")//Links to controller call
+                .rangeMapURL("/api/species/" + species.getSpeciesId() + "/range-map")
                 .build();
     }
 }
