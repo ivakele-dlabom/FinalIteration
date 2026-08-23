@@ -1,29 +1,61 @@
-import { useState } from "react";
-import { useNotifications } from "./useNotification";
-import PopUpMessage from "./PopUpMessage";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useUser } from "../../context/UserContext.tsx";
 import "./NotificationBell.css";
 
+type NotificationItem = {
+    notificationId: number;
+    description: string;
+    type: string;
+    dateToSend: string;
+    timeToSend: string;
+};
+
 export default function NotificationBell() {
-    const [isOpen, setIsOpen] = useState<boolean>(false);
-    const {
-        notifications,
-        activePopup,
-        dismissPopup,
-        markAsRead,
-        deleteNotification,
-        unreadCount,
-    } = useNotifications();
+    const { user } = useUser();
+    const navigate = useNavigate();
+    const [isOpen, setIsOpen] = useState(false);
+    const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+    const [loading, setLoading] = useState(false);
 
-    function handleToggleDropdown() {
-        setIsOpen(!isOpen);
+    useEffect(() => {
+        if (isOpen && user?.email) {
+            fetchNotifications();
+        }
+    }, [isOpen, user?.email]);
+
+    async function fetchNotifications() {
+        setLoading(true);
+        try {
+            const response = await fetch(`http://localhost:8089/api/notifications/${user!.email}`);
+            if (!response.ok) throw new Error("Failed to load notifications");
+            const data: NotificationItem[] = await response.json();
+            setNotifications(data);
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
     }
 
-    function handleViewNotification(id: string) {
-        markAsRead(id);
+    async function handleClearAll() {
+        if (!user?.email) return;
+        try {
+            await fetch(`http://localhost:8089/api/notifications/${user.email}/clear`, {
+                method: "DELETE",
+            });
+            setNotifications([]);
+        } catch (err) {
+            console.error(err);
+        }
     }
 
-    function handleDeleteNotification(id: string) {
-        deleteNotification(id);
+    function handleNotificationClick(n: NotificationItem) {
+        setIsOpen(false);
+        if (n.type === "ACTIVITY_INVITE") {
+            navigate(`/activity-invite/${n.notificationId}`);
+        }
+
     }
 
     return (
@@ -31,43 +63,46 @@ export default function NotificationBell() {
             <button
                 type="button"
                 className="notification-bell-button"
-                onClick={handleToggleDropdown}
+                onClick={() => setIsOpen((prev) => !prev)}
                 aria-label="Notifications"
             >
                 🔔
-                {unreadCount > 0 && (
-                    <span className="notification-badge">{unreadCount}</span>
+                {notifications.length > 0 && (
+                    <span className="notification-badge">{notifications.length}</span>
                 )}
             </button>
+
             {isOpen && (
                 <div className="notification-dropdown">
-                    {notifications.length === 0 && (
-                        <p className="notification-empty">No notifications yet</p>
+                    <div className="notification-dropdown-header">
+                        <span>Notifications</span>
+                        {notifications.length > 0 && (
+                            <button type="button" className="clear-all-btn" onClick={handleClearAll}>
+                                Clear all
+                            </button>
+                        )}
+                    </div>
+
+                    {loading && <p className="notification-status">Loading...</p>}
+
+                    {!loading && notifications.length === 0 && (
+                        <p className="notification-status">No notifications yet</p>
                     )}
 
-                    {notifications.map((item) => (
-                        <div
-                            key={item.id}
-                            className={`notification-item ${item.read ? "" : "notification-item--unread"}`}
-                            onClick={() => handleViewNotification(item.id)}
-                        >
-                            <span className="notification-message">{item.message}</span>
-                            <button
-                                type="button"
-                                className="notification-delete-button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleDeleteNotification(item.id);
-                                }}
+                    {!loading &&
+                        notifications.map((n) => (
+                            <div
+                                key={n.notificationId}
+                                className="notification-item"
+                                onClick={() => handleNotificationClick(n)}
                             >
-                                ✕
-                            </button>
-                        </div>
-                    ))}
+                                <span className="notification-desc">{n.description}</span>
+                                <span className="notification-date">
+                                    {n.dateToSend} · {n.timeToSend}
+                                </span>
+                            </div>
+                        ))}
                 </div>
-            )}
-            {activePopup && (
-            <PopUpMessage message={activePopup.message} onClose={dismissPopup} />
             )}
         </div>
     );
