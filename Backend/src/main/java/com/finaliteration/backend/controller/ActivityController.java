@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import com.finaliteration.backend.dto.AcceptInviteRequest;
+import com.finaliteration.backend.dto.ActivityInviteResponse;
 
 import java.util.List;
 
@@ -62,11 +64,38 @@ public class ActivityController {
         activityService.joinActivity(activityId, currentUser);
         return ResponseEntity.ok().build();
     }
+    @PostMapping("/{activityId}/invite/{friendUserId}")
+    public ResponseEntity<Void> inviteFriend(@PathVariable Integer activityId,
+                                             @PathVariable Integer friendUserId,
+                                             @AuthenticationPrincipal User currentUser) {
+        activityService.inviteFriendToActivity(activityId, currentUser, friendUserId);
+        return ResponseEntity.ok().build();
+    }
 
     @DeleteMapping("/{activityId}/leave")
     public ResponseEntity<Void> leaveActivity(@PathVariable Integer activityId,
                                               @AuthenticationPrincipal User currentUser) {
         activityService.leaveActivity(activityId, currentUser);
+        return ResponseEntity.ok().build();
+    }
+    @GetMapping("/invites/{notificationId}")
+    public ResponseEntity<ActivityInviteResponse> getActivityInvite(@PathVariable Integer notificationId,
+                                                                    @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(activityService.getActivityInvite(notificationId, currentUser));
+    }
+
+    @PostMapping("/invites/{notificationId}/accept")
+    public ResponseEntity<Void> acceptActivityInvite(@PathVariable Integer notificationId,
+                                                     @RequestBody AcceptInviteRequest request,
+                                                     @AuthenticationPrincipal User currentUser) {
+        activityService.acceptActivityInvite(notificationId, request, currentUser);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/invites/{notificationId}/decline")
+    public ResponseEntity<Void> declineActivityInvite(@PathVariable Integer notificationId,
+                                                      @AuthenticationPrincipal User currentUser) {
+        activityService.declineActivityInvite(notificationId, currentUser);
         return ResponseEntity.ok().build();
     }
 }

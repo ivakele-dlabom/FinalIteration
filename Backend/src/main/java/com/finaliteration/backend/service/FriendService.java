@@ -74,4 +74,16 @@ public class FriendService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return friendListRepository.findByUser1IdOrUser2Id(user.getUserId(), user.getUserId());
     }
+    public List<User> getFriendUsers(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        List<FriendList> friendships = friendListRepository.findByUser1IdOrUser2Id(user.getUserId(), user.getUserId());
+
+        return friendships.stream()
+                .map(f -> f.getUser1Id().equals(user.getUserId()) ? f.getUser2Id() : f.getUser1Id())
+                .map(friendId -> userRepository.findById(friendId)
+                        .orElseThrow(() -> new RuntimeException("Friend user not found")))
+                .toList();
+    }
 }

@@ -15,10 +15,15 @@ import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
 import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
 import CreateQuiz from "./Components/create-quiz/CreateQuiz.tsx";
 import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";
-import ViewBadges from "@/Components/badges/ViewBadges.tsx";
+
 import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.tsx";
 import LogSighting from "./Components/log-sighting/LogSighting.tsx";
+
 import { ViewActivitiesPage } from "./Components/view-activities-page/ViewActivitiesPage.tsx";
+import LifeList from "@/Components/life-list/LifeList.tsx";
+import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
+import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
+import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewActivityInviteWrapper.tsx";
 
 function App() {
   return (
@@ -40,11 +45,13 @@ function App() {
            <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
            <Route path={"/set-quiz"} element={<CreateQuiz/>}/>
            <Route path={"/register-animal"} element={<RegisterAnimal/>}/>
-           <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
- <Route path={"/log-sighting"} element={<LogSighting/>}/>
-  <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
-            <Route path="/badges" element={<ViewBadges />} />
-
+           <Route path={"/life-list"} element={<LifeList/>}/>
+           <Route path={"/log-sighting"} element={<LogSighting/>}/>
+            <Route path={"/animals-list"} element={<AnimalsMenu/>}/>
+            <Route path={"/animal-info/:anName/:animalId"} element={<AnimalsInfoPage/>}/>
+            <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
+             <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
+             <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
         </Routes>
       </UserProvider>
     </BrowserRouter>
