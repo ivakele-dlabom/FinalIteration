@@ -2,14 +2,17 @@
     background-color: #57754B;
     color:#ffffff;
     text-align: left;
-    padding: 10px 14px;
+    padding: 24px;
     display:flex;
     flex-direction: column;
     min-height: 100vh;
 }
 .update-activity-heading {
+    font-family: "Georgia", serif;
+    font-weight: 400;
+
+    margin: 0 0 20px 0;
     padding-bottom: 12px;
-    margin-bottom: 20px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 .update-activity-form {
@@ -25,15 +28,33 @@
     gap: 16px;
     flex: 1;
 }
+.update-activity-label {
+    font-weight: 700;
+    font-size: 15px;
+}
 .update-activity-input{
     background-color: #FFFFFF;
     color: #000000;
+    border: none;
     border-radius:5px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
 }
 .update-activity-textArea {
     background-color: #FFFFFF;
     color: #000000;
+    border: none;
     border-radius:5px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
 }
 .update-activity-visibility{
     display:flex;
@@ -43,13 +64,19 @@
 .update-activity-inviteBtn{
     background-color: #7FA96C;
     color: #FFFFFF;
-    padding:10px 13px;
+    padding:10px 16px;
+    border: none;
     border-radius:5px;
     width:fit-content;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
 }
 .update-activity-create-chat{
     display: flex;
-
+    align-items: center;
     gap: 16px;
     margin-top: 32px;
 }
@@ -66,18 +93,25 @@
 .update-activity-btn-save {
     background-color: #3C502E;
     color: #FFFFFF;
+    border: none;
     border-radius: 5px;
     padding: 10px 24px;
     font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+
 }
 
 .update-activity-btn-cancel {
     background-color: #7FA96C;
     color: #FFFFFF;
+    border: none;
     border-radius: 5px;
     padding: 10px 24px;
     font-weight: bold;
-
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
 }
 .update-activity-btn-delete {
     background-color: #FF3131;
@@ -88,6 +122,8 @@
     cursor: pointer;
     margin-right: auto;
     font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.5px;
 }
 .update-activity-error {
     color: #FF3131;

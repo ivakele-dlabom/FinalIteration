@@ -1,18 +1,23 @@
 .register-animal-body{
-    background-color: #57754B;
-    border-radius:5px;
+    background-color: #E0EFD9;
+    border-radius: 8px;
     max-width: 1100px;
     margin: 40px auto;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 .register-animal-heading{
     background-color:#3C502E;
-    color:#ffffff;
+    color:#FFFFFF;
     text-align:center;
-
+    padding: 16px 0;
+     font-family: "Georgia", serif;
 }
 .register-animal-heading h1{
-    font-size: 22px;
+    font-size: 20px;
+    font-weight: 700;
     letter-spacing: 2px;
+    margin: 0;
 }
 .register-animal-page{
     display:flex;
@@ -30,11 +35,18 @@
 .register-animal-input{
     background-color: #FFFFFF;
     color: #000000;
-    border-radius:5px;
+    border: none;
+    border-radius: 6px;
     padding: 10px 12px;
     margin-bottom: 24px;
     box-sizing: border-box;
     width: 100%;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+.register-animal-input:focus {
+    outline: 2px solid #7FA96C;
+    outline-offset: 1px;
 }
 .register-animal-col1{
     display: flex;
@@ -64,39 +76,54 @@
 .register-animal-col2 label,
 .register-animal-col3 label,
 .register-animal-col4 label {
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 15px;
     margin-top: 5px;
 }
 .register-animal-col1 select,
 .register-animal-col3 select {
     background-color: #FFFFFF;
     color: #000000;
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 10px 12px;
     margin-bottom: 24px;
     border: none;
     box-sizing: border-box;
     width: 100%;
-}
+    }
 .register-animal-btn-save {
     background-color: #3C502E;
     color: #FFFFFF;
-    border-radius: 5px;
-    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
+
 
 .register-animal-btn-cancel {
     background-color: #7FA96C;
     color: #FFFFFF;
-    border-radius: 5px;
-    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
 
 }
+
 .register-animal-buttons {
     display: flex;
     justify-content: flex-end;
     gap: 16px;
-    font-weight: bold;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 20px 35px;
 }
 .register-animal-error {
     color: #FF3131;

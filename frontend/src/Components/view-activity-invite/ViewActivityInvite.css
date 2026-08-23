@@ -2,19 +2,22 @@
     background-color: #57754B;
     max-width: 900px;
     margin: 40px auto;
-    border-radius: 5px;
+    border-radius: 16px;
 }
 
 .activity-invite-body {
     display: flex;
     flex-direction: column;
-    padding: 24px 32px;
+    padding: 32px 40px;
 }
 
 .activity-invite-heading {
     color: #FFFFFF;
-    font-weight: normal;
-    margin: 0 0 24px 0;
+    font-family: "Georgia", serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 0 0 28px 0;
 }
 
 .activity-invite-form {
@@ -33,7 +36,7 @@
 
 .activity-invite-field {
     background-color: #FFFFFF;
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 8px 14px;
     display: flex;
     flex-direction: column;

@@ -2,15 +2,17 @@
     background-color: #57754B;
     color:#ffffff;
     text-align: left;
-    padding: 10px 14px;
+    padding: 24px;
     display:flex;
     flex-direction:column;
     min-height: 100vh;
 }
 .new-activity-heading {
-    padding-bottom: 12px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+    font-family: "Georgia", serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin: 0 0 24px 0;
 }
 .new-activity-form {
     display: flex;
@@ -25,37 +27,63 @@
     gap: 16px;
     flex: 1;
 }
+.new-activity-label {
+    font-weight: 700;
+    font-size: 15px;
+}
 .new-activity-input{
     background-color: #FFFFFF;
     color: #000000;
-    border-radius:5px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
 }
+
+
 .new-activity-textArea {
     background-color: #FFFFFF;
     color: #000000;
-    border-radius:5px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
 }
-.new-activity-textArea::placeholder {
-    color: #7FA96C;
-}
+
+
 .new-activity-visibility{
     display:flex;
     align-items: center;
     gap:20px;
 }
+
 .new-activity-inviteBtn{
     background-color: #7FA96C;
     color: #FFFFFF;
-    padding:10px 13px;
-    border-radius:5px;
-    width:fit-content;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    width: fit-content;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 .new-activity-create-chat{
     display: flex;
-
-    gap: 16px;
-    margin-top: 32px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
 }
+
 .new-activity-buttons {
     display: flex;
     justify-content: flex-end;
@@ -68,21 +96,34 @@
 .new-activity-btn-save {
     background-color: #3C502E;
     color: #FFFFFF;
-    border-radius: 5px;
+    border: none;
+    border-radius: 6px;
     padding: 10px 24px;
-    font-weight: bold;
-
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
 }
 
 .new-activity-btn-cancel {
     background-color: #7FA96C;
     color: #FFFFFF;
-    border-radius: 5px;
+    border: none;
+    border-radius: 6px;
     padding: 10px 24px;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
 }
 .new-activity-error {
     color: #FF3131;
     font-weight: bold;
     margin-top: 12px;
+}
+.new-activity-input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    accent-color: #3C502E;
+    cursor: pointer;
+    flex-shrink: 0;
 }
