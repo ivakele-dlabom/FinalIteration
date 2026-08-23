@@ -50,6 +50,21 @@
     color: #3c502e;
     font-size: 1rem;
 }
+.goal-field textarea {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: "Agrandir", sans-serif;
+    color: #3c502e;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+}
+
+.goal-field textarea:focus {
+    outline: 2px solid #7fa96c;
+}
 
 .goal-field input:focus {
     outline: 2px solid #7fa96c;

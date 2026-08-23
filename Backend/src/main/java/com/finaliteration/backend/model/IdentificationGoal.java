@@ -3,26 +3,32 @@ package com.finaliteration.backend.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-@Getter
-@Setter
+@Data
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 @Entity
 @Table(name = "identificationgoal")
 public class IdentificationGoal {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "identificationID")
-    private Integer id;
+    private Integer identificationId;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne
     @JoinColumn(name = "userID", nullable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "animalID", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "animalID")
     private AnimalGroup animalGroup;
+
+    @Column(name = "goalName", nullable = false, length = 100)
+    private String goalName;
+
+    @Column(name = "goalDescription", length = 1000)
+    private String goalDescription;
 
     @Column(name = "goalNum", nullable = false)
     private Integer goalNum;
