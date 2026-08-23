@@ -1,6 +1,13 @@
-import {useState,useEffect, type SetStateAction} from "react";
+import {useState, useEffect, type SetStateAction} from "react";
 
-export default function Dropdown() {
+type DropdownProps ={
+    value: string;
+    onChange: (string: string) => void;
+    inputId?: string;
+}
+
+//Todo update to fetch locations from database
+export default function Dropdown({value, onChange, inputId}:DropdownProps) {
     let locations = ["Bird Street Campus", "George Campus", "Missionvale Campus", "North Campus", "Ocean Sciences Campus", "Second Avenue Campus", "South Campus"]
 
     const [dropdown, setDropdown] = useState<string[]>([]);
@@ -12,16 +19,18 @@ export default function Dropdown() {
 
     useEffect(() => {
         loadLocations()
-    }, []);
+    }, [value]);
+
 
     const handleChange = (e: { target: { value: SetStateAction<string>; }; }) => {
         setSelected(e.target.value);
+        onChange(e.target.value.toString())
     };
 
     return(
         <div className="dropdown">
             <select
-            className="dropdown-bar"
+            className={inputId}
             value ={selected}
             onChange={handleChange}
             >

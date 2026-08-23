@@ -1,64 +1,71 @@
 import {Search} from "lucide-react";
 import {useState, useEffect} from "react";
 
-type Species = {
-    name: string,
-    scientificName: string,
+type SpeciesSearchResponse ={
+    speciesId: number;
+    name: string;
+    scientificName: string;
 }
-//Temp list for now
-const tempList: Species[] = [
-    {name: "Cape Weaver", scientificName: "Ploceus capensis"},
-    {name: "Southern Masked Weaver", scientificName: "Ploceus velatus"},
-    {name: "Spectacled Weaver", scientificName: "Ploceus ocularis"},
-    {name: "Southern Dwarf Chameleon", scientificName: "Bradypodion ventrale"},
-    {name: "Spotted thick-toed gecko", scientificName: "Pachydactylus maculatus"},
-    {name: "Angulate tortoise", scientificName: "Chersina angulata"},
-    {name: "Parrot-beaked tortoise", scientificName: "Homopus angulata"},
-    {name: "Algoa dwarf burrowing skink", scientificName: "Sceltoes anguina"},
-    {name: "Mole Snake", scientificName: "Pseudaspis cana",},
-    {name: "Helmeted Turtle", scientificName: "Pelomedusa subrufa",}
-]
 
-tempList.sort((a, b) => a.name.localeCompare(b.name));
+type SelectedSpeciesProps ={
+    value: number;
+    onChange: (speciesId: number) => void;
+}
 
-
-export default function SpeciesBlock()
-{const[filteredSuggestions, setFilteredSuggestions] = useState<Species[]>([]);
+export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
+{const[filteredSuggestions, setFilteredSuggestions] = useState<SpeciesSearchResponse[]>([]);
  const[inputValue, setInputValue] = useState('');
- const[speciesList,setSpeciesList] = useState<Species[]>([]);
+ const[speciesList,setSpeciesList] = useState<SpeciesSearchResponse[] | []>([]); //Species list fetched from database
  const[loading,setLoading] = useState(true);
- const[error, setError] = useState(null);
+ const[error, setError] = useState("");
 
- useEffect(() =>{
-     async function fetchSpecies(){
-         try{
-             const response = await fetch("/api/species/species-search")
+ //Fetch speciesList
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        const fetchSpeciesList = async () =>{
+            try{
+              const response = await fetch (`http://localhost:8089/api/species/search-list`,{
+                  method: "GET",
+                  headers: {
+                      Authorization: `Bearer ${token}`,
+                  }
+              });
 
-             if(!response.ok)
-                 throw new Error("Failed to fetch species");
 
-             const data = await response.json();
-             setSpeciesList(data);
-         }
-         catch(err:any)
-         {setError(err.message);}
-         finally {
-             setLoading(false)
-         }
-     }
+              console.log(response.status);
+              if(!response.ok){
+                  setError(`Could not load the species list. ${response.status}`)
+                  return;
+              }
 
-     fetchSpecies();
- },[]);
+              const data: SpeciesSearchResponse[] = await response.json();
+              setSpeciesList(data);}
+            catch (err)
+            {setError("Could not connect to the server:" + err +"\n");
+            console.error(err);}
+            finally{
+                setLoading(false);}
+        };
 
- if(loading)
-     return <p>Loading species list...</p>;
+        fetchSpeciesList()
+    }, [value]);
 
-    if(error)
-        return <p>Error: {error}</p>
+    if(loading){
+        return <p>Now loading species list...</p>
+    }
 
-    const handleSearch = (e: React.FormEvent) => {
+    if(error || !speciesList){
+        return <p>{error || "Species list not found"}</p>
+    }
+
+    if(speciesList)
+    {speciesList.sort((a,b) => a.name.localeCompare(b.name))}
+
+ //Search functions
+    const handleSearchSelect = (e: React.FormEvent) => {
         e.preventDefault();
-        // TODO: wire up search logic
+        // TODO: wire up search logic. Display selected species in list
+
         console.log("searching for:",inputValue);
 
     };
@@ -73,29 +80,29 @@ export default function SpeciesBlock()
 
      setInputValue(inputValue);
 
-     const filteredSuggestions = tempList.filter((suggestion) =>
-         suggestion.name.toLowerCase().includes(inputValue.toLowerCase()));
+     //Filter on common name or scientific name
+     const filteredSuggestions = speciesList.filter((suggestion) =>
+         suggestion.name.toLowerCase().includes(inputValue.toLowerCase()) || suggestion.scientificName.toLowerCase().includes(inputValue.toLowerCase));
 
   setFilteredSuggestions(filteredSuggestions);
  }
 
-const handleSelect = (value: Species) => {
+const handleSelect = (value: SpeciesSearchResponse) => {
      setInputValue(value.name)
     setFilteredSuggestions([])
+    setFilteredSuggestions([value]);//Set filtered suggestions list to given item
+    onChange(value.speciesId);
 }
 
-const displayList = (list:Species[]) =>{
-
-    const toggleSelected = {}
+const displayList = (list:SpeciesSearchResponse[]) =>{
 
      return (
          <ul className={"species-list"}>
-             {list.map((item:Species, index) => (
-                 <li key={index} className={"species-item"}
-                 onClick={() => toggleSelected}
-                 >
-                     <p className = "species-name">{item.name}</p>
-                     <p className={"species-scientific-name"}>{item.scientificName}</p>
+             {list.map((item:SpeciesSearchResponse) => (
+                 <li key={item.scientificName} className={"species-item"}
+                 onClick={() => handleSelect(item)}>
+                     <p className = "species-list-name">{item.name}</p>
+                     <p className={"species-list-scientific-name"}>{item.scientificName}</p>
                  </li>
              ))}
          </ul>
@@ -107,7 +114,7 @@ return (
       <h2 className={"select-species-title"}>*SELECT SPECIES</h2>
         {/*Species Select*/}
         <form
-            onSubmit = {handleSearch}
+            onSubmit = {handleSearchSelect}
             className="search-form">
 
             <div className = "searchbar-container"

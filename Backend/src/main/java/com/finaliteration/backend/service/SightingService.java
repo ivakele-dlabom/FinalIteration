@@ -7,6 +7,7 @@ import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.LifeList;
 import com.finaliteration.backend.model.Sighting;
 import com.finaliteration.backend.model.Species;
+import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.repository.LifeListRepository;
 import com.finaliteration.backend.repository.SightingRepository;
 import com.finaliteration.backend.repository.SpeciesRepository;
@@ -90,30 +91,47 @@ public class SightingService {
     }
 
     //Create new sighting
-    public SightingResponse createSighting(SightingRequest sightingRequest) throws IOException {
-        Species species = speciesRepository.findBySpeciesId(sightingRequest.getSpeciesID())
-                .orElseThrow(() -> new ResourceNotFoundException("Species with id " + sightingRequest.getSpeciesID()));
+    public SightingResponse createSighting(SightingRequest sightingRequest, User curUser) throws IOException {
+        if(speciesRepository.existsById(sightingRequest.getSightingId()))
+        {throw new IllegalArgumentException("Species id does not exist");}
 
-        LifeList lifeList = lifeListRepository.findById(sightingRequest.getListID())
-                .orElseThrow(() -> new ResourceNotFoundException("List with id " + sightingRequest.getListID()));
+        if(sightingRequest.getLocation() == null)
+            {throw new IllegalArgumentException("Location cannot be empty");}
+
+        if(sightingRequest.getSightingDate() == null)
+            {throw new IllegalArgumentException("Sighting Date cannot be empty");}
 
         Sighting sighting = new Sighting();
-        sighting.setSpeciesId(species);
-        sighting.setListId(lifeList);
-
-         MultipartFile picture = sightingRequest.getPictureURL();
-
-        if(picture != null && !picture.isEmpty()) {
-            sighting.setPicture(picture.getBytes());
-        }
-
-        sighting.setLocation(sightingRequest.getLocation());
-        sighting.setSightingDate(sightingRequest.getSightingDate());
+        applySightingRequest(sighting,sightingRequest);
 
         Sighting savedSighting = sightingRepository.save(sighting);
         return SightingResponse.from(savedSighting);
+
+
+//        Species species = speciesRepository.findBySpeciesId(sightingRequest.getSpeciesID())
+//                .orElseThrow(() -> new ResourceNotFoundException("Species with id " + sightingRequest.getSpeciesID()));
+//
+//        LifeList lifeList = lifeListRepository.findById(sightingRequest.getListID())
+//                .orElseThrow(() -> new ResourceNotFoundException("List with id " + sightingRequest.getListID()));
+//
+//        Sighting sighting = new Sighting();
+//        sighting.setSpeciesId(species);
+//        sighting.setListId(lifeList);
+//
+//         MultipartFile picture = sightingRequest.getPictureURL();
+//
+//        if(picture != null && !picture.isEmpty()) {
+//            sighting.setPicture(picture.getBytes());
+//        }
+//
+//        sighting.setLocation(sightingRequest.getLocation());
+//        sighting.setSightingDate(sightingRequest.getSightingDate());
+//
+//        Sighting savedSighting = sightingRepository.save(sighting);
+//        return SightingResponse.from(savedSighting);
     }
 
+    //Todo fix
     //Update sighting Entry
     public SightingResponse updateSighting(Integer sightingId,SightingRequest sightingRequest) throws IOException {
         if(!sightingRepository.existsById(sightingId))
@@ -121,11 +139,9 @@ public class SightingService {
 
         Sighting sighting = sightingRepository.getSightingById(sightingId);
 
-        if(sightingRequest.getSpeciesID() == null)
+        if(sightingRequest.getSightingId() == 0)
             throw new ResourceNotFoundException("Species ID is null");
 
-        if(sightingRequest.getListID() == null)
-            throw new ResourceNotFoundException("Lifelist ID is null");
 
         if(sightingRequest.getSightingDate() == null)
             throw new ResourceNotFoundException("Sighting Date is null");
@@ -133,19 +149,27 @@ public class SightingService {
         if(sightingRequest.getLocation() == null)
             throw new ResourceNotFoundException("Location info is null");
 
-        LifeList lifeList = lifeListRepository.findById(sightingRequest.getListID())
-                .orElseThrow(() -> new ResourceNotFoundException("Cannot find list with id " + sightingRequest.getListID()));
-
-        Species species = speciesRepository.findById(sightingRequest.getSpeciesID()).
-                orElseThrow(() -> new ResourceNotFoundException("Cannot find species with id " + sightingRequest.getSpeciesID()));
+        Species species = speciesRepository.findById(sightingRequest.getSightingId()).
+                orElseThrow(() -> new ResourceNotFoundException("Cannot find species with id " + sightingRequest.getSightingId()));
 
         sighting.setSpeciesId(species);
-        sighting.setListId(lifeList);
 
         sighting.setLocation(sightingRequest.getLocation());
         sighting.setSightingDate(sightingRequest.getSightingDate());
         Sighting savedSighting = sightingRepository.save(sighting);
         return SightingResponse.from(savedSighting);
+    }
+
+    private void applySightingRequest(Sighting newSighting, SightingRequest request)
+    {newSighting.setLocation(request.getLocation());
+     newSighting.setSightingDate(request.getSightingDate());
+        if(speciesRepository.existsById(request.getSightingId()))
+        {newSighting.setSpeciesId(speciesRepository.findById(request.getSightingId()).get());}
+        else
+        {throw new IllegalArgumentException("Species with id " + request.getSightingId() + " not found");}
+     newSighting.setPicture(request.getPictureURL());
+
+
     }
 
     //Delete sighting entry

@@ -1,5 +1,6 @@
 package com.finaliteration.backend.repository;
 
+import com.finaliteration.backend.dto.LifeListSummaryRequest;
 import com.finaliteration.backend.model.AnimalGroup;
 import com.finaliteration.backend.model.Sighting;
 import com.finaliteration.backend.model.User;
@@ -23,5 +24,18 @@ public interface SightingRepository extends JpaRepository<Sighting,Integer> {
     @Query("SELECT COUNT(s) FROM Sighting s " +
             "WHERE s.listId.userID = :user AND s.speciesId.animalGroup = :animalGroup")
     long countByUserAndAnimalGroup(@Param("user") User user, @Param("animalGroup") AnimalGroup animalGroup);
+
+    //Get a summary list for life list view
+    @Query("SELECT new com.finaliteration.backend.dto.LifeListSummaryRequest(sp.speciesId, sp.commonName, COUNT(s))" +
+    "FROM Sighting s " +
+    "JOIN s.speciesId sp " +
+    "WHERE s.listId.userID.userId = :userId " +
+    "GROUP BY sp.speciesId, sp.commonName")
+    List<LifeListSummaryRequest> getSpeciesSummaryForUser(@Param("userId") Integer userId);
+
+    //Get detailed list for view sighting view
+    @Query ("SELECT s FROM Sighting s " +
+    "WHERE s.listId.userID.userId = :userId AND s.speciesId.speciesId = :speciesId")
+    List<Sighting> getSightingsForUserAndSpecies(@Param("userId") Integer userId, @Param("speciesId") Integer speciesId);
 
 }

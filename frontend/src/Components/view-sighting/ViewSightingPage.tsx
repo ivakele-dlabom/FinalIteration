@@ -5,10 +5,6 @@ import DeleteSightingModal from "../delete-sighting/DeleteSightingModal.tsx"
 import "./ViewSightingPage.css"
 import {useState} from "react";
 
-type Sighting = {
-    location: string;
-    date: string;
-}
 
 type SightingEntry = {
     species: string;
@@ -17,15 +13,15 @@ type SightingEntry = {
     entryNum: number;
 }
 
-const testList =[
-    {location: "South Campus", date: "14 April 2026" },
-    {location: "South Campus", date: "14 April 2026"},
-    {location: "South Campus", date: "16 April 2026"},
-    {location: "North Campus", date: "2 May 2026"},
-    {location: "South Campus", date: "25 May 2026"},
-]
+//const testList =[
+//    {location: "South Campus", date: "14 April 2026" },
+//    {location: "South Campus", date: "14 April 2026"},
+//    {location: "South Campus", date: "16 April 2026"},
+//    {location: "North Campus", date: "2 May 2026"},
+//    {location: "South Campus", date: "25 May 2026"},
+//]
 
-export default function ViewSightingPage(sightings: Sighting[],species:string)
+export default function ViewSightingPage()
 { //Delete confirmation modal logic
     const[isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
@@ -59,8 +55,8 @@ export default function ViewSightingPage(sightings: Sighting[],species:string)
            {isModalOpen && <DeleteSightingModal sightingEntry = {sightingTest} onClose = {handleCloseModal} onConfirm={handleDeleteSighting} />}
            <Navbar />
           <div className={"sightings-container"}>
-           {SpeciesBlock(species)}
-           {SightingsList(sightings,handleCloseModal,handleDeleteSighting,handleEditOpen,handleShowModal)}
+           {SpeciesBlock(sightingTest.species)}
+           {SightingsList(handleCloseModal,handleDeleteSighting,handleEditOpen,handleShowModal)}
           </div>
        </div>
    )

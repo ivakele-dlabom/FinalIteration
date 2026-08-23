@@ -1,57 +1,46 @@
 //List of all observations for a given user
+import React, {useEffect,useState} from "react";
+import {Link, useParams} from "react-router-dom";
+import type {SightingSummaryEntry} from "@/Components/life-list/LifeListTypes.ts";
 
+const LifeListPage: React.FC = () => {
+    const { userId } = useParams<{ userId: string }>(); // Get userId from URL
+    const [speciesList, setSpeciesList] = useState<SightingSummaryEntry[]>([]);
+    const [loading, setLoading] = useState(true);
 
-//type Species =
- //   {name: string,
- //    observations: string
- //   }
+    useEffect(() => {
+        fetch(`http://localhost:8080/api/life-list/${userId}`)
+            .then(response => response.json())
+            .then(data => {
+                setSpeciesList(data);
+                setLoading(false);
+            });
+    }, [userId]);
 
-//Temporary array for testing displays
-const testingList = [
-    {name: "Animal A",
-        observations: "1 observation",},
-
-    {name: "Animal B",
-        observations: "3 observation",},
-
-    {name: "Animal C",
-        observations: "2 observation",}]
-
-export default function LifeListContent()
-{//View button clicked, display corresponding sighting page
-    const handleClick = (selected:any) => {
-        //setSelectedSpecies(selected)
-        console.log(selected);
-    }
-
-    //Update list from database based on entries for current user
-
-
-        //To be updated with database content based on userID
-        //Sighting entry
-        // [speciesList, setSpeciesList] = useState<Species[]>()
-
-        //When an entry is selected, use for loading correct page
-       // const [selectedSpecies, setSelectedSpecies] = useState<Species[]>()
-
+    if (loading) return <p>Loading your life list...</p>;
 
     return (
-        <div className={"list_content"}>
-        <h2 className= "list_title">YOUR LIFE LIST</h2>
-            {testingList.map((species, index) => (
-             <ol key={index}>
-                 <p className = "entry_name">{index +1}. {species.name}</p>
-                 <div className = "bottom-container">
-                 <p className="entry_count">{species.observations}</p>
-                 <button key = {index} className = "view_button"
-                         onClick={handleClick}>View</button>
-                 </div>
-             </ol>
-            ))
-            }
+        <div>
+            <h1>My Life List</h1>
 
+            {speciesList.length === 0 ? (
+                <p>You haven't logged any sightings yet. Log some sightings to view here!</p>
+            ) : (
+                <ul>
+                    {speciesList.map(species => (
+                        <li key={species.speciesId} style={{ marginBottom: '10px', display: 'flex', justifyContent: 'space-between', width: '300px' }}>
+                            <span><strong>{species.commonName}</strong> ({species.observationCount} observations)</span>
+                            <Link to={`/life-list/${userId}/species/${species.speciesId}`}>
+                                <button>View</button>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
-    )
-}
+    );
+};
+
+export default LifeListPage;
 
 

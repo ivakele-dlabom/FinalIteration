@@ -1,0 +1,112 @@
+import {type FormEvent, useState} from "react";
+import {useNavigate} from "react-router-dom";
+import Navbar from "../navBar/NavBar.tsx";
+import PhotoBlock from "./PhotoBlock.tsx";
+import Dropdown from "./Dropdown.tsx";
+import SpeciesList from "./SpeciesList.tsx";
+import "./LogSighting.css"
+
+export interface LogSightingProps {
+    speciesId: number;
+    location: string;
+    imageURL: string;
+    sightingDate: string;
+}
+export default function LogSighting(){
+    const[speciesId, setSpeciesName] = useState(0);
+    const [location,setLocation] = useState("");
+    const [sightingImg, setSightingImg] = useState<File|null>(null);
+    const [error, setError] = useState("");
+    const navigate = useNavigate();
+
+    async function handleSave(e: FormEvent){
+        e.preventDefault();
+
+        if(speciesId == null || !location.trim()){
+            setError("Please enter all required fields before submitting your sighting");
+            return;
+        }
+        setError("");
+
+        try{
+            const formData = new FormData();
+            formData.append("speciesId",speciesId.toString());
+            formData.append("location",location);
+            if(sightingImg)
+                formData.append("pictureURL",sightingImg)
+
+            const date = new Date().toLocaleString("en-GB")
+            formData.append("sightingDate",date);
+
+
+            const token = localStorage.getItem("token");
+            const response = await fetch ("http://localhost:8089/api/sighting",{
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+                body: formData,
+            });
+
+            if (!response.ok){
+                const errData = await response.json();
+                if(errData.error){
+                    setError(errData.error);
+                } else{
+                    setError("Failed to log sighting.")
+                }
+                return;
+            }
+
+            const savedSighting = await response.json();
+            console.log("Saved sighting:",savedSighting);
+            setSpeciesName(0);
+            setLocation("");
+            setSightingImg(null);
+            navigate("/home");
+        }
+        catch (e){
+            setError("Could not connect to the server.")
+            console.log(e)
+        }
+    }
+    function handleCancel(){
+        setSpeciesName(0);
+        setLocation("");
+        setSightingImg(null);
+        console.log("Cancelled log sighting");
+
+        navigate("/home")
+    }
+
+    const buttons =
+        <span className={"buttons"}>
+          <button className = {"log-button"} type = "submit" onClick ={handleSave}>LOG SIGHTING</button>
+          <button className = {"cancel-button"} type = "submit" onClick={handleCancel}>CANCEL</button>
+        </span>;
+
+
+    return(
+        <div className={"log-container"}>
+            <Navbar />
+            <div className={"log-sighting-body"} onSubmit = {handleSave}>
+                <div className={"log-sighting-heading"}>
+                    <h2 className={"log-title"}>LOG YOUR SIGHTING</h2>
+                    <span className={"info-text"}>*indicates required field</span>
+                <p className={"log-sighting-error"}>{error}</p></div>
+                <div className = "log-components">
+                    <SpeciesList value= {speciesId} onChange = {(e) => setSpeciesName((e))}/>
+                    <div className={"right-content"}>
+                        <div className ={"info-fields"}>
+                            <h2 className={"location-title"}>*LOCATION</h2>
+                            <Dropdown value = {location} onChange={setLocation} inputId={"dropdown-bar"}/>
+                            <h2 className={"photo-title"}>HAVE A PHOTO? UPLOAD HERE</h2>
+                            {/*<PhotoBlock/>*/}
+                            <PhotoBlock value={sightingImg} onChange={setSightingImg}/>
+                        </div>
+                        {buttons}</div>
+                </div>
+            </div>
+        </div>
+    )
+}

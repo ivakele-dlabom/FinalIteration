@@ -79,7 +79,7 @@ export const EditProfileWrapper = () => {
     return (
         <section className={"bg-[#6d9370] h-screen"}>
             <Navbar/>
-            <EditProfile coverUrl={Cover} avatarUrl={Avatar} initialData={initialData} onSave={handleSave} onCancel={handleCancel}/>
+            <EditProfile coverUrl={Cover as string} avatarUrl={Avatar as string} initialData={initialData} onSave={handleSave} onCancel={handleCancel}/>
         </section>
     )
 }

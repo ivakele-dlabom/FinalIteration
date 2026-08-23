@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @Builder
 public class SightingResponse {
     private Integer sightingID;
-    private Integer speciesID;
+    private String species;
     private Integer listID;
     private String location;
     private LocalDate sightingDate;
@@ -22,7 +22,7 @@ public class SightingResponse {
     public static SightingResponse from(Sighting sighting) {
         return SightingResponse.builder()
                 .sightingID(sighting.getId())
-                .speciesID(sighting.getSpeciesId().getSpeciesId())
+                .species(sighting.getSpeciesId().getCommonName())
                 .listID(sighting.getListId().getId())
                 .location(sighting.getLocation())
                 .sightingDate(sighting.getSightingDate())

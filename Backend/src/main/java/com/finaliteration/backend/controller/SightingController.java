@@ -2,11 +2,13 @@ package com.finaliteration.backend.controller;
 
 import com.finaliteration.backend.dto.SightingRequest;
 import com.finaliteration.backend.dto.SightingResponse;
+import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.service.SightingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -26,11 +28,11 @@ public class SightingController {
     }
 
     @GetMapping("/{listId}")
-    public ResponseEntity<List<SightingResponse>> getSightingsByListID(@PathVariable Integer listID) {
-        if(listID == null)
+    public ResponseEntity<List<SightingResponse>> getSightingsByListID(@PathVariable Integer listId) {
+        if(listId == null)
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
 
-        List<SightingResponse> response = sightingService.getAllSightingsByList(listID);
+        List<SightingResponse> response = sightingService.getAllSightingsByList(listId);
         return ResponseEntity.ok(response);
     }
 
@@ -56,9 +58,9 @@ public class SightingController {
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<SightingResponse> createSighting(@ModelAttribute SightingRequest sightingRequest) throws IOException {
-        SightingResponse response = sightingService.createSighting(sightingRequest);
+    public ResponseEntity<SightingResponse> createSighting(@ModelAttribute SightingRequest sightingRequest, @AuthenticationPrincipal User curUser) throws IOException {
 
+        SightingResponse response = sightingService.createSighting(sightingRequest, curUser);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
@@ -66,5 +68,11 @@ public class SightingController {
     public ResponseEntity<Void> deleteSighting(@PathVariable Integer speciesId) {
         sightingService.deleteSighting(speciesId);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{sightingId}")
+    public ResponseEntity<SightingResponse> updateSighting(@PathVariable Integer sightingId, @RequestBody SightingRequest sightingRequest) throws IOException {
+        SightingResponse response = sightingService.updateSighting(sightingId,sightingRequest);
+        return ResponseEntity.ok(response);
     }
 }

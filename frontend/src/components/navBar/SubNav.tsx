@@ -1,12 +1,12 @@
 
-
 export default function SubNav() {
+
     // TODO: We must create pages for these links
     const links = [
         { label: "View All Species", href: "/species" },
-        { label: "View All Animals", href: "/animals" },
+        { label: "View All Animals", href: "/animals-list" },
         { label: "Browse All Activities", href: "/activities" },
-        { label: "Your Lifelist", href: "/lifelist" },
+        { label: "Your Lifelist", href: "/life-list" },
         { label: "View Expert Info", href: "/experts" },
     ];
   return (

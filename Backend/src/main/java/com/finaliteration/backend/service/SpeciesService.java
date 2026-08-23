@@ -2,7 +2,7 @@ package com.finaliteration.backend.service;
 
 import com.finaliteration.backend.dto.SpeciesRequest;
 import com.finaliteration.backend.dto.SpeciesResponse;
-import com.finaliteration.backend.dto.SpeciesSearchRequest;
+import com.finaliteration.backend.dto.SpeciesSearchResponse;
 import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.AnimalGroup;
 import com.finaliteration.backend.model.Species;
@@ -44,14 +44,14 @@ public class SpeciesService {
     }
 
     @Transactional(readOnly = true)
-    public List<SpeciesSearchRequest> getAllSpeciesSearchNames()
+    public List<SpeciesSearchResponse> getAllSpeciesSearchNames()
     { List<Species> speciesList = speciesRepository.findAll();
-      List<SpeciesSearchRequest> speciesSearchRequests = new ArrayList<>();
+      List<SpeciesSearchResponse> speciesSearchResponses = new ArrayList<>();
 
         for (Species curSpecies : speciesList)
-        {speciesSearchRequests.add(new SpeciesSearchRequest(curSpecies.getCommonName(), curSpecies.getScientificName()));}
+        {speciesSearchResponses.add(new SpeciesSearchResponse(curSpecies.getSpeciesId(),curSpecies.getCommonName(), curSpecies.getScientificName()));}
 
-      return speciesSearchRequests;
+      return speciesSearchResponses;
     }
 
     @Transactional(readOnly = true)

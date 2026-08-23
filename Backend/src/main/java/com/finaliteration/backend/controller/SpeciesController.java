@@ -2,7 +2,7 @@ package com.finaliteration.backend.controller;
 
 import com.finaliteration.backend.dto.SpeciesRequest;
 import com.finaliteration.backend.dto.SpeciesResponse;
-import com.finaliteration.backend.dto.SpeciesSearchRequest;
+import com.finaliteration.backend.dto.SpeciesSearchResponse;
 import com.finaliteration.backend.service.SpeciesService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,7 +21,7 @@ public class SpeciesController {
     private final SpeciesService speciesService;
 
     //Get all species
-    @GetMapping
+    @GetMapping("getAll")
     public ResponseEntity<List<SpeciesResponse>> getAllSpecies() {
         List<SpeciesResponse> response = speciesService.getAllSpecies();
         return ResponseEntity.ok(response);
@@ -53,9 +53,9 @@ public class SpeciesController {
                 .body(rangeMap);
     }
 
-    @GetMapping("/species-search")
-    public ResponseEntity<List<SpeciesSearchRequest>> getSpeciesSearchList()
-    {List<SpeciesSearchRequest> response = speciesService.getAllSpeciesSearchNames();
+    @GetMapping("/search-list")
+    public ResponseEntity<List<SpeciesSearchResponse>> getSpeciesSearchList()
+    {List<SpeciesSearchResponse> response = speciesService.getAllSpeciesSearchNames();
         return ResponseEntity.ok(response);
     }
 
