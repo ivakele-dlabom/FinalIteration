@@ -58,3 +58,22 @@
     text-transform: uppercase;
     cursor: pointer;
 }
+
+.visibility-tag {
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+.visibility-private {
+    color: #B7CDAE;
+}
+
+.visibility-public {
+    color: #9FE870;
+}
+
+.activities-status {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    margin: 0;
+}
