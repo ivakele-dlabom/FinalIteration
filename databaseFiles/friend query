@@ -1,0 +1,5 @@
+please run this query to manually add two accounts to be friends so inviting a friend to an activity can be tested if you so choose
+
+INSERT INTO FriendList (user1ID, user2ID) VALUES (6, 8);
+
+values are the pks of the 2 existing accounts
