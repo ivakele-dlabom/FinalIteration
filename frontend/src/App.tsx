@@ -22,6 +22,7 @@ import { ViewActivitiesPage } from "./Components/view-activities-page/ViewActivi
 import LifeList from "@/Components/life-list/LifeList.tsx";
 import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
 import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
+import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewActivityInviteWrapper.tsx";
 
 function App() {
   return (
@@ -49,6 +50,7 @@ function App() {
             <Route path={"/animal-info/:anName/:animalId"} element={<AnimalsInfoPage/>}/>
             <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
              <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
+             <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
         </Routes>
       </UserProvider>
     </BrowserRouter>

@@ -4,42 +4,55 @@ import AcceptActivityInvite from "../accept-activity-invite/AcceptActivityInvite
 import DeclineActivityInvite from "../decline-activity-invite/DeclineActivityInvite.tsx";
 import Navbar from "../navBar/NavBar.tsx";
 
-type Activity = {
-    name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private", joinGroup: boolean
-}
-export default function ViewActivityInvite() {
+type ActivityInvite = {
+    notificationId: number;
+    activityId: number;
+    title: string;
+    description: string;
+    location: string;
+    activityDate: string;
+    activityTime: string;
+    visibility: "public" | "private";
+    roomId: number | null;
+    hasChatGroup: boolean;
+};
 
-    const [name, setName] = useState("Name");
-    const [date, setDate] = useState("DD/MM/YYYY");
-    const [time, setTime] = useState("HH:MM");
-    const [location, setLocation] = useState("Start Location");
-    const [description, setDescription] = useState("Description");
-    const [visibility, setVisibility] = useState<"public" | "private">("private");
+type Props = {
+    invite: ActivityInvite;
+    onAccept: (joinChatGroup: boolean) => Promise<void>;
+    onDecline: () => Promise<void>;
+    onDone: () => void;
+};
+
+export default function ViewActivityInvite({ invite, onAccept, onDecline, onDone }: Props) {
     const [joinGroup, setJoinGroup] = useState(false);
     const [showAccept, setShowAccept] = useState(false);
     const [showDecline, setShowDecline] = useState(false);
+    const [error, setError] = useState("");
 
-    function handleAccept() {
-        console.log("Accepted invite for activity:", name);
-        console.log("Adding activity to user's upcoming activities");
-
-        if (joinGroup) {
-            console.log("Invoking C101 - joining chat group");
+    async function handleAcceptClick() {
+        try {
+            await onAccept(joinGroup);
+            setShowAccept(true);
+        } catch (err) {
+            setError("Could not accept the invite. Please try again.");
+            console.error(err);
         }
-
-        setShowAccept(true);
     }
 
-    function handleDecline() {
+    function handleDeclineClick() {
         setShowDecline(true);
-        console.log("Declined");
     }
 
-    function handleDeclineConfirm() {
-        console.log("Declined invite for activity:", name);
-        console.log("User not stored as member");
-        console.log("Deleting notification for this invite");
-        setShowDecline(false);
+    async function handleDeclineConfirm() {
+        try {
+            await onDecline();
+            setShowDecline(false);
+            onDone();
+        } catch (err) {
+            setError("Could not decline the invite. Please try again.");
+            console.error(err);
+        }
     }
 
     return (
@@ -52,60 +65,63 @@ export default function ViewActivityInvite() {
                         <div className="activity-invite-left" >
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY NAME</span>
-                                <span className="activity-invite-value">[{name}]</span>
+                                <span className="activity-invite-value">[{invite.title}]</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY DATE</span>
-                                <span className="activity-invite-value">[{date}]</span>
+                                <span className="activity-invite-value">[{invite.activityDate}]</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY TIME</span>
-                                <span className="activity-invite-value">[{time}]</span>
+                                <span className="activity-invite-value">[{invite.activityTime}]</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY START LOCATION</span>
-                                <span className="activity-invite-value">[{location}]</span>
+                                <span className="activity-invite-value">[{invite.location}]</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY VISIBILITY</span>
-                                <span className="activity-invite-value">[{visibility}]</span>
+                                <span className="activity-invite-value">[{invite.visibility}]</span>
                             </div>
                         </div>
                         <div className="activity-invite-right">
                             <div className="activity-invite-field activity-invite-description">
                                 <span className="activity-invite-label">ACTIVITY DESCRIPTION</span>
-                                <span className="activity-invite-value">[{description}]</span>
+                                <span className="activity-invite-value">[{invite.description}]</span>
                             </div>
 
-                            <label className="activity-invite-checkbox">
-                                <input
-                                    type="checkbox"
-                                    checked={joinGroup}
-                                    onChange={(e) => setJoinGroup(e.target.checked)}
-                                />
-                                Join Chat Group
-                            </label>
+                            {invite.hasChatGroup && (
+                                <label className="activity-invite-checkbox">
+                                    <input
+                                        type="checkbox"
+                                        checked={joinGroup}
+                                        onChange={(e) => setJoinGroup(e.target.checked)}
+                                    />
+                                    Join Chat Group
+                                </label>
+                            )}
                         </div>
                         </div>
+                    {error && <p className="activity-invite-error">{error}</p>}
                     <div className="activity-invite-buttons">
-                        <button className="activity-invite-btn-accept" type="button" onClick={handleAccept}>Accept Invite</button>
-                        <button className="activity-invite-btn-decline" type="button" onClick={handleDecline}>Decline Invite</button>
+                        <button className="activity-invite-btn-accept" type="button" onClick={handleAcceptClick}>Accept Invite</button>
+                        <button className="activity-invite-btn-decline" type="button" onClick={handleDeclineClick}>Decline Invite</button>
                     </div>
                     </div>
             </div>
             {showAccept && (
                 <AcceptActivityInvite
-                    activityName={name}
-                    onClose={() => setShowAccept(false)}
+                    activityName={invite.title}
+                    onClose={() => { setShowAccept(false); onDone(); }}
                 />
             )}
             {showDecline && (
                 <DeclineActivityInvite
-                    activityName={name}
+                    activityName={invite.title}
                     onConfirm={handleDeclineConfirm}
                     onCancel={() => setShowDecline(false)}
                 />

@@ -19,6 +19,11 @@ import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.finaliteration.backend.dto.AcceptInviteRequest;
+import com.finaliteration.backend.dto.ActivityInviteResponse;
+import com.finaliteration.backend.model.GroupMembership;
+import com.finaliteration.backend.model.UserNotification;
+import com.finaliteration.backend.repository.GroupMembershipRepository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -35,6 +40,7 @@ public class ActivityService {
     private final NotificationRepository notificationRepository;
     private final UserNotificationRepository userNotificationRepository;
     private final UserRepository userRepository;
+    private final GroupMembershipRepository groupMembershipRepository;
 
     @Transactional(readOnly = true)
     public List<ActivityResponse> getPublicActivities() {
@@ -206,5 +212,85 @@ public class ActivityService {
                 !(request.getVisibility().equalsIgnoreCase("public") || request.getVisibility().equalsIgnoreCase("private"))) {
             throw new IllegalArgumentException("Visibility must be 'public' or 'private'");
         }
+    }
+    @Transactional(readOnly = true)
+    public ActivityInviteResponse getActivityInvite(Integer notificationId, User currentUser) {
+        Notification notification = getNotificationOwnedByUser(notificationId, currentUser);
+        Activity activity = notification.getActivity();
+
+        if (activity == null) {
+            throw new ResourceNotFoundException("This notification is not linked to an activity");
+        }
+
+        return ActivityInviteResponse.builder()
+                .notificationId(notification.getNotificationId())
+                .activityId(activity.getActivityId())
+                .title(activity.getTitle())
+                .description(activity.getDescription())
+                .location(activity.getLocation())
+                .activityDate(activity.getActivityDate())
+                .activityTime(activity.getActivityTime())
+                .visibility(activity.getVisibility())
+                .roomId(activity.getChatGroup() != null ? activity.getChatGroup().getRoomId() : null)
+                .hasChatGroup(activity.getChatGroup() != null)
+                .build();
+    }
+
+    public void acceptActivityInvite(Integer notificationId, AcceptInviteRequest request, User currentUser) {
+        Notification notification = getNotificationOwnedByUser(notificationId, currentUser);
+        Activity activity = notification.getActivity();
+
+        if (activity == null) {
+            throw new ResourceNotFoundException("This notification is not linked to an activity");
+        }
+
+        if (!activityMemberRepository.existsByUserIdAndActivityId(currentUser.getUserId(), activity.getActivityId())) {
+            ActivityMember membership = ActivityMember.builder()
+                    .userId(currentUser.getUserId())
+                    .activityId(activity.getActivityId())
+                    .isAdmin(false)
+                    .build();
+            activityMemberRepository.save(membership);
+        }
+
+        if (request.isJoinChatGroup() && activity.getChatGroup() != null) {
+            Integer roomId = activity.getChatGroup().getRoomId();
+            if (!groupMembershipRepository.existsByUserIdAndRoomId(currentUser.getUserId(), roomId)) {
+                GroupMembership groupMembership = GroupMembership.builder()
+                        .userId(currentUser.getUserId())
+                        .roomId(roomId)
+                        .joinedDate(LocalDate.now())
+                        .build();
+                groupMembershipRepository.save(groupMembership);
+            }
+        }
+
+        deleteNotificationForUser(notification, currentUser);
+    }
+
+    public void declineActivityInvite(Integer notificationId, User currentUser) {
+        Notification notification = getNotificationOwnedByUser(notificationId, currentUser);
+        deleteNotificationForUser(notification, currentUser);
+    }
+
+    private Notification getNotificationOwnedByUser(Integer notificationId, User currentUser) {
+        Notification notification = notificationRepository.findById(notificationId)
+                .orElseThrow(() -> new ResourceNotFoundException("Notification not found with id " + notificationId));
+
+        if (!"ACTIVITY_INVITE".equals(notification.getType())) {
+            throw new ForbiddenActionException("This notification is not an activity invite");
+        }
+
+        if (!notification.getRecipient().getUserId().equals(currentUser.getUserId())) {
+            throw new ForbiddenActionException("This invite does not belong to you");
+        }
+
+        return notification;
+    }
+
+    private void deleteNotificationForUser(Notification notification, User currentUser) {
+        userNotificationRepository.findByUserIdAndNotificationId(currentUser.getUserId(), notification.getNotificationId())
+                .ifPresent(userNotificationRepository::delete);
+        notificationRepository.delete(notification);
     }
 }
