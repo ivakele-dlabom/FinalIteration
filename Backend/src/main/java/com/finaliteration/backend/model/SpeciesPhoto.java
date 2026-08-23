@@ -18,8 +18,8 @@ public class SpeciesPhoto {
     @JoinColumn(name = "speciesID", nullable = false)
     private Species speciesID;
 
-    @Column(name = "picture")
+    @Lob
+    @Basic(fetch = FetchType.LAZY)
+    @Column(name = "picture", columnDefinition = "LONGBLOB")
     private byte[] picture;
-
-
 }

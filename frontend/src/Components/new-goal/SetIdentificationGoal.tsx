@@ -1,104 +1,93 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
-//import css page
+import { useNavigate } from "react-router-dom";
+import { useUser } from "../../context/UserContext";
 
-type AnimalGroup = {
-    animalID: number;
-    anName: string;
-};
+import "./SetIdentificationGoal.css";
+
+const API_BASE = "http://localhost:8089";
 
 export default function SetIdentificationGoal() {
+    const { user } = useUser();
+    const navigate = useNavigate();
 
-    const [animalGroups, setAnimalGroups] = useState<AnimalGroup[]>([]);
-    const [selectedGroup, setSelectedGroup] = useState<AnimalGroup | null>(null);
-    const [dropdownOpen, setDropdownOpen] = useState(false);
+    const [goalName, setGoalName] = useState<string>("");
     const [spotCount, setSpotCount] = useState<string>("");
+    const [goalDescription, setGoalDescription] = useState<string>("");
     const [error, setError] = useState<string>("");
-    const dropdownRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        fetch("/api/animalgroups")
-            .then((res) => res.json())
-            .then((data: AnimalGroup[]) => setAnimalGroups(data))
-            .catch(() => setError("Could not load animal groups"));
-    }, []);
-
-    // Close dropdown when clicking outside it
-    useEffect(() => {
-        function handleClickOutside(e: MouseEvent) {
-            if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-                setDropdownOpen(false);
-            }
-        }
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
 
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
         setError("");
 
-        if (!selectedGroup) {
-            setError("Please select what you want to spot");
+        if (goalName.trim() === "") {
+            setError("Please enter a goal name");
             return;
         }
 
-        const userId = getCurrentUserId();
+        if (spotCount.trim() === "") {
+            setError("Please enter how many you want to spot");
+            return;
+        }
+
+        const numericSpotCount = Number(spotCount);
+
+        if (!Number.isInteger(numericSpotCount) || numericSpotCount <= 0) {
+            setError("Please enter a valid number greater than 0");
+            return;
+        }
+
+        if (goalDescription.trim() === "") {
+            setError("Please enter a goal description");
+            return;
+        }
+
+        if (!user) {
+            setError("You must be logged in to set a goal");
+            return;
+        }
+
+        const token = localStorage.getItem("token");
 
         try {
-            const res = await fetch("/api/goals", {
+            const res = await fetch(`${API_BASE}/api/goals`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
                 body: JSON.stringify({
-                    userId,
-                    animalGroupId: selectedGroup.animalID,
-                    goalNum: Number(spotCount),
+                    goalName,
+                    goalDescription,
+                    goalNum: numericSpotCount,
                 }),
             });
 
             if (!res.ok) throw new Error("Failed to set goal");
 
-            // TODO: navigate back to landing page / refresh goals list
+            navigate("/home")
         } catch (err) {
             setError("Something went wrong setting your goal");
         }
     }
 
     function handleCancel() {
-        // TODO: navigate back without saving
+        navigate("/home");
     }
 
     return (
         <div className="new-goal-page">
             <form onSubmit={handleSubmit}>
                 <h2 className="goal-form-title">New Goal</h2>
+
                 <label className="goal-field">
                     <span className="goal-field-label">Goal Name</span>
-                    <div className="custom-dropdown" ref={dropdownRef}>
-                        <button
-                            type="button"
-                            className="custom-dropdown-trigger"
-                            onClick={() => setDropdownOpen((open) => !open)}
-                        >
-                            {selectedGroup ? selectedGroup.anName : "[Select what to spot]"}
-                        </button>
-                        {dropdownOpen && (
-                            <ul className="custom-dropdown-list">
-                                {animalGroups.map((group) => (
-                                    <li
-                                        key={group.animalID}
-                                        className="custom-dropdown-item"
-                                        onClick={() => {
-                                            setSelectedGroup(group);
-                                            setDropdownOpen(false);
-                                        }}
-                                    >
-                                        {group.anName}
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                    </div>
+                    <input
+                        type="text"
+                        placeholder="[Name]"
+                        value={goalName}
+                        onChange={(e) => setGoalName(e.target.value)}
+                    />
                 </label>
 
                 <label className="goal-field">
@@ -108,7 +97,16 @@ export default function SetIdentificationGoal() {
                         min={1}
                         value={spotCount}
                         onChange={(e) => setSpotCount(e.target.value)}
-                        required
+                    />
+                </label>
+
+                <label className="goal-field">
+                    <span className="goal-field-label">Goal Description</span>
+                    <textarea
+                        placeholder="[Description]"
+                        value={goalDescription}
+                        onChange={(e) => setGoalDescription(e.target.value)}
+                        rows={5}
                     />
                 </label>
 
@@ -125,8 +123,4 @@ export default function SetIdentificationGoal() {
             </form>
         </div>
     );
-}
-
-function getCurrentUserId(): number {
-    throw new Error("getCurrentUserId not implemented");
 }

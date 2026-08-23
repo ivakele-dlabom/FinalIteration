@@ -1,0 +1,3 @@
+ALTER TABLE identificationgoal
+ADD COLUMN goalName VARCHAR(100) NOT NULL DEFAULT '',
+ADD COLUMN goalDescription VARCHAR(1000) NULL;

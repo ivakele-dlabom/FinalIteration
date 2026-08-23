@@ -30,6 +30,6 @@ public class Badge {
 
     @Lob
     @Basic(fetch = FetchType.LAZY)
-    @Column(name = "badgeImg")
+    @Column(name = "badgeImg", columnDefinition = "LONGBLOB")
     private byte[] badgeImg;
 }
