@@ -2,29 +2,68 @@ import { useState } from "react";
 import "./JoinActivity.css"
 import Navbar from "../navBar/NavBar.tsx";
 
-type Activity = {
-    name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private", joinGroup: boolean
-}
-export default function JoinActivity() {
+type JoinActivityProps = {
+    activityId: number;
+    name: string;
+    date: string;
+    time: string;
+    location: string;
+    description: string;
+    visibility: "public" | "private";
+    onJoined: () => void;
+    onCancel: () => void;
+};
 
-    const [name, setName] = useState("Name");
-    const [date, setDate] = useState("DD/MM/YYYY");
-    const [time, setTime] = useState("HH:MM");
-    const [location, setLocation] = useState("Start Location");
-    const [description, setDescription] = useState("Description");
-    const [visibility, setVisibility] = useState<"public" | "private">("private");
+export default function JoinActivity({
+    activityId,
+    name,
+    date,
+    time,
+    location,
+    description,
+    visibility,
+    onJoined,
+    onCancel,
+}: JoinActivityProps) {
+
     const [joinGroup, setJoinGroup] = useState(false);
+    const [error, setError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
-    function handleAccept() {
-        console.log("Joined activity:", name);
+    async function handleAccept() {
+        setError("");
+        setSubmitting(true);
 
-        if (joinGroup) {
-            console.log("Invoking C101 - joining chat group");
+        try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(`http://localhost:8089/api/activities/${activityId}/join`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                setError(errData.error ?? "Failed to join activity.");
+                setSubmitting(false);
+                return;
+            }
+
+            if (joinGroup) {
+                console.log("Invoking C101 - joining chat group");
+            }
+
+            onJoined();
+        } catch (err) {
+            setError("Could not connect to the server.");
+            console.error(err);
+            setSubmitting(false);
         }
     }
 
     function handleDecline() {
-        console.log("Declined");
+        onCancel();
     }
 
     return (
@@ -76,8 +115,9 @@ export default function JoinActivity() {
                             </label>
                         </div>
                         </div>
+                    {error && <p className="join-activity-error">{error}</p>}
                     <div className="join-activity-buttons">
-                        <button className="join-activity-btn-accept" type="button" onClick={handleAccept}>JOIN</button>
+                        <button className="join-activity-btn-accept" type="button" onClick={handleAccept} disabled={submitting}>JOIN</button>
                         <button className="join-activity-btn-decline" type="button" onClick={handleDecline}>CANCEL</button>
                     </div>
                     </div>

@@ -15,6 +15,10 @@ import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
 import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
 import CreateQuizPage from "./Components/create-quiz/CreateQuizPage.tsx";
 import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";
+import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.tsx";
+import LogSighting from "./Components/log-sighting/LogSighting.tsx";
+import ActivitiesList from "./Components/browse-activities/ActivitiesList.tsx";
+import { ViewActivitiesPage } from "./Components/view-activities-page/ViewActivitiesPage.tsx";
 
 function App() {
   return (
@@ -36,6 +40,9 @@ function App() {
            <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
            <Route path={"/set-quiz"} element={<CreateQuizPage/>}/>
            <Route path={"/register-animal"} element={<RegisterAnimal/>}/>
+           <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
+ <Route path={"/log-sighting"} element={<LogSighting/>}/>
+  <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
 
         </Routes>
       </UserProvider>
