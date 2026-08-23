@@ -50,11 +50,11 @@ public class Species {
     @Getter @Setter
     private String generalInfo;
 
-    @Column (name = "size", nullable = false, length = 50)
+    @Column (name = "size", nullable = false, length = 500)
     @Getter @Setter
     private String size;
 
-    @Column (name = "voice", nullable = false, length = 200)
+    @Column (name = "voice", nullable = false, length = 500)
     @Getter @Setter
     private String voice;
 
@@ -66,19 +66,19 @@ public class Species {
     @Getter @Setter
     private String habitat;
 
-    @Column (name = "identifyingFeatures", nullable = false, length = 1000)
+    @Column (name = "identifyingFeatures", nullable = false, length = 2000)
     @Getter @Setter
     private String identifyingFeatures;
 
-    @Column (name = "breeding", nullable = false, length = 1000)
+    @Column (name = "breeding", nullable = false, length = 2000)
     @Getter @Setter
     private String breeding;
 
-    @Column (name = "similarSpecies", nullable = false, length = 1000)
+    @Column (name = "similarSpecies", nullable = false, length = 200)
     @Getter @Setter
     private String similarSpecies;
 
-    @Column (name = "rangeDesc", nullable = false, length = 1000)
+    @Column (name = "rangeDesc", nullable = false, length = 3000)
     @Getter @Setter
 
     private String rangeDesc;
