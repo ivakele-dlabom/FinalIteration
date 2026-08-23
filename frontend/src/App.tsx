@@ -12,6 +12,7 @@ import AddBadge from "./Components/add-badge/AddBadge.tsx"
 import CreateActivity from "./Components/create-activity/CreateActivity.tsx"
 import UpdateActivityWrapper from "./Components/update-activity/UpdateActivityWrapper.tsx"
 import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
+import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
            <Route path={"/admin"} element={<AdminLandingPage/>}/>
            <Route path={"/add-badge"} element={<AddBadge/>}/>
            <Route path={"/create-activity"} element={<CreateActivity/>}/>
+            <Route path={"/new-goal"} element={<SetIdentificationGoal/>}/>
            <Route path={"/update-activity/:activityId"} element={<UpdateActivityWrapper/>}/>
            <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
 

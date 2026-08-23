@@ -1,0 +1,151 @@
+.new-goal-page {
+    min-height: 100vh;
+    background-color: #a8c98a;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 60px;
+    font-family: "Agrandir", sans-serif;
+}
+
+.new-goal-page form {
+    background-color: #3c502e;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.goal-form-title {
+    text-align: center;
+    color: #ffffff;
+    font-family: "Agrandir", sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+.goal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.goal-field-label {
+    color: #e0efd9;
+    font-family: "Agrandir", sans-serif;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.goal-field input[type="text"],
+.goal-field input[type="number"] {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: "Agrandir", sans-serif;
+    color: #3c502e;
+    font-size: 1rem;
+}
+
+.goal-field input:focus {
+    outline: 2px solid #7fa96c;
+}
+
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.custom-dropdown-trigger {
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: "Agrandir", sans-serif;
+    font-size: 1rem;
+    color: #3c502e;
+    cursor: pointer;
+}
+
+.custom-dropdown-trigger:hover {
+    background-color: #f5f5f5;
+}
+
+.custom-dropdown-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    margin-top: 4px;
+    max-height: 180px;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    list-style: none;
+    padding: 4px 0;
+}
+
+.custom-dropdown-item {
+    padding: 8px 12px;
+    font-family: "Agrandir", sans-serif;
+    color: #3c502e;
+    cursor: pointer;
+}
+
+.custom-dropdown-item:hover {
+    background: #e0efd9;
+}
+
+/* ===== Error text ===== */
+.goal-error {
+    color: #ff3131;
+    font-family: "Agrandir", sans-serif;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* ===== Buttons ===== */
+.button-section {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.set-goal-button,
+.cancel-button {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-family: "Agrandir", sans-serif;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.set-goal-button {
+    background-color: #3c502e;
+    color: #e0efd9;
+    border: 1px solid #7fa96c;
+}
+
+.set-goal-button:hover {
+    background-color: #2e3d23;
+}
+
+.cancel-button {
+    background-color: #7fa96c;
+    color: #ffffff;
+}
+
+.cancel-button:hover {
+    background-color: #6f9560;
+}
