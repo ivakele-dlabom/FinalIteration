@@ -1,26 +1,46 @@
 import { useEffect, useState } from 'react'
 import "./Quizzes.css";
 import { AttemptQuizz } from "./AttemptQuizz";
+import { useNavigate } from "react-router-dom";
+const API_BASE = "http://localhost:8089";
 
 export const Quizzes = () => {
-    const [chalengeQuizLink, setChalengeQuizLink] = useState("");
+    const [challengeQuizId, setChallengeQuizId] = useState<number | null>(null);
+    const [casualQuizId, setCasualQuizId] = useState<number | null>(null);
     const [activeQuizModal, setActiveQuizModal] = useState<"challenge" | "casual" | null>(null);
+    const navigate = useNavigate();
 
     function handleStartQuiz() {
-        console.log(`Starting ${activeQuizModal} quiz`);
-        // navigate to the actual quiz-taking page
+        const quizId = activeQuizModal === "challenge" ? challengeQuizId : casualQuizId;
         setActiveQuizModal(null);
+        if (quizId != null) {
+            navigate(`/quiz/${quizId}`);
+        }
     }
 
     useEffect(() => {
-        async function fetchChallengeQuizLink() {
-            const chalengeQuizLinkResponce = await fetch("https://jsonplaceholder.typicode.com/users");
-            const content = await chalengeQuizLinkResponce.json();
-            setChalengeQuizLink(content);
-        }
+        async function fetchOpenQuizzes() {
+            const token = localStorage.getItem("token");
+            try {
+                const [challengeRes, casualRes] = await Promise.all([
+                    fetch(`${API_BASE}/api/quizzes/CHALLENGE`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                    }),
+                    fetch(`${API_BASE}/api/quizzes/CASUAL`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                    }),
+                ]);
+                const challengeData = await challengeRes.json();
+                const casualData = await casualRes.json();
 
-        fetchChallengeQuizLink();
-    }, [])
+                setChallengeQuizId(challengeData[0]?.id ?? null);
+                setCasualQuizId(casualData[0]?.id ?? null);
+            } catch {
+
+            }
+        }
+        fetchOpenQuizzes();
+    }, []);
 
 
     return (
@@ -35,7 +55,7 @@ export const Quizzes = () => {
                 <button
                     className={"attempt-btn"}
                     onClick={() => setActiveQuizModal("challenge")}
-                    disabled={!chalengeQuizLink}
+                    disabled={challengeQuizId == null}
                 >
                     Attempt
                 </button>
@@ -46,7 +66,11 @@ export const Quizzes = () => {
                     <span className={"challenge-quiz-span"}>Casual quiz</span>
                     <span className={"challenge-quiz-span"}>practice and learn daily</span>
                 </div>
-                <button className={"attempt-btn"} onClick={() => setActiveQuizModal("casual")}>
+                <button
+                    className={"attempt-btn"}
+                    onClick={() => setActiveQuizModal("casual")}
+                    disabled={casualQuizId == null}
+                >
                     Attempt
                 </button>
             </div>
