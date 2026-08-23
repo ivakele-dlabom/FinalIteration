@@ -95,6 +95,9 @@ public class ActivityService {
 
         checkIsActivityAdmin(activityId, requester.getUserId());
 
+        List<ActivityMember> members = activityMemberRepository.findByActivityId(activityId);
+        activityMemberRepository.deleteAll(members);
+
         activityRepository.delete(activity);
     }
 
