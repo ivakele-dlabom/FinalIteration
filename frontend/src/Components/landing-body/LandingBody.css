@@ -1,3 +1,7 @@
+.landing-body-background {
+    background-color: #628553;
+}
+
 .landing-body-container {
     display: flex;
     flex-direction: row;
@@ -5,7 +9,9 @@
     align-items: flex-start;
     gap: 20px;
     padding: 20px;
-    background-color: #628553;
+    max-width: 1280px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .left-landing-section {
@@ -16,7 +22,7 @@
 .middle-landing-column {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
     flex: 1;
     max-width: 620px;
 }

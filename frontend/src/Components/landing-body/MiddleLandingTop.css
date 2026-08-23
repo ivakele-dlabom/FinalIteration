@@ -3,7 +3,7 @@
 }
 
 .middle-landing-top .message {
-    color: #1a1a1a;
+    color: #FFFFFF;
     font-size: 1.6rem;
     font-weight: 600;
     margin: 0 0 16px 0;
@@ -24,6 +24,7 @@
     margin: 0 0 16px 0;
     border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
     padding-bottom: 12px;
+    color: #FFFFFF;
 }
 
 .sighting-list {
@@ -44,6 +45,7 @@
     font-weight: bold;
     font-size: 1.1rem;
     margin: 0 0 4px 0;
+    color: #FFFFFF;
 }
 
 .sighting-row__details {

@@ -8,7 +8,9 @@ import com.finaliteration.backend.repository.GroupMembershipRepository;
 import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -24,6 +26,31 @@ public class ChatGroupService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
         return chatGroupRepository.findByChatAdmin(user);
+    }
+
+    public ChatGroup createChatGroup(String email, String name, String description, String visibility, MultipartFile photo) throws IOException {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        if (!"public".equalsIgnoreCase(visibility) && !"private".equalsIgnoreCase(visibility)) {
+            throw new RuntimeException("Visibility must be either 'public' or 'private'");
+        }
+
+        byte[] groupIcon = null;
+        if (photo != null && !photo.isEmpty()) {
+            groupIcon = photo.getBytes();
+        }
+
+        ChatGroup chatGroup = ChatGroup.builder()
+                .chatAdmin(user)
+                .groupName(name)
+                .descr(description)
+                .publicStatus(visibility.toLowerCase())
+                .groupIcon(groupIcon)
+                .createdDate(LocalDate.now())
+                .build();
+
+        return chatGroupRepository.save(chatGroup);
     }
 
     public GroupMembership joinGroup(String email, Integer roomId) {

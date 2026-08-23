@@ -15,6 +15,7 @@ import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
 import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
 import CreateQuiz from "./Components/create-quiz/CreateQuiz.tsx";
 import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";
+import CreateChatGroup from "./Components/create-chat-group/CreateChatGroup.tsx";
 
 import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.tsx";
 import LogSighting from "./Components/log-sighting/LogSighting.tsx";
@@ -54,6 +55,7 @@ function App() {
              <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
              <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
             <Route path="/quiz/:quizId" element={<QuizTakingPage />} />
+            <Route path={"/create-chat-group"} element={<CreateChatGroup/>}/>
         </Routes>
       </UserProvider>
     </BrowserRouter>
