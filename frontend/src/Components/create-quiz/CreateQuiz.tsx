@@ -28,7 +28,7 @@ type SpeciesOption = {
 export default function CreateQuiz() {
     const navigate = useNavigate();
 
-    // Quiz details
+
     const [title, setTitle] = useState("");
     const [quizType, setQuizType] = useState<"CASUAL" | "CHALLENGE">("CASUAL");
     const [numberOfQuestions, setNumberOfQuestions] = useState("");
@@ -36,17 +36,17 @@ export default function CreateQuiz() {
     const [openingDate, setOpeningDate] = useState("");
     const [closingDate, setClosingDate] = useState("");
 
-    // Create new question panel
+
     const [newQuestionText, setNewQuestionText] = useState("");
     const [correctAnswer, setCorrectAnswer] = useState("");
     const [incorrectAnswers, setIncorrectAnswers] = useState(["", "", ""]);
     const [newSpeciesId, setNewSpeciesId] = useState("");
     const [draftQuestions, setDraftQuestions] = useState<NewQuestionDraft[]>([]);
+    const [addedBankIds, setAddedBankIds] = useState<number[]>([]);
 
-    // Species dropdown data
     const [speciesOptions, setSpeciesOptions] = useState<SpeciesOption[]>([]);
 
-    // Select from bank panel
+
     const [bankSearch, setBankSearch] = useState("");
     const [bankQuestions, setBankQuestions] = useState<BankQuestion[]>([]);
     const [selectedBankIds, setSelectedBankIds] = useState<number[]>([]);
@@ -78,6 +78,14 @@ export default function CreateQuiz() {
             prev.includes(id) ? prev.filter((qid) => qid !== id) : [...prev, id]
         );
     }
+    function handleAddBankQuestions() {
+        if (selectedBankIds.length === 0) {
+            setError("Please check at least one question to add");
+            return;
+        }
+        setAddedBankIds((prev) => [...new Set([...prev, ...selectedBankIds])]);
+        setSelectedBankIds([]);
+    }
 
     function handleSaveNewQuestion() {
         if (!newSpeciesId || !newQuestionText.trim() || !correctAnswer.trim() ||
@@ -104,6 +112,7 @@ export default function CreateQuiz() {
         setNewSpeciesId("");
     }
 
+
     async function handlePublish(e: FormEvent) {
         e.preventDefault();
         setError("");
@@ -116,7 +125,7 @@ export default function CreateQuiz() {
             setError("Please select both opening and closing dates");
             return;
         }
-        if (draftQuestions.length === 0 && selectedBankIds.length === 0) {
+        if (draftQuestions.length === 0 &&addedBankIds.length === 0) {
             setError("Please add at least one question");
             return;
         }
@@ -138,7 +147,7 @@ export default function CreateQuiz() {
                     openingDate: new Date(openingDate).toISOString(),
                     closingDate: new Date(closingDate).toISOString(),
                     newQuestions: draftQuestions,
-                    existingQuestionIds: selectedBankIds,
+                    existingQuestionIds: addedBankIds,
                 }),
             });
 
@@ -155,7 +164,7 @@ export default function CreateQuiz() {
             <button className="back-button" onClick={() => navigate("/admin")}>←</button>
 
             <form onSubmit={handlePublish} className="create-quiz-grid">
-                {/* Panel 1: Quiz Details */}
+
                 <div className="quiz-panel">
                     <h2 className="panel-title">Quiz Details</h2>
 
@@ -223,7 +232,6 @@ export default function CreateQuiz() {
                     </div>
                 </div>
 
-                {/* Panel 2: Create New Question */}
                 <div className="quiz-panel">
                     <h2 className="panel-title">Create New Question</h2>
 
@@ -287,7 +295,7 @@ export default function CreateQuiz() {
                     )}
                 </div>
 
-                {/* Panel 3: Select From Bank */}
+
                 <div className="quiz-panel">
                     <h2 className="panel-title">Select From Bank</h2>
 
@@ -311,9 +319,16 @@ export default function CreateQuiz() {
                         ))}
                     </div>
 
-                    <p className="bank-add-count">
+                    <button
+                        type="button"
+                        className="bank-add-count"
+                        onClick={handleAddBankQuestions}
+                    >
                         + Add ({selectedBankIds.length}) to quiz
-                    </p>
+                    </button>
+                    {addedBankIds.length > 0 && (
+                        <p className="draft-count">{addedBankIds.length} question(s) from bank added</p>
+                    )}
                 </div>
             </form>
 
