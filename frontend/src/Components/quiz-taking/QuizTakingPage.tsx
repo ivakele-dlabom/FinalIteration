@@ -1,38 +1,47 @@
 import { useState, useEffect } from "react";
 import "./QuizTakingPage.css";
 
+type QuizOption = {
+    optionId: number;
+    optionText: string;
+    isCorrect: boolean;
+};
+
 type QuizQuestion = {
-    id: string;
-    imageUrl: string;
+    questionId: number;
     questionText: string;
-    options: string[];
+    speciesId: number;
+    options: QuizOption[];
 };
 
 type QuizTakingPageProps = {
-    quizType: "challenge" | "casual";
+    quizId: number;
     onExit: () => void;
 };
 
-export default function QuizTakingPage({ quizType, onExit }: QuizTakingPageProps) {
+const API_BASE = "http://localhost:8089";
+
+export default function QuizTakingPage({ quizId, onExit }: QuizTakingPageProps) {
     const [questions, setQuestions] = useState<QuizQuestion[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
 
     const [currentIndex, setCurrentIndex] = useState<number>(0);
-    const [answers, setAnswers] = useState<Record<string, string>>({});
+    const [answers, setAnswers] = useState<Record<number, number>>({});
     const [isPanelOpen, setIsPanelOpen] = useState<boolean>(false);
 
     useEffect(() => {
         fetchQuizQuestions();
-    }, []);
+    }, [quizId]);
 
     async function fetchQuizQuestions() {
         setIsLoading(true);
         setError("");
         try {
-            // replace with your real backend endpoint, e.g.:
-            // const response = await fetch(`http://localhost:8080/api/quizzes/${quizType}`);
-            const response = await fetch(`/api/quizzes/${quizType}`);
+            const token = localStorage.getItem("token");
+            const response = await fetch(`${API_BASE}/api/quizzes/${quizId}/questions`, {
+                headers: { Authorization: `Bearer ${token}` },
+            });
             if (!response.ok) {
                 throw new Error("Failed to load quiz");
             }
@@ -45,21 +54,17 @@ export default function QuizTakingPage({ quizType, onExit }: QuizTakingPageProps
         }
     }
 
-    function handleSelectAnswer(option: string) {
+    function handleSelectAnswer(optionId: number) {
         const currentQuestion = questions[currentIndex];
-        setAnswers((prev) => ({ ...prev, [currentQuestion.id]: option }));
+        setAnswers((prev) => ({ ...prev, [currentQuestion.questionId]: optionId }));
     }
 
     function handlePrev() {
-        if (currentIndex > 0) {
-            setCurrentIndex(currentIndex - 1);
-        }
+        if (currentIndex > 0) setCurrentIndex(currentIndex - 1);
     }
 
     function handleNext() {
-        if (currentIndex < questions.length - 1) {
-            setCurrentIndex(currentIndex + 1);
-        }
+        if (currentIndex < questions.length - 1) setCurrentIndex(currentIndex + 1);
     }
 
     function handleTogglePanel() {
@@ -71,10 +76,8 @@ export default function QuizTakingPage({ quizType, onExit }: QuizTakingPageProps
         setIsPanelOpen(false);
     }
 
-    function handleSubmitQuiz() {
-        console.log(`Submitting ${quizType} quiz:`, answers);
-        // send answers to backend, e.g.:
-        // await fetch(`/api/quizzes/${quizType}/submit`, { method: "POST", body: JSON.stringify(answers) });
+    async function handleSubmitQuiz() {
+        console.log(`Submitting quiz ${quizId}:`, answers);
         onExit();
     }
 
@@ -113,29 +116,21 @@ export default function QuizTakingPage({ quizType, onExit }: QuizTakingPageProps
     return (
         <div className="quiz-taking-page">
             <div className="quiz-taking-body">
-                <div className="quiz-image-section">
-                    <img
-                        src={currentQuestion.imageUrl}
-                        alt="Animal to identify"
-                        className="quiz-animal-image"
-                    />
-                </div>
-
                 <div className="quiz-question-section">
                     <h2 className="quiz-question-text">{currentQuestion.questionText}</h2>
 
                     <div className="quiz-options">
                         {currentQuestion.options.map((option, index) => {
                             const letter = String.fromCharCode(65 + index);
-                            const isSelected = answers[currentQuestion.id] === option;
+                            const isSelected = answers[currentQuestion.questionId] === option.optionId;
                             return (
                                 <button
-                                    key={option}
+                                    key={option.optionId}
                                     type="button"
                                     className={`quiz-option ${isSelected ? "quiz-option--selected" : ""}`}
-                                    onClick={() => handleSelectAnswer(option)}
+                                    onClick={() => handleSelectAnswer(option.optionId)}
                                 >
-                                    {letter}. {option}
+                                    {letter}. {option.optionText}
                                 </button>
                             );
                         })}
@@ -175,9 +170,11 @@ export default function QuizTakingPage({ quizType, onExit }: QuizTakingPageProps
                     <div className="quiz-question-list">
                         {questions.map((q, index) => (
                             <button
-                                key={q.id}
+                                key={q.questionId}
                                 type="button"
-                                className={`quiz-question-list-item ${answers[q.id] ? "quiz-question-list-item--answered" : ""}`}
+                                className={`quiz-question-list-item ${
+                                    answers[q.questionId] ? "quiz-question-list-item--answered" : ""
+                                }`}
                                 onClick={() => handleJumpToQuestion(index)}
                             >
                                 Question {index + 1}

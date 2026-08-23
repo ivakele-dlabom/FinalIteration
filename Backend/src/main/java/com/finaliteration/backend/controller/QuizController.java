@@ -1,11 +1,8 @@
 package com.finaliteration.backend.controller;
 
 import com.finaliteration.backend.dto.QuizCreateRequest;
-import com.finaliteration.backend.dto.QuizQuestionCreateRequest;
-import com.finaliteration.backend.dto.QuizSubmissionRequest;
 import com.finaliteration.backend.dto.QuizQuestionResponse;
 import com.finaliteration.backend.dto.QuizResponse;
-import com.finaliteration.backend.dto.QuizSubmissionResponse;
 import com.finaliteration.backend.model.QuizType;
 import com.finaliteration.backend.service.QuizService;
 import com.finaliteration.backend.exception.InvalidQuizDataException;
@@ -33,21 +30,9 @@ public class QuizController {
         return ResponseEntity.ok(quizService.getOpenQuizzesByType(quizType));
     }
 
-    @PostMapping("/{quizId}/questions")
-    public ResponseEntity<QuizQuestionResponse> addQuestion(
-            @PathVariable Integer quizId, @RequestBody QuizQuestionCreateRequest request) {
-        return ResponseEntity.ok(quizService.addQuestion(quizId, request));
-    }
-
     @GetMapping("/{quizId}/questions")
     public ResponseEntity<List<QuizQuestionResponse>> getQuestionsForQuiz(@PathVariable Integer quizId) {
         return ResponseEntity.ok(quizService.getQuestionsForQuiz(quizId));
-    }
-
-    @PostMapping("/{quizId}/submit")
-    public ResponseEntity<QuizSubmissionResponse> submitQuizAttempt(
-            @PathVariable Integer quizId, @RequestBody QuizSubmissionRequest request) {
-        return ResponseEntity.ok(quizService.submitQuizAttempt(quizId, request));
     }
 
     private QuizType parseTypeOrThrow(String type) {

@@ -1,6 +1,7 @@
 package com.finaliteration.backend.repository;
 
 import com.finaliteration.backend.model.Quiz;
+import com.finaliteration.backend.model.QuizId;
 import com.finaliteration.backend.model.QuizType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -9,10 +10,14 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface QuizRepository extends JpaRepository<Quiz, Integer> {
+public interface QuizRepository extends JpaRepository<Quiz, QuizId> {
 
     @Query("SELECT q FROM Quiz q WHERE q.type = :type AND q.openingDate <= :now AND q.closingDate >= :now")
     List<Quiz> findOpenQuizzesByType(@Param("type") QuizType type, @Param("now") LocalDateTime now);
+
+    @Query("SELECT q FROM Quiz q WHERE q.id = :id")
+    Optional<Quiz> findByQuizId(@Param("id") Integer id);
 }

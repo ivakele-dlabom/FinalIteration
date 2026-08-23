@@ -13,11 +13,12 @@ import CreateActivity from "./Components/create-activity/CreateActivity.tsx"
 import UpdateActivityWrapper from "./Components/update-activity/UpdateActivityWrapper.tsx"
 import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
 import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
-import CreateQuizPage from "./Components/create-quiz/CreateQuizPage.tsx";
+import CreateQuiz from "./Components/create-quiz/CreateQuiz.tsx";
 import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";
+
 import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.tsx";
 import LogSighting from "./Components/log-sighting/LogSighting.tsx";
-import ActivitiesList from "./Components/browse-activities/ActivitiesList.tsx";
+
 import { ViewActivitiesPage } from "./Components/view-activities-page/ViewActivitiesPage.tsx";
 import LifeList from "@/Components/life-list/LifeList.tsx";
 import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
@@ -42,7 +43,7 @@ function App() {
             <Route path={"/new-goal"} element={<SetIdentificationGoal/>}/>
            <Route path={"/update-activity/:activityId"} element={<UpdateActivityWrapper/>}/>
            <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
-           <Route path={"/set-quiz"} element={<CreateQuizPage/>}/>
+           <Route path={"/set-quiz"} element={<CreateQuiz/>}/>
            <Route path={"/register-animal"} element={<RegisterAnimal/>}/>
            <Route path={"/life-list"} element={<LifeList/>}/>
            <Route path={"/log-sighting"} element={<LogSighting/>}/>

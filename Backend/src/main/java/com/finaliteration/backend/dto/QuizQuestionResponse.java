@@ -1,21 +1,22 @@
 package com.finaliteration.backend.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.util.List;
 
 @Data
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class QuizQuestionResponse {
-    private Integer id;
-    private Integer quizId;
+    private Integer questionId;
     private String questionText;
-    private String correctAnswer;
-    private List<String> incorrectAnswers;
-    private String imageUrl;
+    private Integer speciesId;
+    private List<OptionResponse> options;
+
+    @Data
+    @Builder
+    public static class OptionResponse {
+        private Integer optionId;
+        private String optionText;
+        private Boolean isCorrect;
+    }
 }
