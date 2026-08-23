@@ -1,0 +1,10 @@
+ALTER TABLE Notification ADD COLUMN recipientUserID INT NOT NULL AFTER senderUserID;
+ALTER TABLE Notification ADD CONSTRAINT fk_notification_recipient FOREIGN KEY (recipientUserID) REFERENCES SystemUser(userID);
+
+ALTER TABLE Notification ADD COLUMN activityID INT NULL AFTER recipientUserID;
+ALTER TABLE Notification ADD CONSTRAINT fk_notification_activity FOREIGN KEY (activityID) REFERENCES Activity(activityID);
+
+ALTER TABLE UserNotification DROP FOREIGN KEY usernotification_ibfk_1;
+ALTER TABLE UserNotification DROP PRIMARY KEY;
+ALTER TABLE UserNotification ADD PRIMARY KEY (userID, notificationID);
+ALTER TABLE UserNotification ADD CONSTRAINT fk_usernotification_user FOREIGN KEY (userID) REFERENCES SystemUser(userID);
