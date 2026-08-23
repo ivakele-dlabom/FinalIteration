@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./QuizTakingPage.css";
+import { useParams, useNavigate } from "react-router-dom";
 
 type QuizOption = {
     optionId: number;
@@ -14,14 +15,11 @@ type QuizQuestion = {
     options: QuizOption[];
 };
 
-type QuizTakingPageProps = {
-    quizId: number;
-    onExit: () => void;
-};
-
 const API_BASE = "http://localhost:8089";
 
-export default function QuizTakingPage({ quizId, onExit }: QuizTakingPageProps) {
+export default function QuizTakingPage() {
+    const { quizId } = useParams<{ quizId: string }>();
+    const navigate = useNavigate();
     const [questions, setQuestions] = useState<QuizQuestion[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
@@ -78,7 +76,7 @@ export default function QuizTakingPage({ quizId, onExit }: QuizTakingPageProps) 
 
     async function handleSubmitQuiz() {
         console.log(`Submitting quiz ${quizId}:`, answers);
-        onExit();
+        navigate("/home");
     }
 
     if (isLoading) {
@@ -93,7 +91,7 @@ export default function QuizTakingPage({ quizId, onExit }: QuizTakingPageProps) 
         return (
             <div className="quiz-taking-page quiz-taking-page--status">
                 <p>{error}</p>
-                <button type="button" className="quiz-nav-btn" onClick={onExit}>
+                <button type="button" className="quiz-nav-btn" onClick={() => navigate("/home")}>
                     Back to dashboard
                 </button>
             </div>
@@ -104,7 +102,7 @@ export default function QuizTakingPage({ quizId, onExit }: QuizTakingPageProps) 
         return (
             <div className="quiz-taking-page quiz-taking-page--status">
                 <p>No questions available for this quiz yet.</p>
-                <button type="button" className="quiz-nav-btn" onClick={onExit}>
+                <button type="button" className="quiz-nav-btn" onClick={() => navigate("/home")}>
                     Back to dashboard
                 </button>
             </div>

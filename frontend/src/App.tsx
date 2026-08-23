@@ -24,6 +24,7 @@ import LifeList from "@/Components/life-list/LifeList.tsx";
 import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
 import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
 import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewActivityInviteWrapper.tsx";
+import QuizTakingPage from "@/Components/quiz-taking/QuizTakingPage.tsx";
 
 function App() {
   return (
@@ -52,6 +53,7 @@ function App() {
             <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
              <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
              <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
+            <Route path="/quiz/:quizId" element={<QuizTakingPage />} />
         </Routes>
       </UserProvider>
     </BrowserRouter>
