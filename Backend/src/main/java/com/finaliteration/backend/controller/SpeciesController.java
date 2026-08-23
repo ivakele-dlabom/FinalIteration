@@ -1,5 +1,6 @@
 package com.finaliteration.backend.controller;
 
+import com.finaliteration.backend.dto.SpeciesByAnGroupResponse;
 import com.finaliteration.backend.dto.SpeciesRequest;
 import com.finaliteration.backend.dto.SpeciesResponse;
 import com.finaliteration.backend.dto.SpeciesSearchResponse;
@@ -28,12 +29,12 @@ public class SpeciesController {
     }
 
     @GetMapping("/by-animal-group/{animalId}")
-    public ResponseEntity<List<SpeciesResponse>> getSpeciesByAnimalGroupId(@PathVariable Integer animalId) {
+    public ResponseEntity<List<SpeciesByAnGroupResponse>> getSpeciesByAnimalGroupId(@PathVariable Integer animalId) {
         if(animalId == null) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
-        List<SpeciesResponse> response = speciesService.getSpeciesByAnimalGroupId(animalId);
+        List<SpeciesByAnGroupResponse> response = speciesService.getSpeciesByAnimalGroupId(animalId);
         return ResponseEntity.ok(response);
     }
 
