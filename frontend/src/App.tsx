@@ -8,6 +8,10 @@ import {EditProfileWrapper} from "./Components/edit-profile/EditProfileWrapper.t
 import AdminLandingPage from "./Components/admin/AdminLandinPage.tsx";
 import ViewProfileWrapper from "./Components/view-profile/ViewProfileWrapper.tsx";
 import {ViewOtherUserProfileWrapper} from "@/Components/view-other-user-profile/ViewOtherUserProfileWrapper.tsx";
+import AddBadge from "./Components/add-badge/AddBadge.tsx"
+import CreateActivity from "./Components/create-activity/CreateActivity.tsx"
+import UpdateActivityWrapper from "./Components/update-activity/UpdateActivityWrapper.tsx"
+import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
 
 function App() {
   return (
@@ -21,6 +25,11 @@ function App() {
           <Route path={"/profile"} element={<ViewProfileWrapper/>} />
           <Route path={"/admin"} element={<AdminLandingPage/>}/>
           <Route path={"/view/users/:email"} element={<ViewOtherUserProfileWrapper/>}/>
+           <Route path={"/admin"} element={<AdminLandingPage/>}/>
+           <Route path={"/add-badge"} element={<AddBadge/>}/>
+           <Route path={"/create-activity"} element={<CreateActivity/>}/>
+           <Route path={"/update-activity/:activityId"} element={<UpdateActivityWrapper/>}/>
+           <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
 
         </Routes>
       </UserProvider>
