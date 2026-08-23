@@ -20,19 +20,19 @@ export default function AdminLandingPage() {
                     <div className="admin-landing-actions">
                         <button
                             className="admin-landing-btn"
-                            onClick={() => navigate("/admin/set-quiz")}
+                            onClick={() => navigate("/set-quiz")}
                         >
                             Set Quiz
                         </button>
                         <button
                             className="admin-landing-btn"
-                            onClick={() => navigate("/admin/register-animal")}
+                            onClick={() => navigate("/register-animal")}
                         >
                             Register Animal
                         </button>
                         <button
                             className="admin-landing-btn"
-                            onClick={() => navigate("/admin/add-badge")}
+                            onClick={() => navigate("/add-badge")}
                         >
                             Add Badge
                         </button>

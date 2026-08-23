@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -40,18 +41,21 @@ public class BadgeController {
                 .body(image);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<BadgeResponse> createBadge(@ModelAttribute BadgeRequest request) throws IOException {
         BadgeResponse response = badgeService.createBadge(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping(value = "/{badgeId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<BadgeResponse> updateBadge(@PathVariable Integer badgeId, @ModelAttribute BadgeRequest request) throws IOException {
         BadgeResponse response = badgeService.updateBadge(badgeId, request);
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{badgeId}")
     public ResponseEntity<Void> deleteBadge(@PathVariable Integer badgeId) {
         badgeService.deleteBadge(badgeId);

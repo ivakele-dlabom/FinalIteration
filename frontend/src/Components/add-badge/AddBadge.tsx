@@ -17,10 +17,10 @@ export default function AddBadge(){
    async function handleSave(e: FormEvent){
        e.preventDefault();
 
-       if (!badgeName.trim() || !badgeDescr.trim()) {
-           setError("Please fill in all fields before saving.");
-           return;
-       }
+       if (!badgeName.trim() || !badgeDescr.trim() || !badgeImg) {
+               setError("Please fill in all fields before saving.");
+               return;
+           }
        setError("");
 
        const formData = new FormData();
