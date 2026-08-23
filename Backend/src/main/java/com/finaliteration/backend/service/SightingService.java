@@ -160,14 +160,13 @@ public class SightingService {
         return SightingResponse.from(savedSighting);
     }
 
-    private void applySightingRequest(Sighting newSighting, SightingRequest request)
-    {newSighting.setLocation(request.getLocation());
+    private void applySightingRequest(Sighting newSighting, SightingRequest request) throws IOException {newSighting.setLocation(request.getLocation());
      newSighting.setSightingDate(request.getSightingDate());
         if(speciesRepository.existsById(request.getSightingId()))
         {newSighting.setSpeciesId(speciesRepository.findById(request.getSightingId()).get());}
         else
         {throw new IllegalArgumentException("Species with id " + request.getSightingId() + " not found");}
-     newSighting.setPicture(request.getPictureURL());
+     newSighting.setPicture(request.getPictureURL().getBytes());
 
 
     }
