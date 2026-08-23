@@ -20,12 +20,12 @@ public class UserController {
     private final Logger logger = LoggerFactory.getLogger(UserController.class);
 
     @GetMapping("/me")
-    public ResponseEntity<Map<String, String>> getCurrentUser(@RequestHeader("Authorization") String token) {
+    public ResponseEntity<Map<String, String>> getCurrentUser(@RequestHeader("Authorization") String authHeader) {
+                String token = authHeader.startsWith("Bearer ") ? authHeader.substring(7) : authHeader;
         logger.info("Received token: {}", token);
         User user = userService.getCurrentUser(token);
         logger.info("User: {}", user);
         return ResponseEntity.ok(Map.of(
-                "userId", user.getUserId().toString(),
                 "username", user.getUsername(),
                 "email", user.getEmail(),
                 "userRole", user.getUserRole()

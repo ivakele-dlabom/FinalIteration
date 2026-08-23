@@ -43,8 +43,8 @@ public class UserService {
     }
 
     public User getCurrentUser(String token) {
-        String username = jwtService.extractUsername(token);
-        return userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found with username: " + username));
+       String email = jwtService.extractUsername(token);
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
     }
 }
