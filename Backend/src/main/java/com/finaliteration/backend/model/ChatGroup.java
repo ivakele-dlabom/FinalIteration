@@ -36,7 +36,7 @@ public class ChatGroup {
 
     @Lob
     @Basic(fetch = FetchType.LAZY)
-    @Column(name = "groupIcon")
+    @Column(name = "groupIcon", columnDefinition = "LONGBLOB")
     private byte[] groupIcon;
 
     @Column(name = "groupInfo", length = 1000)
