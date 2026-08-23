@@ -62,14 +62,6 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
     {speciesList.sort((a,b) => a.name.localeCompare(b.name))}
 
  //Search functions
-    const handleSearchSelect = (e: React.FormEvent) => {
-        e.preventDefault();
-        // TODO: wire up search logic. Display selected species in list
-
-        console.log("searching for:",inputValue);
-
-    };
-
  const handleChange = (event:any) =>{
      const inputValue = event.target.value;
 
@@ -114,7 +106,6 @@ return (
       <h2 className={"select-species-title"}>*SELECT SPECIES</h2>
         {/*Species Select*/}
         <form
-            onSubmit = {handleSearchSelect}
             className="search-form">
 
             <div className = "searchbar-container"

@@ -19,6 +19,9 @@ import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.
 import LogSighting from "./Components/log-sighting/LogSighting.tsx";
 import ActivitiesList from "./Components/browse-activities/ActivitiesList.tsx";
 import { ViewActivitiesPage } from "./Components/view-activities-page/ViewActivitiesPage.tsx";
+import LifeList from "@/Components/life-list/LifeList.tsx";
+import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
+import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
 
 function App() {
   return (
@@ -40,10 +43,12 @@ function App() {
            <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
            <Route path={"/set-quiz"} element={<CreateQuizPage/>}/>
            <Route path={"/register-animal"} element={<RegisterAnimal/>}/>
-           <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
- <Route path={"/log-sighting"} element={<LogSighting/>}/>
-  <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
-
+           <Route path={"/life-list"} element={<LifeList/>}/>
+           <Route path={"/log-sighting"} element={<LogSighting/>}/>
+            <Route path={"/animals-list"} element={<AnimalsMenu/>}/>
+            <Route path={"/animal-info/:anName/:animalId"} element={<AnimalsInfoPage/>}/>
+            <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
+             <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
         </Routes>
       </UserProvider>
     </BrowserRouter>
