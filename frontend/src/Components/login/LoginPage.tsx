@@ -5,6 +5,7 @@ import {useNavigate} from "react-router-dom";
 import {useUser} from "../../context/UserContext.tsx";
 
 export interface LoginResponseData {
+  userId:number,
   token: string,
   username: string,
   email: string,
@@ -55,6 +56,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
       // sign in successful
       const data: LoginResponseData = await response.json();
       const loggedInUser = {
+        userId:data.userId,
         email: data.email,
         username: data.username,
         userRole: data.userRole

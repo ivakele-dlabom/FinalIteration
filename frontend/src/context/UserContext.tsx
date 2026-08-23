@@ -9,6 +9,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 interface User {
+  userId: string;
   username: string;
   email: string;
   userRole: string;

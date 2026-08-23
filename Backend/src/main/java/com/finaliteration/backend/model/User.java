@@ -49,6 +49,8 @@ public class User implements UserDetails {
         return List.of(new SimpleGrantedAuthority("ROLE_" + userRole.toUpperCase()));
     }
 
+
+
     @Override
     public String getPassword() {
         return userPassword;
