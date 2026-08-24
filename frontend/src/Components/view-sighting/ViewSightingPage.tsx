@@ -4,6 +4,7 @@ import SightingsList from "./SightingsList.tsx";
 import DeleteSightingModal from "../delete-sighting/DeleteSightingModal.tsx"
 import "./ViewSightingPage.css"
 import {useState} from "react";
+import {useNavigate} from "react-router-dom";
 
 
 type SightingEntry = {
@@ -24,6 +25,7 @@ type SightingEntry = {
 export default function ViewSightingPage()
 { //Delete confirmation modal logic
     const[isModalOpen, setIsModalOpen] = useState<boolean>(false);
+    const navigate = useNavigate();
 
     const handleShowModal = () => {
         setIsModalOpen(true);
@@ -35,12 +37,12 @@ export default function ViewSightingPage()
 
     //Todo navigate to edit sighting page
     const handleEditOpen = () =>{
-
+       // navigate(`/update-sighting/${sightingId}`)
     }
 
     //todo wire up to delete logic
     const handleDeleteSighting = () =>{
-
+        //navigate({"/{speciesId}"})
     }
 
     const sightingTest: SightingEntry ={
@@ -56,7 +58,7 @@ export default function ViewSightingPage()
            <Navbar />
           <div className={"sightings-container"}>
            {SpeciesBlock(sightingTest.species)}
-           {SightingsList(handleCloseModal,handleDeleteSighting,handleEditOpen,handleShowModal)}
+           {SightingsList(handleEditOpen,handleShowModal)}
           </div>
        </div>
    )

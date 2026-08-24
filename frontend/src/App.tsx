@@ -26,6 +26,7 @@ import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
 import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
 import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewActivityInviteWrapper.tsx";
 import QuizTakingPage from "@/Components/quiz-taking/QuizTakingPage.tsx";
+import UpdateSighting from "@/Components/update-sighting/UpdateSighting.tsx";
 
 function App() {
   return (
@@ -56,6 +57,7 @@ function App() {
              <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
             <Route path="/quiz/:quizId" element={<QuizTakingPage />} />
             <Route path={"/create-chat-group"} element={<CreateChatGroup/>}/>
+            <Route path={"/update-sighting/:sightingId"} element={<UpdateSighting/>}/>
         </Routes>
       </UserProvider>
     </BrowserRouter>

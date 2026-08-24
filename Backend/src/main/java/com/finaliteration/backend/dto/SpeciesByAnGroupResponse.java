@@ -15,6 +15,7 @@ public class SpeciesByAnGroupResponse {
     private int speciesId;
     private String name;
     private String scientificName;
+    private String type;
     private byte[] image;
 
     public static SpeciesByAnGroupResponse from(Species species) {
@@ -22,6 +23,7 @@ public class SpeciesByAnGroupResponse {
                 .speciesId(species.getSpeciesId())
                 .name(species.getCommonName())
                 .scientificName(species.getScientificName()).
+                type(species.getAnimalType()).
                 image(species.getSpeciesphotos().iterator().next().getPicture()).build();
     }
 }

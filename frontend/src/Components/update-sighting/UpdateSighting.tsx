@@ -5,14 +5,13 @@ import SpeciesList from "../log-sighting/SpeciesList.tsx";
 import "./UpdateSightingsPage.css"
 import {type FormEvent, useState} from "react";
 import {useNavigate} from "react-router-dom";
-import DateBlock from "@/Components/update-sighting/DateBlock.tsx";
 
 type UpdateSightingProps ={
     sightingId: number,
-    initialSpecies: string,
+    initialSpecies: number,
     listId: number,
     initialLocation: string,
-    initialDate: Date,
+    initialDate: string,
     pictureURL: File |null,//Test later
     onUpdated: () => void;
     onDeleted: () => void;
@@ -27,7 +26,7 @@ export default function UpdateSighting(
         pictureURL,
         onUpdated,
     }: UpdateSightingProps) {
-    const [species,setSpecies] = useState(initialSpecies);
+    const [speciesId,setSpecies] = useState(initialSpecies);
     const [location, setLocation] =useState(initialLocation);
     const [date, setDate] = useState(initialDate);
     const[imageURL, setImageURL] = useState<File|null>(pictureURL);
@@ -36,7 +35,7 @@ export default function UpdateSighting(
 
     async function handleUpdate(e:FormEvent) {
         e.preventDefault();
-        if(!species.trim() || !location.trim() || !date.getDate()){
+        if(!speciesId || !location.trim() || !date.trim()){
             setError("Please enter all required fields before updating.")
             return;
         }
@@ -91,16 +90,16 @@ export default function UpdateSighting(
             <form className="update-sighting-container" onSubmit={handleUpdate}>
                     <h2 className={"update-sighting-title"}>UPDATE YOUR SIGHTING</h2>
                 <div className = "log-components">
-                    <SpeciesList />
+                    <SpeciesList value={speciesId} onChange={setSpecies} />
                     <div className={"right-content"}>
                         <div className ={"info-fields"}>
-                            <h2 className={"location-title"}>*LOCATION</h2>
+                            <h2 className={"location-title"}>EDIT LOCATION</h2>
                             <Dropdown value = {location} onChange={(e) => setLocation((e))} inputId={"dropdown-bar"}/>
-                            <h2 className={"update-date-title"}>DATE</h2>
-                            <DateBlock/>
+                            <h2 className={"update-date-title"}>EDIT DATE</h2>
+                            <input id="date" className="update-activity-input" type="date" value={date} onChange={(e) => setDate(e.target.value)}/>
                             <h2 className={"photo-title"}>HAVE A PHOTO? UPLOAD HERE</h2>
                             {/*<PhotoBlock/>*/}
-                            <PhotoBlock value={imageURL} onChange={(e) => setImageURL(e)} inputId={"photo-upload-input"}/>
+                            <PhotoBlock value={imageURL} onChange={(e) => setImageURL(e)}/>
                         </div>
                         {buttons}</div>
                 </div>

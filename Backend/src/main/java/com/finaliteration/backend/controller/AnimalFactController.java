@@ -19,7 +19,7 @@ public class AnimalFactController {
         this.animalFactService = animalFactService;
     }
 
-    @GetMapping
+    @GetMapping("{speciesId}")
     public AnimalFact getRandomFact(Species speciesID) {
         return animalFactService.getRandomisedFactById(speciesID);
     }

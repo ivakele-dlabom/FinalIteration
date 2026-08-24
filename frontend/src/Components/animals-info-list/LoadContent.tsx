@@ -1,5 +1,5 @@
 import SpeciesBlock from "./SpeciesBlock.tsx";
-import React, {type ReactNode} from "react";
+import React, {type ReactNode, useEffect, useState} from "react";
 
 //Temp list for now
 const animalList = [
@@ -28,11 +28,14 @@ const animalList = [
 ]
 
 
-type SpeciesEntry = {
-    type: string;
-    name: string;
-    scientificName: string;
-}
+
+//type SpeciesEntry = {
+//    type: string;
+//    name: string;
+//    scientificName: string;
+//}
+
+
 
 type ListProps<T> ={
     title: string,
@@ -203,7 +206,7 @@ function loadAmphibians(): ReactNode{
 }
 
 //Load correct corresponding list
-export default function LoadContent(type: string): React.ReactNode
+export default function LoadContent({animalId: number}): React.ReactNode
 {if(type == "Reptiles")
 {return loadReptiles()}
 
