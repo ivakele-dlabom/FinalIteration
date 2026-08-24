@@ -9,7 +9,7 @@ import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
+import java.time.LocalDate;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -71,7 +71,7 @@ public class ChatGroupService {
         GroupMembership membership = GroupMembership.builder()
                 .userId(user.getUserId())
                 .roomId(roomId)
-                .joinedDate(LocalDateTime.now())
+                .joinedDate(LocalDate.now().atStartOfDay())
                 .memberStatus("active")
                 .build();
 
