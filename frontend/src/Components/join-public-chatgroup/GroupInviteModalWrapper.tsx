@@ -26,7 +26,7 @@ const GroupInviteModalWrapper: React.FC = () => {
   const [isJoining, setIsJoining] = useState(false);
 
   if (!user) {
-    toast.add({ title: "Error", description: "You must be logged in to join a chat group" });
+    toast.add({ title: "error", description: "You must be logged in to join a chat group" });
     setJoinChatGroup(false);
     return null;
   }
@@ -49,24 +49,21 @@ const GroupInviteModalWrapper: React.FC = () => {
         }),
       });
 
-      const data = await response.json();
+       await response.json();
 
       if (!response.ok) {
-        toast.add({ title: "Error", description: "Failed to join chat group" });
+        toast.add({ title: "error", description: "Failed to join chat group" });
       }
 
       toast.add({ title: "Success", description: "You have successfully joined the group!" });
       setJoinChatGroup(false);
     } catch (error: any) {
-      toast.add({ title: "Error", description: error.message || "Failed to join chat group" });
+      toast.add({ title: "error", description: error.message || "Failed to join chat group" });
     } finally {
       setIsJoining(false);
     }
   };
-  const onCancel = () => {
-    setJoinChatGroup(false);
-    set
-  };
+
   return (
     <GroupInviteModal
       isOpen={joinChatGroup}

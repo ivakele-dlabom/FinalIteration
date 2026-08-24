@@ -1,0 +1,111 @@
+.compose-modal__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.compose-modal {
+    background: #4c6e51;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #f4f7f2;
+}
+
+.compose-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(244, 247, 242, 0.15);
+}
+
+.compose-modal__title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.compose-modal__close-btn {
+    background: transparent;
+    border: none;
+    color: #f4f7f2;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+}
+
+.compose-modal__close-btn:hover {
+    background: rgba(244, 247, 242, 0.12);
+}
+
+.compose-modal__body {
+    padding: 20px;
+}
+
+.compose-modal__textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 14px;
+    border: 1px solid rgba(244, 247, 242, 0.25);
+    border-radius: 8px;
+    background: rgba(244, 247, 242, 0.08);
+    color: #f4f7f2;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.compose-modal__textarea::placeholder {
+    color: rgba(244, 247, 242, 0.5);
+}
+
+.compose-modal__textarea:focus {
+    border-color: #8fe14f;
+}
+
+.compose-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 20px 16px;
+}
+
+.compose-modal__send-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #8fe14f;
+    color: #16330f;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.compose-modal__send-btn:hover:not(:disabled) {
+    background: #a4ec6e;
+}
+
+.compose-modal__send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

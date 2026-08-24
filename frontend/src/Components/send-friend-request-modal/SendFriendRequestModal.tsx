@@ -8,6 +8,7 @@ export interface SendFriendRequestModalProps {
   onClose?: () => void;
   onCancel?: () => void;
   onSendRequest?: () => void;
+  sending: boolean;
 }
 
 const SendFriendRequestModal: React.FC<SendFriendRequestModalProps> = ({
@@ -16,6 +17,7 @@ const SendFriendRequestModal: React.FC<SendFriendRequestModalProps> = ({
   onClose,
   onCancel,
   onSendRequest,
+    sending,
 }) => {
   if (!isOpen) return null;
 
@@ -75,7 +77,7 @@ const SendFriendRequestModal: React.FC<SendFriendRequestModalProps> = ({
           </button>
           <button
             type="button"
-            className="send-friend-request-modal__send-btn"
+            className={`send-friend-request-modal__send-btn ${sending? " disabled" : ""}`}
             onClick={onSendRequest}
           >
             Send request

@@ -3,6 +3,7 @@ import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import "./LoginPage.css";
 import {useNavigate} from "react-router-dom";
 import {useUser} from "../../context/UserContext.tsx";
+import {toast} from "@/Components/ui/toast.tsx";
 
 export interface LoginResponseData {
   userId:number,
@@ -173,7 +174,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
           </button>
         </form>
 
-        <p className="madibaz-login__signup-row">
+        <p className='madibaz-login__signup-row'>
           Don&apos;t have an account?{" "}
           <button
             type="button"

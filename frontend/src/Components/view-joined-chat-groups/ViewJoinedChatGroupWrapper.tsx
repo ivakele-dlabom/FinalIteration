@@ -1,68 +1,198 @@
-import  {useState} from 'react'
+import {useEffect, useState} from 'react'
 import ChatGroupsList, {type ChatRoom} from "./ChatGroupsList.tsx";
-import ViewChat, {type ChatMessage} from "./ViewChat.tsx";
+import ViewChat from "./ViewChat.tsx";
+import ComposeMessageModal from "./ComposeMessageModal.tsx";
 import "./ViewJoinedChatGroups.css";
+import { fetchData } from "@/lib/utils.ts";
+import {useUser} from "@/context/UserContext.tsx";
+import { toast } from "@/Components/ui/toast.tsx";
+import ManageChatGroupWrapper from "@/Components/manage-chat-group/ManageChatGroupWrapper.tsx";
+import {useModal} from "@/context/ModalContext.tsx";
 
-const rooms: ChatRoom[] = [
-    {
-        id: "1",
-        name: "Bird watchers",
-        lastMessageSender: "Ivakele",
-        lastMessage: "Let's go watching",
-        time: "13:05",
-        unreadCount: 5,
-    },
-    {
-        id: "2",
-        name: "Bird watchers",
-        lastMessageSender: "Ivakele",
-        lastMessage: "Let's go watching",
-        time: "13:05",
-        unreadCount: 5,
-    },
-    {
-        id: "3",
-        name: "Bird watchers",
-        lastMessageSender: "Ivakele",
-        lastMessage: "Let's go watching",
-        time: "13:05",
-        unreadCount: 5,
-    },
-    {
-        id: "4",
-        name: "Bird watchers",
-        lastMessageSender: "Ivakele",
-        lastMessage: "Let's go watching",
-        time: "13:05",
-        unreadCount: 5,
-    },
-];
+interface ChatGroup {
+    roomId: string;
+    groupName: string;
+    publicStatus: string;
+    groupInfo: string;
+    descr: string;
+    createdDate: Date | string;
+}
+
+export interface ChatMessage {
+    id: string;
+    senderName: string;
+    senderInitial: string;
+    senderColor?: string;
+    senderAvatarUrl?: string;
+    text: string;
+    isOwn?: boolean;
+}
+
+interface MessageResponse {
+    messageID: number;
+    roomID: number;
+    userID: number;
+    username: string;
+    messageText: string;
+    messageDate: string | null;
+    messageTime: string | null;
+}
 
 export const ViewJoinedChatGroupWrapper = () => {
-    const [activeRoomId, setActiveRoomId] = useState("1");
-    const messages: ChatMessage[] = [
-        {
-            id: "1",
-            senderName: "Ivakele",
-            senderInitial: "I",
-            text: "Let us watch",
-        },
-    ];
+    const [activeRoomId, setActiveRoomId] = useState("");
+    const [chatGroups, setChatGroups] = useState<ChatGroup[]>([]);
+    const [rooms, setRooms] = useState<ChatRoom[]>([]);
+    const [messages, setMessages] = useState<ChatMessage[]>([]);
+    const [composeOpen, setComposeOpen] = useState(false);
+    const [isSending, setIsSending] = useState(false);
+    const {user} = useUser();
+    const {setManageChatGroup} = useModal();
+
+    const loadMessages = async (roomId: string) => {
+        try {
+            const res = await fetchData("GET", `/api/messages/${roomId}`, undefined);
+            if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+            const data: MessageResponse[] = await res.json();
+
+            const chatMessages: ChatMessage[] = data.map((msg) => ({
+                id: msg.messageID.toString(),
+                senderName: msg.username,
+                senderInitial: msg.username.charAt(0).toUpperCase(),
+                text: msg.messageText,
+                isOwn: msg.username === user?.username,
+            }));
+
+            setMessages(chatMessages);
+        } catch (err) {
+            console.error(err);
+            toast.add({
+                type: "error",
+                description: "Could not load messages. Please try again.",
+                priority: "high",
+            });
+        }
+    };
+
+    const handleRoomSelect = (roomId: string) => {
+        setActiveRoomId(roomId);
+        loadMessages(roomId);
+    };
+
+    const handleSendMessage = async (messageText: string) => {
+        if (!user || !activeRoomId) return;
+        setIsSending(true);
+
+        try {
+            const res = await fetchData("POST", `/api/messages`, {
+                email: user.email,
+                roomId: Number(activeRoomId),
+                messageText: messageText,
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json();
+                throw new Error(errorData.error || "Failed to send message");
+            }
+
+            setComposeOpen(false);
+            await loadMessages(activeRoomId);
+        } catch (err: any) {
+            console.error(err);
+            toast.add({
+                type: "error",
+                description: err.message || "Message could not be sent.",
+                priority: "high",
+            });
+        } finally {
+            setIsSending(false);
+        }
+    };
+
+    useEffect(() => {
+        if (!user) return;
+
+        const loadChatgroups = async () => {
+            try {
+                const res = await fetchData("GET", `/api/chats/${user.email}`, undefined);
+                if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+                const data: ChatGroup[] = await res.json();
+                setChatGroups(data);
+
+                const mappedRooms: ChatRoom[] = data.map((room) => ({
+                    id: room.roomId,
+                    name: room.groupName,
+                    time: room.createdDate?.toString() ?? "",
+                }));
+                setRooms(mappedRooms);
+
+                if (data.length > 0) {
+                    setActiveRoomId(data[0].roomId);
+                    loadMessages(data[0].roomId);
+                }
+            } catch (err) {
+                console.error(err);
+                toast.add({
+                    type: "error",
+                    description: "Could not load your chat groups.",
+                    priority: "high",
+                });
+            }
+        };
+
+        loadChatgroups();
+    }, [user]);
+
+    const activeGroup = chatGroups.find((g) => g.roomId === activeRoomId);
 
     return (
         <div className={"view-joined-chat-group-wrapper_div"}>
             <ChatGroupsList
-
                 rooms={rooms}
                 activeRoomId={activeRoomId}
-                onSelectRoom={setActiveRoomId}
+                onSelectRoom={handleRoomSelect}
             />
             <ViewChat
-                roomName="Bird watchers"
-                roomSubtitle="Group info"
+                roomName={activeGroup?.groupName ?? "Select a chat"}
+                roomSubtitle={activeGroup?.groupInfo ?? "Group info"}
                 messages={messages}
-                onOpenMenu={() => console.log("open menu")}
-                onCompose={() => console.log("compose message")}
+                onOpenMenu={() => setManageChatGroup(true)}
+                onCompose={() => setComposeOpen(true)}
+            />
+            <ComposeMessageModal
+                isOpen={composeOpen}
+                roomName={activeGroup?.groupName ?? "Chat"}
+                onClose={() => setComposeOpen(false)}
+                onSend={handleSendMessage}
+                isSending={isSending}
+            />
+            <ManageChatGroupWrapper
+                roomId={activeRoomId}
+                groupName={activeGroup?.groupName}
+                groupInfo={activeGroup?.groupInfo}
+                onGroupLeft={() => {
+                    // Reload chat groups after leaving
+                    if (user) {
+                        fetchData("GET", `/api/chats/${user.email}`, undefined)
+                            .then(res => res.json())
+                            .then(data => {
+                                setChatGroups(data);
+                                const mappedRooms: ChatRoom[] = data.map((room: any) => ({
+                                    id: room.roomId,
+                                    name: room.groupName,
+                                    time: room.createdDate?.toString() ?? "",
+                                }));
+                                setRooms(mappedRooms);
+                                if (data.length > 0) {
+                                    setActiveRoomId(data[0].roomId);
+                                    loadMessages(data[0].roomId);
+                                } else {
+                                    setActiveRoomId("");
+                                    setMessages([]);
+                                }
+                            })
+                            .catch(console.error);
+                    }
+                }}
             />
         </div>
     )
