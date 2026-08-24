@@ -1,20 +1,51 @@
 //List of all observations for a given user
 import React, {useEffect,useState} from "react";
 import {Link, useParams} from "react-router-dom";
-import type {SightingSummaryEntry} from "@/Components/life-list/LifeListTypes.ts";
+
+export interface SightingSummaryEntry{
+    speciesId: number;
+    commonName: string;
+    observationCount: number;
+}
 
 const LifeListPage: React.FC = () => {
     const { userId } = useParams<{ userId: string }>(); // Get userId from URL
     const [speciesList, setSpeciesList] = useState<SightingSummaryEntry[]>([]);
     const [loading, setLoading] = useState(true);
+    const[loadError, setLoadError] = useState("");
 
     useEffect(() => {
-        fetch(`http://localhost:8080/api/life-list/${userId}`)
-            .then(response => response.json())
-            .then(data => {
-                setSpeciesList(data);
+
+
+
+        const fetchLifeListContent = async()=>{
+          console.log("Fetching life list")
+            try{  const token = localStorage.getItem("token");
+                const response = await fetch(`http://localhost:8089/api/life-list/getSummary`,{
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
+
+                console.log("Fetch attempt completed")
+
+                if (!response.ok) {
+                    setLoadError("Could not load this activity.");
+                    return;
+                }
+
+                const data: SightingSummaryEntry[] = await response.json();
+                setSpeciesList(data)
+            }
+            catch (err){
+                setLoadError("Could not connect to the server.");
+                console.error(err);
+            } finally {
                 setLoading(false);
-            });
+            }
+        }
+         fetchLifeListContent()
     }, [userId]);
 
     if (loading) return <p>Loading your life list...</p>;

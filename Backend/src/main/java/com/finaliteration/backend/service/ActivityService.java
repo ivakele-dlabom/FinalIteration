@@ -26,6 +26,7 @@ import com.finaliteration.backend.model.UserNotification;
 import com.finaliteration.backend.repository.GroupMembershipRepository;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
@@ -259,7 +260,8 @@ public class ActivityService {
                 GroupMembership groupMembership = GroupMembership.builder()
                         .userId(currentUser.getUserId())
                         .roomId(roomId)
-                        .joinedDate(LocalDate.now())
+                        .joinedDate(LocalDateTime.now())
+                        .memberStatus("active")
                         .build();
                 groupMembershipRepository.save(groupMembership);
             }

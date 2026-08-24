@@ -1,6 +1,7 @@
 import {useState} from "react";
 import SendFriendRequestModal from "./SendFriendRequestModal";
 import {useUser} from "../../context/UserContext.tsx";
+import { toast } from "@/Components/ui/toast.tsx";
 
 interface SendFriendRequestWrapperProps {
     isOpen: boolean;
@@ -41,10 +42,21 @@ const SendFriendRequestModalWrapper = ({
                 onRequestSent?.();
                 onClose();
             } else {
-                console.error("Failed to send friend request");
+                const errorData = await response.json().catch(() => null);
+                const message = errorData?.error || "Failed to send friend request.";
+                toast.add({
+                    type: "error",
+                    description: message,
+                    priority: "high",
+                });
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error("Error sending friend request:", error);
+            toast.add({
+                type: "error",
+                description: error.message || "Could not send friend request. Please try again.",
+                priority: "high",
+            });
         } finally {
             setSending(false);
         }
@@ -57,6 +69,7 @@ const SendFriendRequestModalWrapper = ({
             onClose={onClose}
             onCancel={onClose}
             onSendRequest={handleSendRequest}
+            sending={sending}
         />
     );
 };

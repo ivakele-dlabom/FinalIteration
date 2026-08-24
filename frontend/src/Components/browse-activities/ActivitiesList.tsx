@@ -22,7 +22,7 @@ export default function ActivitiesList({
     className,
 }: ActivitiesListProps) {
   return (
-    <div className={"activities-list " + className}>
+    <div className={"activities-list h-screen " + className}>
       <h1 className="activities-heading">{heading}</h1>
       <hr className="activities-divider" />
 

@@ -92,7 +92,7 @@ public class SightingService {
 
     //Create new sighting
     public SightingResponse createSighting(SightingRequest sightingRequest, User curUser) throws IOException {
-        if(speciesRepository.existsById(sightingRequest.getSightingId()))
+        if(speciesRepository.existsById(sightingRequest.getSpeciesId()))
         {throw new IllegalArgumentException("Species id does not exist");}
 
         if(sightingRequest.getLocation() == null)
@@ -101,8 +101,11 @@ public class SightingService {
         if(sightingRequest.getSightingDate() == null)
             {throw new IllegalArgumentException("Sighting Date cannot be empty");}
 
+
         Sighting sighting = new Sighting();
         applySightingRequest(sighting,sightingRequest);
+
+        sighting.setListId(lifeListRepository.findByUserID(curUser));
 
         Sighting savedSighting = sightingRepository.save(sighting);
         return SightingResponse.from(savedSighting);
@@ -139,7 +142,7 @@ public class SightingService {
 
         Sighting sighting = sightingRepository.getSightingById(sightingId);
 
-        if(sightingRequest.getSightingId() == 0)
+        if(sightingRequest.getSpeciesId() == 0)
             throw new ResourceNotFoundException("Species ID is null");
 
 
@@ -149,8 +152,8 @@ public class SightingService {
         if(sightingRequest.getLocation() == null)
             throw new ResourceNotFoundException("Location info is null");
 
-        Species species = speciesRepository.findById(sightingRequest.getSightingId()).
-                orElseThrow(() -> new ResourceNotFoundException("Cannot find species with id " + sightingRequest.getSightingId()));
+        Species species = speciesRepository.findById(sightingRequest.getSpeciesId()).
+                orElseThrow(() -> new ResourceNotFoundException("Cannot find species with id " + sightingRequest.getSpeciesId()));
 
         sighting.setSpeciesId(species);
 
@@ -162,12 +165,14 @@ public class SightingService {
 
     private void applySightingRequest(Sighting newSighting, SightingRequest request) throws IOException {newSighting.setLocation(request.getLocation());
      newSighting.setSightingDate(request.getSightingDate());
-        if(speciesRepository.existsById(request.getSightingId()))
-        {newSighting.setSpeciesId(speciesRepository.findById(request.getSightingId()).get());}
-        else
-        {throw new IllegalArgumentException("Species with id " + request.getSightingId() + " not found");}
-     newSighting.setPicture(request.getPictureURL().getBytes());
 
+        if(speciesRepository.existsById(request.getSpeciesId()))
+        {newSighting.setSpeciesId(speciesRepository.findById(request.getSpeciesId()).get());}
+        else
+        {throw new IllegalArgumentException("Species with id " + request.getSpeciesId() + " not found");}
+
+     newSighting.setPicture(request.getPictureURL().getBytes());
+     newSighting.setLocation(request.getLocation());
 
     }
 

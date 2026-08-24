@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/chat-group")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class ChatGroupController {
 
@@ -58,7 +58,7 @@ public class ChatGroupController {
         }
     }
 
-    @GetMapping("/{email}")
+    @GetMapping("/chat-group/{email}")
     public ResponseEntity<List<Map<String, Object>>> getChatGroups(@PathVariable String email) {
         List<ChatGroup> chatGroups = chatGroupService.getChatGroupsByEmail(email);
         List<Map<String, Object>> response = chatGroups.stream()
@@ -76,7 +76,25 @@ public class ChatGroupController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/join")
+    @GetMapping("/chats/{email}")
+    public ResponseEntity<List<Map<String, Object>>> getJoinedChatGroups(@PathVariable String email) {
+        List<ChatGroup> chatGroups = chatGroupService.getJoinedChatGroups(email);
+        List<Map<String, Object>> response = chatGroups.stream()
+                .map(cg -> {
+                    var map = new java.util.HashMap<String, Object>();
+                    map.put("roomId", cg.getRoomId());
+                    map.put("groupName", cg.getGroupName());
+                    map.put("publicStatus", cg.getPublicStatus());
+                    map.put("groupInfo", cg.getGroupInfo());
+                    map.put("descr", cg.getDescr());
+                    map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
+                    return (Map<String, Object>) map;
+                })
+                .toList();
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/chat-group/join")
     public ResponseEntity<Map<String, Object>> joinGroup(@RequestBody Map<String, Object> request) {
         String email = (String) request.get("email");
         Integer roomId = (Integer) request.get("roomId");
@@ -94,6 +112,23 @@ public class ChatGroupController {
                     "joinedDate", membership.getJoinedDate().toString()
             );
             return ResponseEntity.ok(response);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @DeleteMapping("/chat-group/leave")
+    public ResponseEntity<Map<String, String>> leaveGroup(@RequestBody Map<String, Object> request) {
+        String email = (String) request.get("email");
+        Integer roomId = (Integer) request.get("roomId");
+
+        if (email == null || roomId == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "email and roomId are required"));
+        }
+
+        try {
+            chatGroupService.leaveGroup(email, roomId);
+            return ResponseEntity.ok(Map.of("message", "Successfully left the group"));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }

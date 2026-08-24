@@ -9,9 +9,9 @@ import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
 import java.time.LocalDate;
+import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -71,9 +71,39 @@ public class ChatGroupService {
         GroupMembership membership = GroupMembership.builder()
                 .userId(user.getUserId())
                 .roomId(roomId)
-                .joinedDate(LocalDate.now())
+                .joinedDate(LocalDate.now().atStartOfDay())
+                .memberStatus("active")
                 .build();
 
         return groupMembershipRepository.save(membership);
+    }
+
+    public List<ChatGroup> getJoinedChatGroups(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        List<GroupMembership> memberships = groupMembershipRepository.findByUserId(user.getUserId());
+
+        List<Integer> roomIds = memberships.stream()
+                .map(GroupMembership::getRoomId)
+                .toList();
+
+        if (roomIds.isEmpty()) {
+            return List.of();
+        }
+
+        return chatGroupRepository.findAllById(roomIds);
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void leaveGroup(String email, Integer roomId) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        if (!groupMembershipRepository.existsByUserIdAndRoomId(user.getUserId(), roomId)) {
+            throw new RuntimeException("User is not a member of this group");
+        }
+
+        groupMembershipRepository.deleteByUserIdAndRoomId(user.getUserId(), roomId);
     }
 }

@@ -1,4 +1,3 @@
-import {useState} from 'react'
 import AcceptFriendRequestModal, {type MutualFriend} from "./AcceptFriendRequestModal.tsx";
 import {useModal} from "../../context/ModalContext.tsx";
 import {toast} from '@/Components/ui/toast.tsx';
@@ -44,7 +43,7 @@ export const AcceptFriendRequestModalWrapper = ({
                 toast.add({ type: 'error', description: 'Failed to accept friend request' });
             }
         } catch (error) {
-            console.error("Error accepting friend request:", error);
+            toast.add({ type: 'error', description: 'Failed to accept friend request' });
         }
     }
 

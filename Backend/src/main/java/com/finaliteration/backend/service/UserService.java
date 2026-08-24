@@ -43,7 +43,11 @@ public class UserService {
     }
 
     public User getCurrentUser(String token) {
-       String email = jwtService.extractUsername(token);
+        // Strip "Bearer " prefix if present
+        if (token != null && token.startsWith("Bearer ")) {
+            token = token.substring(7);
+        }
+        String email = jwtService.extractUsername(token);
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
     }

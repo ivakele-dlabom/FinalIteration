@@ -1,5 +1,4 @@
 import {type FormEvent, useState} from "react";
-import {useNavigate} from "react-router-dom";
 import Navbar from "../navBar/NavBar.tsx";
 import PhotoBlock from "./PhotoBlock.tsx";
 import Dropdown from "./Dropdown.tsx";
@@ -10,14 +9,13 @@ export interface LogSightingProps {
     speciesId: number;
     location: string;
     imageURL: string;
-    sightingDate: string;
+    sightingDate: Date;
 }
 export default function LogSighting(){
     const[speciesId, setSpeciesName] = useState(0);
     const [location,setLocation] = useState("");
     const [sightingImg, setSightingImg] = useState<File|null>(null);
     const [error, setError] = useState("");
-    const navigate = useNavigate();
 
     async function handleSave(e: FormEvent){
         e.preventDefault();
@@ -29,6 +27,7 @@ export default function LogSighting(){
         setError("");
 
         try{
+            console.log("Information to save" + speciesId + ", " + location)
             const formData = new FormData();
             formData.append("speciesId",speciesId.toString());
             formData.append("location",location);
@@ -53,20 +52,17 @@ export default function LogSighting(){
                 if(errData.error){
                     setError(errData.error);
                 } else{
-                    setError("Failed to log sighting.")
+                    setError("Failed to log sighting. "+ response.statusText + ":" + response.statusText);
                 }
                 return;
             }
 
             const savedSighting = await response.json();
             console.log("Saved sighting:",savedSighting);
-            setSpeciesName(0);
-            setLocation("");
-            setSightingImg(null);
-            navigate("/home");
+            handleCancel();
         }
         catch (e){
-            setError("Could not connect to the server.")
+            setError("Could not connect to the server. ")
             console.log(e)
         }
     }
@@ -75,8 +71,6 @@ export default function LogSighting(){
         setLocation("");
         setSightingImg(null);
         console.log("Cancelled log sighting");
-
-        navigate("/home")
     }
 
     const buttons =
@@ -84,7 +78,6 @@ export default function LogSighting(){
           <button className = {"log-button"} type = "submit" onClick ={handleSave}>LOG SIGHTING</button>
           <button className = {"cancel-button"} type = "submit" onClick={handleCancel}>CANCEL</button>
         </span>;
-
 
     return(
         <div className={"log-container"}>

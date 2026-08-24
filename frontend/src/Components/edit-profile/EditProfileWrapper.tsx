@@ -13,7 +13,6 @@ export const EditProfileWrapper = () => {
     const navigate = useNavigate();
 
     const initialData: EditProfileFormData = {
-        fullName: user?.username ?? "",
         username: user?.username ?? "",
         email: user?.email ?? "",
         bio: ""
@@ -27,16 +26,8 @@ export const EditProfileWrapper = () => {
                 toast.add({type: "Invalid Username", description: "Your username must be at least 3 character long"})
                 return;
             }
-            if (data.fullName.length < 3) {
-                toast.add({type: "Invalid  full name", description: "Your full name must be at least 3 character long"})
-                return;
-            }
-            if (data.fullName.split(" ").length < 2) {
-                toast.add({type: "Invalid  full name", description: "Your full name must be at least 2 words. first and lastname"})
-                return;
-            }
 
-            if (isValidEmail(data.email)) {
+            if (!isValidEmail(data.email)) {
                 toast.add({type: "Invalid  email", description: "The email in valid"})
                 return;
             }

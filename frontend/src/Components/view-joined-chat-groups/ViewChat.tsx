@@ -1,16 +1,10 @@
 import React from "react";
 import { MoreVertical, Pencil } from "lucide-react";
 import "./ViewJoinedChatGroups.css";
+import type {ChatMessage} from "@/Components/view-joined-chat-groups/ViewJoinedChatGroupWrapper.tsx";
+import {useNavigate} from "react-router-dom";
 
-export interface ChatMessage {
-    id: string;
-    senderName: string;
-    senderInitial: string;
-    senderColor?: string;
-    senderAvatarUrl?: string;
-    text: string;
-    isOwn?: boolean;
-}
+
 
 export interface ViewChatProps {
     roomName: string;
@@ -31,6 +25,7 @@ const ViewChat: React.FC<ViewChatProps> = ({
                                                onOpenMenu,
                                                onCompose,
                                            }) => {
+    const navigate = useNavigate();
     return (
         <div className="view-chat">
             <div className="view-chat__header">
@@ -80,7 +75,7 @@ const ViewChat: React.FC<ViewChatProps> = ({
                         <div className="view-chat__bubble">
                             {!message.isOwn && (
                                 <span className="view-chat__bubble-sender">
-                  {message.senderName}
+                  <button className={"hover:cursor-pointer"} onClick={() => navigate("/view/users/iva@gmail.com")}>{message.senderName}</button>
                 </span>
                             )}
                             <p className="view-chat__bubble-text">{message.text}</p>

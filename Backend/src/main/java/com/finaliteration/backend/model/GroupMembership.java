@@ -6,7 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -14,17 +14,22 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Entity
 @Table(name = "GroupMembership")
-@IdClass(GroupMembershipId.class)
 public class GroupMembership {
 
     @Id
-    @Column(name = "userID")
-    private Integer userId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "membershipID")
+    private Integer membershipId;
 
-    @Id
-    @Column(name = "roomID")
+    @Column(name = "roomID", nullable = false)
     private Integer roomId;
 
+    @Column(name = "userID", nullable = false)
+    private Integer userId;
+
     @Column(name = "joinedDate")
-    private LocalDate joinedDate;
+    private LocalDateTime joinedDate;
+
+    @Column(name = "memberStatus", length = 20)
+    private String memberStatus;
 }
