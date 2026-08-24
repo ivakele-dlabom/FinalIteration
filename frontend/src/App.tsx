@@ -1,5 +1,5 @@
 import './App.css'
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
 import { UserProvider } from "./context/UserContext.tsx";
 import SignUpPageWrapper from "./Components/signup/SignUpPageWrapper.tsx";
 import LandingBody from "./Components/landing-body/LandingBody.tsx";
@@ -16,7 +16,6 @@ import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.t
 import CreateQuiz from "./Components/create-quiz/CreateQuiz.tsx";
 import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";
 import CreateChatGroup from "./Components/create-chat-group/CreateChatGroup.tsx";
-
 import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.tsx";
 import LogSighting from "./Components/log-sighting/LogSighting.tsx";
 
@@ -32,6 +31,7 @@ function App() {
     <BrowserRouter>
       <UserProvider>
         <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/signup" element={<SignUpPageWrapper />} />
           <Route path={"/home"} element={<LandingBody/>}/>
           <Route path={"/login"} element={<LoginPageWrapper/>}/>
@@ -56,6 +56,8 @@ function App() {
              <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
             <Route path="/quiz/:quizId" element={<QuizTakingPage />} />
             <Route path={"/create-chat-group"} element={<CreateChatGroup/>}/>
+            import NotificationBell from "../notification/NotificationBell.tsx";
+
         </Routes>
       </UserProvider>
     </BrowserRouter>
