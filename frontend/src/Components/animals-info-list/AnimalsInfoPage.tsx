@@ -64,7 +64,7 @@ const [error, setError] = useState("");
         }
 
         fetchSpeciesList();
-    }, [speciesList]);
+    }, [animalId]);
 
     if(loading){
         return <p>Now loading animals list...</p>

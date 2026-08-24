@@ -4,12 +4,14 @@ import com.finaliteration.backend.repository.AnimalFactRepository;
 import com.finaliteration.backend.model.AnimalFact;
 import com.finaliteration.backend.model.Species;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
 @Service
+@Transactional
 public class AnimalFactService {
 
     final AnimalFactRepository animalFactRepository;
@@ -59,8 +61,25 @@ public class AnimalFactService {
         Random rand = new Random();
         List<AnimalFact> factsBySpecies = animalFactRepository.findAnimalFactBySpeciesID(speciesId);
 
+        if (factsBySpecies.isEmpty()) {
+            throw new IllegalArgumentException("No facts found for species");
+        }
+
         int randomFact =  rand.nextInt(factsBySpecies.size());
 
         return factsBySpecies.get(randomFact);
+    }
+
+    //Pull a random fact from any species
+    public AnimalFact getRandomFact() {
+        Random rand = new Random();
+        List<AnimalFact> allFacts = animalFactRepository.findAll();
+
+        if (allFacts.isEmpty()) {
+            throw new IllegalArgumentException("No facts available in database");
+        }
+
+        int randomIndex = rand.nextInt(allFacts.size());
+        return allFacts.get(randomIndex);
     }
 }

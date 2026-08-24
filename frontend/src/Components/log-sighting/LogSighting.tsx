@@ -34,7 +34,7 @@ export default function LogSighting(){
             if(sightingImg)
                 formData.append("pictureURL",sightingImg)
 
-            const date = new Date().toLocaleString("en-GB")
+            const date = new Date().toISOString().split('T')[0];
             formData.append("sightingDate",date);
 
 

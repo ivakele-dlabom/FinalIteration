@@ -1,0 +1,39 @@
+.animals-list-page {
+    background-color: #628553;
+    min-height: 100vh;
+}
+
+.animals-list-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    padding: 20px 0;
+    border-bottom: 2px solid #E0EFD9;
+    margin: 0 20px;
+}
+
+.animals-list-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.animal-group-button {
+    color: #E0EFD9;
+    background-color: #7fa96c;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    width: 300px;
+    height: 60px;
+    cursor: pointer;
+    border: 2px solid #57754b;
+    transition: background-color 0.2s;
+}
+
+.animal-group-button:hover {
+    background-color: #57754b;
+}
