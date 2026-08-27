@@ -8,8 +8,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import com.finaliteration.backend.dto.GroupInviteResponse;
 
 import java.io.IOException;
 import java.util.List;
@@ -37,7 +39,7 @@ public class ChatGroupController {
             return ResponseEntity.badRequest().body(Map.of("error", "Visibility is required"));
         }
 
-         User principal = (User) authentication.getPrincipal();
+        User principal = (User) authentication.getPrincipal();
         String email = principal.getEmail();
 
         try {
@@ -97,5 +99,33 @@ public class ChatGroupController {
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
+    }
+
+    @PostMapping("/{roomId}/invite/{friendUserId}")
+    public ResponseEntity<Void> inviteFriend(@PathVariable Integer roomId,
+                                             @PathVariable Integer friendUserId,
+                                             @AuthenticationPrincipal User currentUser) {
+        chatGroupService.inviteFriendToGroup(roomId, currentUser, friendUserId);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/invites/{notificationId}")
+    public ResponseEntity<GroupInviteResponse> getGroupInvite(@PathVariable Integer notificationId,
+                                                              @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(chatGroupService.getGroupInvite(notificationId, currentUser));
+    }
+
+    @PostMapping("/invites/{notificationId}/accept")
+    public ResponseEntity<Void> acceptGroupInvite(@PathVariable Integer notificationId,
+                                                  @AuthenticationPrincipal User currentUser) {
+        chatGroupService.acceptGroupInvite(notificationId, currentUser);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/invites/{notificationId}/decline")
+    public ResponseEntity<Void> declineGroupInvite(@PathVariable Integer notificationId,
+                                                   @AuthenticationPrincipal User currentUser) {
+        chatGroupService.declineGroupInvite(notificationId, currentUser);
+        return ResponseEntity.ok().build();
     }
 }

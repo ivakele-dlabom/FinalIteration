@@ -26,6 +26,9 @@ import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
 import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
 import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewActivityInviteWrapper.tsx";
 import QuizTakingPage from "@/Components/quiz-taking/QuizTakingPage.tsx";
+import ViewGroupInviteWrapper from "./Components/view-group-invite/ViewGroupInviteWrapper.tsx";
+import ViewBadges from "./Components/badges/ViewBadges.tsx";
+
 
 function App() {
   return (
@@ -56,6 +59,8 @@ function App() {
              <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
             <Route path="/quiz/:quizId" element={<QuizTakingPage />} />
             <Route path={"/create-chat-group"} element={<CreateChatGroup/>}/>
+            <Route path={"/group-invite/:notificationId"} element={<ViewGroupInviteWrapper/>}/>
+            <Route path={"/badges"} element={<ViewBadges/>}/>
         </Routes>
       </UserProvider>
     </BrowserRouter>
@@ -63,3 +68,7 @@ function App() {
 }
 
 export default App
+
+
+
+
