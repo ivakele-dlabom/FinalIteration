@@ -1,7 +1,8 @@
 import Navbar from "../navBar/NavBar.tsx";
 import "./SpeciesInfoPage.css"
+import {useState} from "react";
 
-type Species ={
+type SpeciesResponse ={
     animalID: number;
     commonName: string,
     scientificName: string,
@@ -21,7 +22,8 @@ type Species ={
     rangeMapURL: string;
 }
 
-export default function SpeciesInfoPage(species: Species) {
+export default function SpeciesInfoPage() {
+    const[species, setSpecies] = useState<SpeciesResponse>()
 
     //Todo link up to logic. get corresponding animalID, fetch from database and reload page
     const getPrevSpeciesPage ={

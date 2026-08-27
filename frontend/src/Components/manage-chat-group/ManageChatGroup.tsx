@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X, Users, Camera, Pencil, Calendar, Copy, Check } from "lucide-react";
 import "./ManageChatGroup.css";
+import {useModal} from "@/context/ModalContext.tsx";
 
 export interface ManageChatGroupProps {
     groupName: string;
@@ -15,6 +16,8 @@ export interface ManageChatGroupProps {
     onEditAbout?: () => void;
     onChangeAvatar?: () => void;
     onCopyLink?: () => void;
+    onLeaveGroup?: () => void;
+    isLeaving?: boolean;
 }
 
 const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
@@ -30,8 +33,11 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
                                                  onEditAbout,
                                                  onChangeAvatar,
                                                  onCopyLink,
+                                                 onLeaveGroup,
+                                                 isLeaving = false,
                                              }) => {
     const [copied, setCopied] = useState(false);
+    const { manageChatGroup} = useModal();
 
     const handleCopy = async () => {
         try {
@@ -45,7 +51,7 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
     };
 
     return (
-        <div className="group-info">
+        <div className={`group-info ${manageChatGroup? "": " hidden"}`}>
             <div className="group-info__header">
                 <h2 className="group-info__title">Group Info</h2>
                 <button
@@ -130,6 +136,13 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
                         {copied ? "Copied" : "Copy"}
                     </button>
                 </div>
+                <button
+                    className={"mt-6 flex items-center text-white bg-red-500 py-4 font-xl font-bold text-bold px-20 rounded-sm"}
+                    onClick={onLeaveGroup}
+                    disabled={isLeaving}
+                >
+                    {isLeaving ? "Leaving..." : "Leave group"}
+                </button>
             </div>
         </div>
     );

@@ -1,6 +1,7 @@
 import martialTest from "../../assets/Martial_Test.jpg";
 export default function SpeciesBlock(species: string)
 {//View related species info page
+    //Todo view species page
     const handleClick = (selected:any) => {
         //setSelectedSpecies(selected)
         console.log(selected);

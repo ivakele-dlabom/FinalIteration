@@ -1,8 +1,11 @@
 //Displays species block for animal info list
 
-type Species ={
+type SpeciesByAnGroupResponse ={
+    speciesId: number;
     name: string;
     scientificName: string;
+    type: string;
+    image: string;
 }
 
 //Todo redirect to species info page
@@ -18,7 +21,7 @@ function getSpeciesImage(name: string)
 
 }
 
-export default function SpeciesBlock(species:Species) {
+export default function SpeciesBlock(species:SpeciesByAnGroupResponse) {
     //Individual block info for species
     return(
         <div className={"species-block"}>

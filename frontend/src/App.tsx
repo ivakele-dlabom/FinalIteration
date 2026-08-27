@@ -35,6 +35,7 @@ function App() {
     <BrowserRouter>
       <UserProvider>
         <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/signup" element={<SignUpPageWrapper />} />
           <Route path={"/home"} element={<LandingBody/>}/>
           <Route path={"/login"} element={<LoginPageWrapper/>}/>

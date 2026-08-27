@@ -17,7 +17,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "SystemUser")
+@Table(name = "system_user")
 public class User implements UserDetails {
 
     @Id

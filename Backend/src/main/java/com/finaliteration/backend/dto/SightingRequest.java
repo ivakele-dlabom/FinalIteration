@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Builder
 public class SightingRequest {
-    private int sightingId;
+    private int speciesId;
     private String location;
     private MultipartFile pictureURL;
     private LocalDate sightingDate;

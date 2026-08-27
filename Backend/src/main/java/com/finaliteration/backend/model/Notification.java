@@ -25,7 +25,6 @@ public class Notification {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "senderUserID", nullable = false)
     private User sender;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "recipientUserID", nullable = false)
     private User recipient;
@@ -33,11 +32,6 @@ public class Notification {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activityID")
     private Activity activity;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "roomID")
-    private ChatGroup chatGroup;
-
     @Column(name = "nDescription", nullable = false, length = 1000)
     private String description;
 

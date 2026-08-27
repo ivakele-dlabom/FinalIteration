@@ -8,17 +8,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import com.finaliteration.backend.dto.GroupInviteResponse;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/chat-group")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class ChatGroupController {
 
@@ -39,7 +37,7 @@ public class ChatGroupController {
             return ResponseEntity.badRequest().body(Map.of("error", "Visibility is required"));
         }
 
-        User principal = (User) authentication.getPrincipal();
+         User principal = (User) authentication.getPrincipal();
         String email = principal.getEmail();
 
         try {
@@ -60,7 +58,7 @@ public class ChatGroupController {
         }
     }
 
-    @GetMapping("/{email}")
+    @GetMapping("/chat-group/{email}")
     public ResponseEntity<List<Map<String, Object>>> getChatGroups(@PathVariable String email) {
         List<ChatGroup> chatGroups = chatGroupService.getChatGroupsByEmail(email);
         List<Map<String, Object>> response = chatGroups.stream()
@@ -78,7 +76,25 @@ public class ChatGroupController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/join")
+    @GetMapping("/chats/{email}")
+    public ResponseEntity<List<Map<String, Object>>> getJoinedChatGroups(@PathVariable String email) {
+        List<ChatGroup> chatGroups = chatGroupService.getJoinedChatGroups(email);
+        List<Map<String, Object>> response = chatGroups.stream()
+                .map(cg -> {
+                    var map = new java.util.HashMap<String, Object>();
+                    map.put("roomId", cg.getRoomId());
+                    map.put("groupName", cg.getGroupName());
+                    map.put("publicStatus", cg.getPublicStatus());
+                    map.put("groupInfo", cg.getGroupInfo());
+                    map.put("descr", cg.getDescr());
+                    map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
+                    return (Map<String, Object>) map;
+                })
+                .toList();
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/chat-group/join")
     public ResponseEntity<Map<String, Object>> joinGroup(@RequestBody Map<String, Object> request) {
         String email = (String) request.get("email");
         Integer roomId = (Integer) request.get("roomId");
@@ -101,31 +117,20 @@ public class ChatGroupController {
         }
     }
 
-    @PostMapping("/{roomId}/invite/{friendUserId}")
-    public ResponseEntity<Void> inviteFriend(@PathVariable Integer roomId,
-                                             @PathVariable Integer friendUserId,
-                                             @AuthenticationPrincipal User currentUser) {
-        chatGroupService.inviteFriendToGroup(roomId, currentUser, friendUserId);
-        return ResponseEntity.ok().build();
-    }
+    @DeleteMapping("/chat-group/leave")
+    public ResponseEntity<Map<String, String>> leaveGroup(@RequestBody Map<String, Object> request) {
+        String email = (String) request.get("email");
+        Integer roomId = (Integer) request.get("roomId");
 
-    @GetMapping("/invites/{notificationId}")
-    public ResponseEntity<GroupInviteResponse> getGroupInvite(@PathVariable Integer notificationId,
-                                                              @AuthenticationPrincipal User currentUser) {
-        return ResponseEntity.ok(chatGroupService.getGroupInvite(notificationId, currentUser));
-    }
+        if (email == null || roomId == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "email and roomId are required"));
+        }
 
-    @PostMapping("/invites/{notificationId}/accept")
-    public ResponseEntity<Void> acceptGroupInvite(@PathVariable Integer notificationId,
-                                                  @AuthenticationPrincipal User currentUser) {
-        chatGroupService.acceptGroupInvite(notificationId, currentUser);
-        return ResponseEntity.ok().build();
-    }
-
-    @PostMapping("/invites/{notificationId}/decline")
-    public ResponseEntity<Void> declineGroupInvite(@PathVariable Integer notificationId,
-                                                   @AuthenticationPrincipal User currentUser) {
-        chatGroupService.declineGroupInvite(notificationId, currentUser);
-        return ResponseEntity.ok().build();
+        try {
+            chatGroupService.leaveGroup(email, roomId);
+            return ResponseEntity.ok(Map.of("message", "Successfully left the group"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
     }
 }

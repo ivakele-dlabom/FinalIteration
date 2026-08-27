@@ -3,7 +3,6 @@ import { Camera, Pencil } from "lucide-react";
 import "./EditProfile.css";
 
 export interface EditProfileFormData {
-    fullName: string;
     username: string;
     email: string;
     bio: string;
@@ -85,18 +84,6 @@ const EditProfile: React.FC<EditProfileProps> = ({
                     <h3 className="edit-profile__section-title">Personal Information</h3>
 
                     <div className="edit-profile__grid">
-                        <div className="edit-profile__field">
-                            <label className="edit-profile__label" htmlFor="fullName">
-                                Full name
-                            </label>
-                            <input
-                                id="fullName"
-                                type="text"
-                                className="edit-profile__input"
-                                value={formData.fullName}
-                                onChange={handleChange("fullName")}
-                            />
-                        </div>
 
                         <div className="edit-profile__field">
                             <label className="edit-profile__label" htmlFor="username">
