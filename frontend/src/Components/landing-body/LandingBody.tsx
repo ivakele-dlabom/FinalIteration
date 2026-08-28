@@ -7,6 +7,7 @@ import {LeftLandingSection} from "./LeftLandingSection.tsx";
 import {useUser} from "../../context/UserContext.tsx";
 import {toast} from "@/Components/ui/toast.tsx";
 
+
 export default function LandingBody() {
     const { user } = useUser();
 

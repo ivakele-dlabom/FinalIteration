@@ -4,31 +4,50 @@ import AcceptGroupInvite from "../accept-group-invite/AcceptGroupInvite.tsx";
 import DeclineGroupInvite from "../decline-group-invite/DeclineGroupInvite.tsx";
 import Navbar from "../navBar/NavBar.tsx";
 
-export default function ViewGroupInvite() {
+type GroupInvite = {
+    notificationId: number;
+    roomId: number;
+    groupName: string;
+    senderUsername: string;
+    createdDate: string;
+    publicStatus: "public" | "private";
+};
 
-    const [groupName, setGroupName] = useState("Group Name");
-    const [groupIcon, setGroupIcon] = useState<string | null>(null);
-    const [adminName, setAdminName] = useState("Name");
-    const [createdOn, setCreatedOn] = useState("DD/MM/YYYY");
-    const [visibility, setVisibility] = useState<"public" | "private">("private");
+type Props = {
+    invite: GroupInvite;
+    onAccept: () => Promise<void>;
+    onDecline: () => Promise<void>;
+    onDone: () => void;
+};
+
+export default function ViewGroupInvite({ invite, onAccept, onDecline, onDone }: Props) {
     const [showAccept, setShowAccept] = useState(false);
     const [showDecline, setShowDecline] = useState(false);
+    const [error, setError] = useState("");
 
-    function handleAccept() {
-        console.log("Accepted invite for group:", groupName);
-        setShowAccept(true);
+    async function handleAccept() {
+        try {
+            await onAccept();
+            setShowAccept(true);
+        } catch (err) {
+            setError("Could not accept the invite. Please try again.");
+            console.error(err);
+        }
     }
 
     function handleDecline() {
         setShowDecline(true);
-        console.log("Declined");
     }
 
-    function handleDeclineConfirm() {
-        console.log("Declined invite for group:", groupName);
-        console.log("User not stored as member");
-        console.log("Deleting notification for this invite");
-        setShowDecline(false);
+    async function handleDeclineConfirm() {
+        try {
+            await onDecline();
+            setShowDecline(false);
+            onDone();
+        } catch (err) {
+            setError("Could not decline the invite. Please try again.");
+            console.error(err);
+        }
     }
 
     return (
@@ -39,28 +58,26 @@ export default function ViewGroupInvite() {
                     <h2>You have been invited to the following group:</h2>
 
                     <div className="group-invite-header">
-                        {groupIcon ? (
-                            <img src={groupIcon} alt="Group icon" className="group-invite-icon" />
-                        ) : (
-                            <div className="group-invite-icon-placeholder" />
-                        )}
-                        <span className="group-invite-name">[{groupName}]</span>
+                        <div className="group-invite-icon-placeholder" />
+                        <span className="group-invite-name">[{invite.groupName}]</span>
                     </div>
 
                     <div className="group-invite-field">
                         <span className="group-invite-label">ADMIN (INVITED BY)</span>
-                        <span className="group-invite-value">[{adminName}]</span>
+                        <span className="group-invite-value">[{invite.senderUsername}]</span>
                     </div>
 
                     <div className="group-invite-field">
                         <span className="group-invite-label">CREATED ON</span>
-                        <span className="group-invite-value">[{createdOn}]</span>
+                        <span className="group-invite-value">[{invite.createdDate}]</span>
                     </div>
 
                     <div className="group-invite-field">
                         <span className="group-invite-label">OPEN TO</span>
-                        <span className="group-invite-value">[{visibility}]</span>
+                        <span className="group-invite-value">[{invite.publicStatus}]</span>
                     </div>
+
+                    {error && <p className="group-invite-error">{error}</p>}
 
                     <div className="group-invite-buttons">
                         <button className="group-invite-btn-accept" type="button" onClick={handleAccept}>ACCEPT INVITE</button>
@@ -71,13 +88,13 @@ export default function ViewGroupInvite() {
 
             {showAccept && (
                 <AcceptGroupInvite
-                    groupName={groupName}
-                    onClose={() => setShowAccept(false)}
+                    groupName={invite.groupName}
+                    onClose={() => { setShowAccept(false); onDone(); }}
                 />
             )}
             {showDecline && (
                 <DeclineGroupInvite
-                    groupName={groupName}
+                    groupName={invite.groupName}
                     onConfirm={handleDeclineConfirm}
                     onCancel={() => setShowDecline(false)}
                 />

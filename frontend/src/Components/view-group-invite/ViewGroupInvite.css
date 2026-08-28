@@ -92,3 +92,8 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
+.group-invite-error {
+    color: #FF3131;
+    font-weight: bold;
+    margin-bottom: 16px;
+}

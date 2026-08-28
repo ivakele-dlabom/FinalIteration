@@ -1,5 +1,5 @@
 import './App.css'
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { UserProvider } from "./context/UserContext.tsx";
 import SignUpPageWrapper from "./Components/signup/SignUpPageWrapper.tsx";
 import LandingBody from "./Components/landing-body/LandingBody.tsx";
@@ -15,12 +15,31 @@ import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx"
 import AnimalsListPage from "@/Components/animals-list/AnimalsListPage.tsx";
 import SpeciesInfoPage from "@/Components/view-species-info/SpeciesInfoPage.tsx";
 import UpdateSighting from "@/Components/update-sighting/UpdateSighting.tsx";
+import AddBadge from "./Components/add-badge/AddBadge.tsx"
+import CreateActivity from "./Components/create-activity/CreateActivity.tsx"
+import UpdateActivityWrapper from "./Components/update-activity/UpdateActivityWrapper.tsx"
+import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx"
+import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
+import CreateQuiz from "./Components/create-quiz/CreateQuiz.tsx";
+import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";
+import CreateChatGroup from "./Components/create-chat-group/CreateChatGroup.tsx";
+
+import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.tsx";
+import LogSighting from "./Components/log-sighting/LogSighting.tsx";
+
+import { ViewActivitiesPage } from "./Components/view-activities-page/ViewActivitiesPage.tsx";
+import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewActivityInviteWrapper.tsx";
+import QuizTakingPage from "@/Components/quiz-taking/QuizTakingPage.tsx";
+import ViewGroupInviteWrapper from "./Components/view-group-invite/ViewGroupInviteWrapper.tsx";
+import ViewBadges from "./Components/badges/ViewBadges.tsx";
+
 
 function App() {
   return (
     <BrowserRouter>
       <UserProvider>
         <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/signup" element={<SignUpPageWrapper />} />
           <Route path={"/home"} element={<LandingBody/>}/>
           <Route path={"/login"} element={<LoginPageWrapper/>}/>
@@ -35,6 +54,20 @@ function App() {
           <Route path={"/animals-info/:anName/:animalId"} element={<AnimalsInfoPage/>}/>
           <Route path={"/species-info/:speciesId"} element={<SpeciesInfoPage/>}/>
           <Route path={"/update-sighting/:sightingId"} element={<UpdateSighting/>}/>
+           <Route path={"/add-badge"} element={<AddBadge/>}/>
+           <Route path={"/create-activity"} element={<CreateActivity/>}/>
+            <Route path={"/new-goal"} element={<SetIdentificationGoal/>}/>
+           <Route path={"/update-activity/:activityId"} element={<UpdateActivityWrapper/>}/>
+           <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
+           <Route path={"/set-quiz"} element={<CreateQuiz/>}/>
+           <Route path={"/register-animal"} element={<RegisterAnimal/>}/>
+            <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
+             <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
+             <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>
+            <Route path="/quiz/:quizId" element={<QuizTakingPage />} />
+            <Route path={"/create-chat-group"} element={<CreateChatGroup/>}/>
+            <Route path={"/group-invite/:notificationId"} element={<ViewGroupInviteWrapper/>}/>
+            <Route path={"/badges"} element={<ViewBadges/>}/>
         </Routes>
       </UserProvider>
     </BrowserRouter>
@@ -42,3 +75,7 @@ function App() {
 }
 
 export default App
+
+
+
+
