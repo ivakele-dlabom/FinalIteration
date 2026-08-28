@@ -150,6 +150,7 @@ public class SpeciesService {
         species.setVoice(speciesRequest.getVoice());
         species.setDiet(speciesRequest.getDiet());
         species.setHabitat(speciesRequest.getHabitat());
+        species.setGeneralHabits(speciesRequest.getGeneralHabits());
         species.setBreeding(speciesRequest.getBreeding());
         species.setIdentifyingFeatures(speciesRequest.getIdentifyingFeatures());
         species.setSimilarSpecies(speciesRequest.getSimilarSpecies());
@@ -200,4 +201,5 @@ public class SpeciesService {
             throw new IllegalArgumentException("Range desc is required");
         }
     }
+
 }

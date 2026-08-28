@@ -23,6 +23,7 @@ public class SpeciesResponse {
     private String voice;
     private String diet;
     private String habitat;
+    private String generalHabits;
     private String breeding;
     private String identifyingFeatures;
     private String similarSpecies;
@@ -42,6 +43,7 @@ public class SpeciesResponse {
                 .voice(species.getVoice())
                 .diet(species.getDiet())
                 .habitat(species.getHabitat())
+                .generalHabits(species.getGeneralHabits())
                 .breeding(species.getBreeding())
                 .identifyingFeatures(species.getIdentifyingFeatures())
                 .similarSpecies(species.getSimilarSpecies())
