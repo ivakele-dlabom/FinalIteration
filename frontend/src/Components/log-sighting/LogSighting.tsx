@@ -4,6 +4,7 @@ import PhotoBlock from "./PhotoBlock.tsx";
 import Dropdown from "./Dropdown.tsx";
 import SpeciesList from "./SpeciesList.tsx";
 import "./LogSighting.css"
+import {useNavigate} from "react-router-dom";
 
 export interface LogSightingProps {
     speciesId: number;
@@ -16,6 +17,7 @@ export default function LogSighting(){
     const [location,setLocation] = useState("");
     const [sightingImg, setSightingImg] = useState<File|null>(null);
     const [error, setError] = useState("");
+    const navigate = useNavigate();
 
     async function handleSave(e: FormEvent){
         e.preventDefault();
@@ -59,6 +61,7 @@ export default function LogSighting(){
 
             const savedSighting = await response.json();
             console.log("Saved sighting:",savedSighting);
+            navigate("/home");
             handleCancel();
         }
         catch (e){
@@ -70,6 +73,7 @@ export default function LogSighting(){
         setSpeciesName(0);
         setLocation("");
         setSightingImg(null);
+        navigate("/home")
         console.log("Cancelled log sighting");
     }
 
