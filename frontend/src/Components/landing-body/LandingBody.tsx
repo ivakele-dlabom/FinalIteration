@@ -17,7 +17,7 @@ export default function LandingBody() {
         return ;
     }
     return (
-        <section className="mt-22">
+        <section className="mt-50">
             <Navbar/>
             <div className="landing-body-background">
                 <div className="landing-body-container">

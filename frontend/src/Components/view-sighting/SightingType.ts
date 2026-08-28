@@ -1,6 +1,6 @@
 export interface SightingsSummary{
-    speciesId: number;
+    sightingId: number;
     location: string;
-    sightingDate: number;
+    sightingDate: string;
     pictureURL: string|null;
 }

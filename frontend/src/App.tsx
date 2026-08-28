@@ -8,6 +8,13 @@ import {EditProfileWrapper} from "./Components/edit-profile/EditProfileWrapper.t
 import AdminLandingPage from "./Components/admin/AdminLandinPage.tsx";
 import ViewProfileWrapper from "./Components/view-profile/ViewProfileWrapper.tsx";
 import {ViewOtherUserProfileWrapper} from "@/Components/view-other-user-profile/ViewOtherUserProfileWrapper.tsx";
+import LogSighting from "@/Components/log-sighting/LogSighting.tsx";
+import LifeListPage from "@/Components/life-list/LifeList.tsx";
+import ViewSightingPage from "@/Components/view-sighting/ViewSightingPage.tsx";
+import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
+import AnimalsListPage from "@/Components/animals-list/AnimalsListPage.tsx";
+import SpeciesInfoPage from "@/Components/view-species-info/SpeciesInfoPage.tsx";
+import UpdateSighting from "@/Components/update-sighting/UpdateSighting.tsx";
 import AddBadge from "./Components/add-badge/AddBadge.tsx"
 import CreateActivity from "./Components/create-activity/CreateActivity.tsx"
 import UpdateActivityWrapper from "./Components/update-activity/UpdateActivityWrapper.tsx"
@@ -21,9 +28,6 @@ import JoinActivityWrapper from "./Components/join-activity/JoinActivityWrapper.
 import LogSighting from "./Components/log-sighting/LogSighting.tsx";
 
 import { ViewActivitiesPage } from "./Components/view-activities-page/ViewActivitiesPage.tsx";
-import LifeList from "@/Components/life-list/LifeList.tsx";
-import AnimalsMenu from "@/Components/animals-menu/AnimalsMenu.tsx";
-import AnimalsInfoPage from "@/Components/animals-info-list/AnimalsInfoPage.tsx";
 import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewActivityInviteWrapper.tsx";
 import QuizTakingPage from "@/Components/quiz-taking/QuizTakingPage.tsx";
 import ViewGroupInviteWrapper from "./Components/view-group-invite/ViewGroupInviteWrapper.tsx";
@@ -43,7 +47,13 @@ function App() {
           <Route path={"/profile"} element={<ViewProfileWrapper/>} />
           <Route path={"/admin"} element={<AdminLandingPage/>}/>
           <Route path={"/view/users/:email"} element={<ViewOtherUserProfileWrapper/>}/>
-           <Route path={"/admin"} element={<AdminLandingPage/>}/>
+          <Route path={"/log-sighting"} element={<LogSighting/>}/>
+          <Route path={"/life-list"} element={<LifeListPage/>}/>
+          <Route path={"/view-sighting/:speciesId"} element={<ViewSightingPage/>}/>
+          <Route path={"/animals-list"} element={<AnimalsListPage/>}/>
+          <Route path={"/animals-info/:anName/:animalId"} element={<AnimalsInfoPage/>}/>
+          <Route path={"/species-info/:speciesId"} element={<SpeciesInfoPage/>}/>
+          <Route path={"/update-sighting/:sightingId"} element={<UpdateSighting/>}/>
            <Route path={"/add-badge"} element={<AddBadge/>}/>
            <Route path={"/create-activity"} element={<CreateActivity/>}/>
             <Route path={"/new-goal"} element={<SetIdentificationGoal/>}/>
@@ -51,10 +61,6 @@ function App() {
            <Route path={"/delete-activity"} element={<DeleteActivity/>}/>
            <Route path={"/set-quiz"} element={<CreateQuiz/>}/>
            <Route path={"/register-animal"} element={<RegisterAnimal/>}/>
-           <Route path={"/life-list"} element={<LifeList/>}/>
-           <Route path={"/log-sighting"} element={<LogSighting/>}/>
-            <Route path={"/animals-list"} element={<AnimalsMenu/>}/>
-            <Route path={"/animal-info/:anName/:animalId"} element={<AnimalsInfoPage/>}/>
             <Route path={"/join-activity/:activityId"} element={<JoinActivityWrapper/>}/>
              <Route path={"/activities"} element={<ViewActivitiesPage/>}/>
              <Route path={"/activity-invite/:notificationId"} element={<ViewActivityInviteWrapper/>}/>

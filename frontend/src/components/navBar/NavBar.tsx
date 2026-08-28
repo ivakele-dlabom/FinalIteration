@@ -18,7 +18,7 @@ export default function Navbar() {
   }
 
   return (
-      <div className={"flex-row gap-2"}>
+      <div className={"flex-row gap-2 mt-10"}>
         <nav className="w-full bg-green-100/80 px-6 sm:px-10 py-4">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
             {/* Logo */}

@@ -1,6 +1,7 @@
 //Displays species block for animal info list
+import {useNavigate} from "react-router-dom";
 
-type SpeciesByAnGroupResponse ={
+type SpeciesByAnGroupResponse = {
     speciesId: number;
     name: string;
     scientificName: string;
@@ -8,28 +9,27 @@ type SpeciesByAnGroupResponse ={
     image: string;
 }
 
-//Todo redirect to species info page
-function handleClick(e: React.MouseEvent<HTMLDivElement, MouseEvent>)
-{
+export default function SpeciesBlock(species: SpeciesByAnGroupResponse) {
+    const navigate = useNavigate();
 
+    function handleClick() {
+        navigate(`/species-info/${species.speciesId}`);
+    }
 
-}
-
-//todo pulls related species image for block
-function getSpeciesImage(name: string)
-{
-
-}
-
-export default function SpeciesBlock(species:SpeciesByAnGroupResponse) {
-    //Individual block info for species
-    return(
+    return (
         <div className={"species-block"}>
-
-            <p className={"species-name"}>{species.name}</p>
-            <p className={"species-scientific-name"}>{species.scientificName}</p>
-            <button className = {"view-button"}
-                    onClick = {(e) => handleClick(e)}>VIEW ENTRY</button>
+            {species.image && (
+                <img
+                    className={"species-block-img"}
+                    src={`data:image/png;base64,${species.image}`}
+                    alt={species.name}
+                />
+            )}
+            <div className={"species-block-info"}>
+                <p className={"species-name"}>{species.name}</p>
+                <p className={"species-scientific-name"}>{species.scientificName}</p>
+                <button className="view-button" onClick={handleClick}>VIEW ENTRY</button>
+            </div>
         </div>
-    )
+    );
 }

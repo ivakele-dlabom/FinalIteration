@@ -28,7 +28,7 @@ public class SightingController {
         return ResponseEntity.ok(sightings);
     }
 
-    @GetMapping("/{listId}")
+    @GetMapping("/by-list/{listId}")
     public ResponseEntity<List<SightingResponse>> getSightingsByListID(@PathVariable Integer listId) {
         if(listId == null)
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
@@ -65,9 +65,9 @@ public class SightingController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @DeleteMapping("/{speciesId}")
-    public ResponseEntity<Void> deleteSighting(@PathVariable Integer speciesId) {
-        sightingService.deleteSighting(speciesId);
+    @DeleteMapping("/{sightingId}")
+    public ResponseEntity<Void> deleteSighting(@PathVariable Integer sightingId) {
+        sightingService.deleteSighting(sightingId);
         return ResponseEntity.noContent().build();
     }
 

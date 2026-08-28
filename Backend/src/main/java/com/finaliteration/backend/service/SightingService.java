@@ -92,7 +92,7 @@ public class SightingService {
 
     //Create new sighting
     public SightingResponse createSighting(SightingRequest sightingRequest, User curUser) throws IOException {
-        if(speciesRepository.existsById(sightingRequest.getSpeciesId()))
+        if(!speciesRepository.existsById(sightingRequest.getSpeciesId()))
         {throw new IllegalArgumentException("Species id does not exist");}
 
         if(sightingRequest.getLocation() == null)
@@ -163,17 +163,18 @@ public class SightingService {
         return SightingResponse.from(savedSighting);
     }
 
-    private void applySightingRequest(Sighting newSighting, SightingRequest request) throws IOException {newSighting.setLocation(request.getLocation());
-     newSighting.setSightingDate(request.getSightingDate());
+    private void applySightingRequest(Sighting newSighting, SightingRequest request) throws IOException {
+        newSighting.setLocation(request.getLocation());
+        newSighting.setSightingDate(request.getSightingDate());
 
         if(speciesRepository.existsById(request.getSpeciesId()))
         {newSighting.setSpeciesId(speciesRepository.findById(request.getSpeciesId()).get());}
         else
         {throw new IllegalArgumentException("Species with id " + request.getSpeciesId() + " not found");}
 
-     newSighting.setPicture(request.getPictureURL().getBytes());
-     newSighting.setLocation(request.getLocation());
-
+        if(request.getPictureURL() != null && !request.getPictureURL().isEmpty()) {
+            newSighting.setPicture(request.getPictureURL().getBytes());
+        }
     }
 
     //Delete sighting entry

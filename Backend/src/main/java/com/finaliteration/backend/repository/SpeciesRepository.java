@@ -1,7 +1,6 @@
 package com.finaliteration.backend.repository;
 
 import com.finaliteration.backend.model.Species;
-import org.antlr.v4.runtime.misc.NotNull;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -16,5 +15,6 @@ public interface SpeciesRepository extends JpaRepository<Species, Integer> {
 
     Optional<Species> findBySpeciesId(int id);
 
+    @EntityGraph(attributePaths = "speciesphotos")
     List<Species> findByAnimalGroupAnimalID(Integer animalGroupAnimalID);
 }
