@@ -16,6 +16,9 @@ export default function SpeciesBlock(species: SpeciesByAnGroupResponse) {
         navigate(`/species-info/${species.speciesId}`);
     }
 
+    if(species == null)
+        return
+
     return (
         <div className={"species-block"}>
             {species.image && (

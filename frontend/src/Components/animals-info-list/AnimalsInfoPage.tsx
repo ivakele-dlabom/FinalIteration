@@ -19,7 +19,7 @@ type ListProps<T> ={
     renderItem: (item: T) => React.ReactNode,
 };
 
-function List<T>({title,items,renderItem}: ListProps<T>) {
+function List<SpeciesByAnGroupResponse>({title,items,renderItem}: ListProps<SpeciesByAnGroupResponse>) {
     return(
         <div style={{ marginBottom: "1rem"}} className="list">
             <h3 className={"list-title"}>{title}</h3>
@@ -185,8 +185,6 @@ const [error, setError] = useState("");
         )
     }
 
-
-    //Todo finish in a more efficient format
     function loadBirds(): ReactNode{
         if(!speciesList)
             return;
@@ -398,7 +396,8 @@ const [error, setError] = useState("");
     }
 
   return (
-   <div className={"container"}><Navbar/>
+   <div className={"container"}>
+       <Navbar/>
        <h1 className = "page-heading">{anName}</h1>
        <div className={"animal-list-container"}>
            {loadContent()}
