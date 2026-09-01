@@ -31,6 +31,8 @@ import ViewActivityInviteWrapper from "./Components/view-activity-invite/ViewAct
 import QuizTakingPage from "@/Components/quiz-taking/QuizTakingPage.tsx";
 import ViewGroupInviteWrapper from "./Components/view-group-invite/ViewGroupInviteWrapper.tsx";
 import ViewBadges from "./Components/badges/ViewBadges.tsx";
+import ExpertInfoModal from "@/Components/view-expert-info/ExpertInfoModal.tsx";
+import {ModalProvider as ExpertModalProvider} from "@/Components/view-expert-info/ExpertModalContext.tsx";
 
 
 function App() {
@@ -38,6 +40,8 @@ function App() {
     <BrowserRouter>
       <UserProvider>
         <ModalProvider>
+          <ExpertModalProvider>
+          <ExpertInfoModal/>
           <Routes>
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="/signup" element={<SignUpPageWrapper />} />
@@ -71,6 +75,7 @@ function App() {
             <Route path="/badges" element={<ViewBadges />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>
+          </ExpertModalProvider>
         </ModalProvider>
       </UserProvider>
     </BrowserRouter>

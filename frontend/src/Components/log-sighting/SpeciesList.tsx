@@ -1,5 +1,6 @@
-import {Search} from "lucide-react";
+import {Search, Image as ImageIcon, X} from "lucide-react";
 import {useState, useEffect} from "react";
+import {useAuthImage} from "@/lib/useAuthImage.ts";
 
 type SpeciesSearchResponse ={
     speciesId: number;
@@ -10,6 +11,44 @@ type SpeciesSearchResponse ={
 type SelectedSpeciesProps ={
     value: number;
     onChange: (speciesId: number) => void;
+}
+
+// Row that can toggle an inline species image open/closed.
+function SpeciesRow({item, isSelected, onSelect}: {
+    item: SpeciesSearchResponse;
+    isSelected: boolean;
+    onSelect: (item: SpeciesSearchResponse) => void;
+}) {
+    const [showImage, setShowImage] = useState(false);
+    const imageSrc = useAuthImage(showImage ? `/api/species/${item.speciesId}/photos/first` : null);
+
+    const toggleImage = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setShowImage(prev => !prev);
+    };
+
+    return (
+        <li
+            className={isSelected ? "species-item species-item-selected" : "species-item"}
+            onClick={() => onSelect(item)}>
+            <div className="species-item-row">
+                <div className="species-item-text">
+                    <p className="species-list-name">{item.name}</p>
+                    <p className="species-list-scientific-name">{item.scientificName}</p>
+                </div>
+                <button
+                    type="button"
+                    className="species-view-image-button"
+                    aria-label={showImage ? "Hide image" : "View image"}
+                    onClick={toggleImage}>
+                    {showImage ? <X className="h-5 w-5"/> : <ImageIcon className="h-5 w-5"/>}
+                </button>
+            </div>
+            {showImage && imageSrc && (
+                <img className="species-item-image" src={imageSrc} alt={item.name}/>
+            )}
+        </li>
+    );
 }
 
 export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
@@ -48,7 +87,7 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
         };
 
         fetchSpeciesList()
-    }, [value]);
+    }, []);
 
     if(loading){
         return <p>Now loading species list...</p>
@@ -79,23 +118,20 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
   setFilteredSuggestions(filteredSuggestions);
  }
 
-const handleSelect = (value: SpeciesSearchResponse) => {
-     setInputValue(value.name)
-    setFilteredSuggestions([])
-    setFilteredSuggestions([value]);//Set filtered suggestions list to given item
-    onChange(value.speciesId);
+const handleSelect = (selected: SpeciesSearchResponse) => {
+    onChange(selected.speciesId);
 }
 
 const displayList = (list:SpeciesSearchResponse[]) =>{
-
      return (
          <ul className={"species-list"}>
              {list.map((item:SpeciesSearchResponse) => (
-                 <li key={item.scientificName} className={"species-item"}
-                 onClick={() => handleSelect(item)}>
-                     <p className = "species-list-name">{item.name}</p>
-                     <p className={"species-list-scientific-name"}>{item.scientificName}</p>
-                 </li>
+                 <SpeciesRow
+                     key={item.speciesId}
+                     item={item}
+                     isSelected={item.speciesId === value}
+                     onSelect={handleSelect}
+                 />
              ))}
          </ul>
      )

@@ -1,0 +1,95 @@
+.expert-info-modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.expert-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(60, 80, 46, 0.55);
+}
+
+.expert-info-modal {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    width: 640px;
+    max-width: 90vw;
+    padding: 25px 40px 30px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.expert-info-title {
+    text-align: center;
+    color: #3c502e;
+    font-size: 22px;
+    font-weight: bold;
+    border-bottom: 2px solid #3c502e;
+    padding-bottom: 10px;
+    margin: 0 40px 20px;
+}
+
+.expert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 90px;
+}
+
+.expert-list-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 4px 0;
+}
+
+.expert-entry-name {
+    color: #3c502e;
+    font-size: 17px;
+    margin: 0;
+    text-align: left;
+}
+
+.expert-entry-title {
+    font-weight: bold;
+    color: #3c502e;
+}
+
+.expert-entry-phoneNum {
+    color: #3c502e;
+    font-weight: bold;
+    font-size: 17px;
+    margin: 0;
+    text-align: right;
+}
+
+.expert-info-return {
+    display: block;
+    margin-left: auto;
+    margin-top: 30px;
+    color: white;
+    background-color: #7fa96c;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    width: 140px;
+    height: 42px;
+    cursor: pointer;
+}
+
+.expert-info-return:hover {
+    background-color: #6b9459;
+}

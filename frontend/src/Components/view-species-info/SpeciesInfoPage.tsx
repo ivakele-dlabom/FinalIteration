@@ -2,6 +2,7 @@ import Navbar from "../navBar/NavBar.tsx";
 import "./SpeciesInfoPage.css";
 import {useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
+import AuthImage from "@/Components/common/AuthImage.tsx";
 
 type SpeciesResponse = {
     animalId: number;
@@ -121,9 +122,9 @@ export default function SpeciesInfoPage() {
                 <h2 className="species-page-title">{species.commonName.toUpperCase()}</h2>
                 {species.photoURLs && species.photoURLs.length > 0 && (
                     <div>
-                        <img
+                        <AuthImage
+                            path={species.photoURLs[photoIndex]}
                             className="species-page-icon"
-                            src={`http://localhost:8089${species.photoURLs[photoIndex]}`}
                             alt={species.commonName}
                             style={{width: "100%", maxHeight: "300px", objectFit: "cover", borderRadius: "6px"}}
                         />
@@ -180,7 +181,8 @@ export default function SpeciesInfoPage() {
             <div className="middle-species-info-body">
                 <div className="species-log-sighting-container">
                     <h2 className="species-log-title">IS THIS YOUR {species.animalType?.toUpperCase()}?</h2>
-                    <button className="species-page-log-button" onClick={() => navigate("/log-sighting")}>
+                    <button className="species-page-log-button"
+                            onClick={() => navigate("/log-sighting", {state: {speciesId: Number(speciesId)}})}>
                         LOG SIGHTING
                     </button>
                 </div>
@@ -209,9 +211,9 @@ export default function SpeciesInfoPage() {
             <div className="right-species-info-body">
                 <h2 className="distribution-title">DISTRIBUTION MAP</h2>
                 {species.rangeMapURL && (
-                    <img
+                    <AuthImage
+                        path={species.rangeMapURL}
                         className="range-map"
-                        src={`http://localhost:8089${species.rangeMapURL}`}
                         alt="range-map"
                         style={{width: "100%", maxHeight: "250px", objectFit: "contain", borderRadius: "6px"}}
                     />
