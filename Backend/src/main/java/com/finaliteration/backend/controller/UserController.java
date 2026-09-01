@@ -70,4 +70,9 @@ public class UserController {
         String email = userService.getUserEmailByUserId(userId);
         return ResponseEntity.ok(Map.of("email", email));
     }
+
+    @GetMapping("/{email}/stats")
+    public ResponseEntity<Map<String, Integer>> getProfileStats(@PathVariable String email) {
+        return ResponseEntity.ok(userService.getProfileStats(email));
+    }
 }

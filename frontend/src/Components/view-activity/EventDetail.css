@@ -178,3 +178,32 @@
   outline: 2px solid #ff1a1a;
   outline-offset: 2px;
 }
+
+.event-join-btn {
+  display: block;
+  width: 100%;
+  background: #2f855a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.event-join-btn:hover {
+  background: #276749;
+}
+
+.event-join-btn:focus-visible {
+  outline: 2px solid #2f855a;
+  outline-offset: 2px;
+}
+
+.event-leave-btn:disabled,
+.event-join-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

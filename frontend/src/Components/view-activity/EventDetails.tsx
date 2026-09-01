@@ -17,8 +17,11 @@ export interface EventDetailProps {
     organiser: EventOrganiser;
     description: string;
     isFriend?: boolean;
+    isMember?: boolean;
+    isProcessing?: boolean;
     onAddFriend?: () => void;
-    onLeaveGroup?: () => void;
+    onLeaveActivity?: () => void;
+    onJoinActivity?: () => void;
     className?: string
 }
 
@@ -31,13 +34,16 @@ export default function EventDetail({
                                         organiser,
                                         description,
                                         isFriend = false,
+                                        isMember = false,
+                                        isProcessing = false,
                                         onAddFriend,
-                                        onLeaveGroup,
+                                        onLeaveActivity,
+                                        onJoinActivity,
                                         className,
                                     }: EventDetailProps) {
     return (
         <article className={"event-detail " + className}>
-            <div className="event-cover">
+            <div className="event-cover h-100">
                 <img src={coverImageUrl} alt={title} />
             </div>
             <div className={"p-4"}>
@@ -100,13 +106,25 @@ export default function EventDetail({
                     <p className="event-description">{description}</p>
                 </section>
 
-                <button
-                    type="button"
-                    className="event-leave-btn"
-                    onClick={onLeaveGroup}
-                >
-                    Leave group
-                </button>
+                {isMember ? (
+                    <button
+                        type="button"
+                        className="event-leave-btn"
+                        onClick={onLeaveActivity}
+                        disabled={isProcessing}
+                    >
+                        {isProcessing ? "Leaving..." : "Leave activity"}
+                    </button>
+                ) : (
+                    <button
+                        type="button"
+                        className="event-join-btn"
+                        onClick={onJoinActivity}
+                        disabled={isProcessing}
+                    >
+                        {isProcessing ? "Joining..." : "Join activity"}
+                    </button>
+                )}
             </div>
         </article>
     );

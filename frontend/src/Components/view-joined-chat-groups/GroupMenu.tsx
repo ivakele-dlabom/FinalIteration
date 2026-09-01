@@ -73,7 +73,7 @@ export default function GroupMenu({roomId, isAdmin, openGroupMenu, setOpenGroupM
                             setInviteFriends(true)
                             setOpenGroupMenu(false);
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
+                        className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:cursor-pointer disabled:bg-gray-400 disabled:text-gray-200 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <UserPlus size={16} className="text-gray-500" />
                         {"Invite friends"}
@@ -81,15 +81,15 @@ export default function GroupMenu({roomId, isAdmin, openGroupMenu, setOpenGroupM
                     <button
                         type="button"
                         role="menuitem"
-                        disabled={isAdmin}
+                        disabled={!isAdmin}
                         onClick={() => {
                             setManageChatGroup(true)
                             setOpenGroupMenu(false);
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
+                        className="hover:cursor-pointer flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:bg-gray-300 disabled:text-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <Settings size={16} className="text-gray-500" />
-                        {"Invite friends"}
+                        {"Manage Group Info"}
                     </button>
                 </ul>
             )}

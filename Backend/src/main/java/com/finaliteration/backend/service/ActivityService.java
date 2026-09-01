@@ -65,6 +65,27 @@ public class ActivityService {
         return ActivityResponse.from(getActivityEntityById(activityId));
     }
 
+    @Transactional(readOnly = true)
+    public List<java.util.Map<String, Object>> getActivityMembers(Integer activityId) {
+        // Ensure the activity exists first
+        getActivityEntityById(activityId);
+
+        List<ActivityMember> members = activityMemberRepository.findByActivityId(activityId);
+
+        return members.stream()
+                .map(member -> {
+                    User user = userRepository.findById(member.getUserId())
+                            .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + member.getUserId()));
+                    java.util.Map<String, Object> map = new java.util.HashMap<>();
+                    map.put("userId", user.getUserId());
+                    map.put("username", user.getUsername());
+                    map.put("email", user.getEmail());
+                    map.put("isAdmin", member.isAdmin());
+                    return map;
+                })
+                .toList();
+    }
+
     public ActivityResponse createActivity(ActivityRequest request, User creator) {
         checkIfValidActivity(request);
 

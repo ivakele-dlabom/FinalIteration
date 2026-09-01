@@ -47,6 +47,11 @@ export default function ActivityListWrapper({className}: Props) {
                     time: activity.activityTime?.slice(0, 5),
                 }));
                 setActivities(mapped);
+
+                // Auto-view the first activity when browsing
+                if (mapped.length > 0) {
+                    setSelectedActivityId(mapped[0].id);
+                }
             } catch (err) {
                 setLoadError("Could not connect to the server.");
                 console.error(err);
@@ -62,6 +67,19 @@ export default function ActivityListWrapper({className}: Props) {
         setSelectedActivityId(activityId);
     };
 
+    const handleActivityLeft = (leftActivityId: string) => {
+        setActivities((prev) => {
+            const remaining = prev.filter((a) => a.id !== leftActivityId);
+            // If the activity we left was selected, select the first remaining one (or none)
+            setSelectedActivityId((currentSelected) =>
+                currentSelected === leftActivityId
+                    ? (remaining.length > 0 ? remaining[0].id : null)
+                    : currentSelected
+            );
+            return remaining;
+        });
+    };
+
     if (loading) {
         return <p>Loading activities...</p>;
     }
@@ -73,7 +91,11 @@ export default function ActivityListWrapper({className}: Props) {
     return (
         <>
             <ActivitiesList className={className} activities={activities} onView={handleView} />
-            <ActivityDetailsWrapper className={"flex-3"} activityId={selectedActivityId} />
+            <ActivityDetailsWrapper
+                className={"flex-3"}
+                activityId={selectedActivityId}
+                onActivityLeft={handleActivityLeft}
+            />
         </>
     );
 }

@@ -2,10 +2,15 @@ package com.finaliteration.backend.service;
 
 import com.finaliteration.backend.dto.UpdateUserRequest;
 import com.finaliteration.backend.model.User;
+import com.finaliteration.backend.repository.BadgeEarnedRepository;
+import com.finaliteration.backend.repository.FriendListRepository;
+import com.finaliteration.backend.repository.GroupMembershipRepository;
 import com.finaliteration.backend.repository.UserRepository;
 import com.finaliteration.backend.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -13,6 +18,9 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final JwtService jwtService;
+    private final FriendListRepository friendListRepository;
+    private final BadgeEarnedRepository badgeEarnedRepository;
+    private final GroupMembershipRepository groupMembershipRepository;
 
     public User getUserByEmail(String email) {
         return userRepository.findByEmail(email)
@@ -40,6 +48,23 @@ public class UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + userId));
         return user.getEmail();
+    }
+
+    public Map<String, Integer> getProfileStats(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        Integer userId = user.getUserId();
+
+        int friends = friendListRepository.findByUser1IdOrUser2Id(userId, userId).size();
+        int badges = badgeEarnedRepository.findByUserId(userId).size();
+        int chatRooms = groupMembershipRepository.findByUserId(userId).size();
+
+        return Map.of(
+                "friends", friends,
+                "badges", badges,
+                "chatRooms", chatRooms
+        );
     }
 
     public void deleteUser(String email) {
