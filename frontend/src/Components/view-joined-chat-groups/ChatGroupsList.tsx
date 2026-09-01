@@ -7,6 +7,7 @@ export interface ChatRoom {
     unreadCount?: number;
     avatarUrl?: string;
     avatarColor?: string;
+    chatAdmin: string;
 }
 
 

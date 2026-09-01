@@ -87,6 +87,7 @@ public class ChatGroupController {
                     map.put("publicStatus", cg.getPublicStatus());
                     map.put("groupInfo", cg.getGroupInfo());
                     map.put("descr", cg.getDescr());
+                    map.put("chatAdmin", cg.getChatAdmin());
                     map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
                     return (Map<String, Object>) map;
                 })
@@ -129,6 +130,35 @@ public class ChatGroupController {
         try {
             chatGroupService.leaveGroup(email, roomId);
             return ResponseEntity.ok(Map.of("message", "Successfully left the group"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @GetMapping("/chat-group/{roomId}/invitable-friends/{email}")
+    public ResponseEntity<List<Map<String, Object>>> getInvitableFriends(
+            @PathVariable Integer roomId,
+            @PathVariable String email) {
+        List<User> friends = chatGroupService.getInvitableFriends(email, roomId);
+        List<Map<String, Object>> response = friends.stream()
+                .map(u -> Map.<String, Object>of(
+                        "userId", u.getUserId(),
+                        "username", u.getUsername(),
+                        "email", u.getEmail()
+                ))
+                .toList();
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/chat-group/{roomId}/invite/{friendUserId}")
+    public ResponseEntity<Map<String, String>> inviteFriendToGroup(
+            @PathVariable Integer roomId,
+            @PathVariable Integer friendUserId,
+            Authentication authentication) {
+        User principal = (User) authentication.getPrincipal();
+        try {
+            chatGroupService.inviteFriendToGroup(principal.getEmail(), roomId, friendUserId);
+            return ResponseEntity.ok(Map.of("message", "Invite sent"));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }

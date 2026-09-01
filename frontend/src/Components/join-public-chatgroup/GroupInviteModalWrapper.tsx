@@ -26,7 +26,7 @@ const GroupInviteModalWrapper: React.FC = () => {
   const [isJoining, setIsJoining] = useState(false);
 
   if (!user) {
-    toast.add({ title: "error", description: "You must be logged in to join a chat group" });
+    toast.add({ title: "error", description: "You must be logged in to join a chat group", priority: "high" });
     setJoinChatGroup(false);
     return null;
   }
@@ -55,7 +55,7 @@ const GroupInviteModalWrapper: React.FC = () => {
         toast.add({ title: "error", description: "Failed to join chat group" });
       }
 
-      toast.add({ title: "Success", description: "You have successfully joined the group!" });
+      toast.add({ title: "success", description: "You have successfully joined the group!" });
       setJoinChatGroup(false);
     } catch (error: any) {
       toast.add({ title: "error", description: error.message || "Failed to join chat group" });

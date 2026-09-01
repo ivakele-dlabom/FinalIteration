@@ -1,4 +1,4 @@
-{/*Body formatting*/}
+/*Body formatting*/
 .animal-list-container{
     display: flex;
     flex-direction: column;
@@ -21,7 +21,7 @@
     padding: 4px;
 }
 
-{/*Species Block*/}
+/*Species Block*/
 .species-block{
     display: flex;
     flex-direction: row;
@@ -75,7 +75,7 @@
     height: 35px;
 }
 
-{/*List Formatting*/}
+/*List Formatting*/
 .list-title{
     font-weight: bold;
     color: white;

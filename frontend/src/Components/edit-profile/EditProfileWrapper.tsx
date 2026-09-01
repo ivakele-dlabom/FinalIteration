@@ -6,7 +6,6 @@ import Navbar from "../navBar/NavBar.tsx";
 import {useUser} from "../../context/UserContext.tsx";
 import {useNavigate} from "react-router-dom";
 import {toast} from "@/Components/ui/toast.tsx";
-import {isValidEmail} from "@/lib/utils.ts";
 
 export const EditProfileWrapper = () => {
     const { user, setUser } = useUser();
@@ -21,17 +20,6 @@ export const EditProfileWrapper = () => {
     const handleSave = async (data: EditProfileFormData) => {
         if (!user) return;
         try {
-            // check if input is empty
-            if (data.username.length < 3) {
-                toast.add({type: "Invalid Username", description: "Your username must be at least 3 character long"})
-                return;
-            }
-
-            if (!isValidEmail(data.email)) {
-                toast.add({type: "Invalid  email", description: "The email in valid"})
-                return;
-            }
-
             const token = localStorage.getItem('token');
             const response = await fetch(`http://localhost:8089/api/users/${encodeURIComponent(user.email)}`, {
                 method: 'PUT',
@@ -49,6 +37,7 @@ export const EditProfileWrapper = () => {
             if (response.ok) {
                 const updated = await response.json();
                 setUser({
+                    userId: updated.userId,
                     username: updated.username,
                     email: updated.email,
                     userRole: updated.userRole,
@@ -56,7 +45,7 @@ export const EditProfileWrapper = () => {
                 navigate("/profile");
             } else {
                 console.error("Failed to update profile");
-                toast.add({type: "Unable To Update", description: "Failed to update profile"})
+                toast.add({type: "error", description: "Failed to update profile", priority: "high"})
             }
         } catch (error) {
             toast.add({type: "Unable To Update", description: "Failed to update profile"})

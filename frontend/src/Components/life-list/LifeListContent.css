@@ -1,4 +1,4 @@
-{/*Life list page*/}
+/*Life list page*/
 .container-body{
     background-color: #628553;
     width: 100%;
@@ -13,7 +13,7 @@
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-{/*Life list content*/}
+/*Life list content*/
 .list_content {
     padding: 5px;
     margin-right: 90px;
@@ -86,7 +86,7 @@ font-size: 18px;
 }
 
 
-{/*Goals block*/}
+/*Goals block*/
 .goal-block{
     display: flex;
     flex-direction: column;

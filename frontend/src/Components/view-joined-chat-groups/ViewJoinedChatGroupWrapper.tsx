@@ -7,7 +7,8 @@ import { fetchData } from "@/lib/utils.ts";
 import {useUser} from "@/context/UserContext.tsx";
 import { toast } from "@/Components/ui/toast.tsx";
 import ManageChatGroupWrapper from "@/Components/manage-chat-group/ManageChatGroupWrapper.tsx";
-import {useModal} from "@/context/ModalContext.tsx";
+import {useNavigate} from "react-router-dom";
+import {SendGroupInviteModal} from "@/Components/send-group-invite/SendGroupInviteModal.tsx";
 
 interface ChatGroup {
     roomId: string;
@@ -16,11 +17,13 @@ interface ChatGroup {
     groupInfo: string;
     descr: string;
     createdDate: Date | string;
+    chatAdmin: string
 }
 
 export interface ChatMessage {
     id: string;
     senderName: string;
+    senderUserId: string;
     senderInitial: string;
     senderColor?: string;
     senderAvatarUrl?: string;
@@ -46,7 +49,7 @@ export const ViewJoinedChatGroupWrapper = () => {
     const [composeOpen, setComposeOpen] = useState(false);
     const [isSending, setIsSending] = useState(false);
     const {user} = useUser();
-    const {setManageChatGroup} = useModal();
+    const navigate = useNavigate();
 
     const loadMessages = async (roomId: string) => {
         try {
@@ -56,6 +59,7 @@ export const ViewJoinedChatGroupWrapper = () => {
 
             const chatMessages: ChatMessage[] = data.map((msg) => ({
                 id: msg.messageID.toString(),
+                senderUserId: msg.userID.toString(),
                 senderName: msg.username,
                 senderInitial: msg.username.charAt(0).toUpperCase(),
                 text: msg.messageText,
@@ -122,6 +126,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     id: room.roomId,
                     name: room.groupName,
                     time: room.createdDate?.toString() ?? "",
+                    chatAdmin: room.chatAdmin
                 }));
                 setRooms(mappedRooms);
 
@@ -136,6 +141,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     description: "Could not load your chat groups.",
                     priority: "high",
                 });
+                navigate("/home");
             }
         };
 
@@ -153,10 +159,11 @@ export const ViewJoinedChatGroupWrapper = () => {
             />
             <ViewChat
                 roomName={activeGroup?.groupName ?? "Select a chat"}
+                roomId={activeGroup?.roomId?? ""}
                 roomSubtitle={activeGroup?.groupInfo ?? "Group info"}
                 messages={messages}
-                onOpenMenu={() => setManageChatGroup(true)}
                 onCompose={() => setComposeOpen(true)}
+                isAdmin={(user?.userId == activeGroup?.chatAdmin)}
             />
             <ComposeMessageModal
                 isOpen={composeOpen}
@@ -165,6 +172,8 @@ export const ViewJoinedChatGroupWrapper = () => {
                 onSend={handleSendMessage}
                 isSending={isSending}
             />
+            <SendGroupInviteModal/>
+            { user?.userId == activeGroup?.chatAdmin?
             <ManageChatGroupWrapper
                 roomId={activeRoomId}
                 groupName={activeGroup?.groupName}
@@ -193,7 +202,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                             .catch(console.error);
                     }
                 }}
-            />
+            />: <></>}
         </div>
     )
 }

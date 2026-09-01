@@ -1,8 +1,11 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import { MoreVertical, Pencil } from "lucide-react";
 import "./ViewJoinedChatGroups.css";
 import type {ChatMessage} from "@/Components/view-joined-chat-groups/ViewJoinedChatGroupWrapper.tsx";
-import {useNavigate} from "react-router-dom";
+import { useNavigate} from "react-router-dom";
+import {fetchData} from "@/lib/utils.ts";
+import {toast} from "@/Components/ui/toast.tsx";
+import GroupMenu from "@/Components/view-joined-chat-groups/GroupMenu.tsx";
 
 
 
@@ -12,20 +15,52 @@ export interface ViewChatProps {
     roomAvatarUrl?: string;
     roomAvatarColor?: string;
     messages: ChatMessage[];
-    onOpenMenu?: () => void;
     onCompose?: () => void;
+    isAdmin: boolean
+    roomId?: string,
 }
 
-const ViewChat: React.FC<ViewChatProps> = ({
-                                               roomName,
-                                               roomSubtitle = "Group info",
-                                               roomAvatarUrl,
-                                               roomAvatarColor = "#c96a68",
-                                               messages,
-                                               onOpenMenu,
-                                               onCompose,
+const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubtitle = "Group info", roomAvatarUrl, roomAvatarColor = "#c96a68", messages, onCompose,
+
                                            }) => {
     const navigate = useNavigate();
+    const [userEmails, setUserEmails] = useState<string[]>([]);
+    const [openGroupMenu, setOpenGroupMenu] = useState<boolean>(false);
+
+    const handleClickedUsername = (index: number) => {
+        const email = userEmails[index];
+        if (!email) {
+
+            toast.add({type: "error", description: "Unable to go to user profile", priority: "low"})
+            return;
+        }
+        if (email.length == 0) {
+            toast.add({type: "error", description: "Unable to go to user profile", priority: "low"})
+        } else {
+            navigate(`/view/users/${email}`);
+        }
+    }
+    // we need to get the emails for each user
+    // so when the user clicks their username they can see their account
+    useEffect(() => {
+        const getUserEmails = async () => {
+            const emails = await Promise.all(
+                messages.map(async (message) => {
+                    try {
+                        const response = await fetchData("GET", `/api/users/${message.senderUserId}/email`);
+                        if (!response.ok) return "";
+                        const data: { email: string } = await response.json();
+                        return data.email;
+                    } catch {
+                        return "";
+                    }
+                })
+            );
+            setUserEmails(emails);
+        };
+
+        getUserEmails();
+    }, [messages]);
     return (
         <div className="view-chat">
             <div className="view-chat__header">
@@ -44,15 +79,16 @@ const ViewChat: React.FC<ViewChatProps> = ({
                 <button
                     type="button"
                     className="view-chat__menu-btn"
-                    onClick={onOpenMenu}
+                    onClick={() => {setOpenGroupMenu(true)}}
                     aria-label="Open chat menu"
                 >
                     <MoreVertical size={20} />
+                    <GroupMenu isAdmin={isAdmin} roomId={roomId} openGroupMenu={openGroupMenu} setOpenGroupMenu={setOpenGroupMenu}/>
                 </button>
             </div>
 
             <div className="view-chat__messages">
-                {messages.map((message) => (
+                {messages.map((message, index) => (
                     <div
                         key={message.id}
                         className={`view-chat__message-row ${
@@ -60,8 +96,10 @@ const ViewChat: React.FC<ViewChatProps> = ({
                         }`}
                     >
                         {!message.isOwn && (
-                            <div
-                                className="view-chat__message-avatar"
+                            <button
+                                type="button"
+                                onClick={() => handleClickedUsername(index)}
+                                className="view-chat__message-avatar hover:cursor-pointer"
                                 style={
                                     message.senderAvatarUrl
                                         ? { backgroundImage: `url(${message.senderAvatarUrl})` }
@@ -69,13 +107,13 @@ const ViewChat: React.FC<ViewChatProps> = ({
                                 }
                             >
                                 {!message.senderAvatarUrl && message.senderInitial}
-                            </div>
+                            </button>
                         )}
 
                         <div className="view-chat__bubble">
                             {!message.isOwn && (
                                 <span className="view-chat__bubble-sender">
-                  <button className={"hover:cursor-pointer"} onClick={() => navigate("/view/users/iva@gmail.com")}>{message.senderName}</button>
+                  <button className={"hover:cursor-pointer"} onClick={() => handleClickedUsername(index)}>{message.senderName}</button>
                 </span>
                             )}
                             <p className="view-chat__bubble-text">{message.text}</p>

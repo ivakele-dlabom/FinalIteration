@@ -51,7 +51,8 @@ public class UserController {
     ) {
         User updated = userService.updateUser(email, request);
         return ResponseEntity.ok(Map.of(
-                "username", updated.getUsername(),
+            "userId", updated.getUserId().toString(),
+            "username", updated.getUsername(),
                 "email", updated.getEmail(),
                 "userRole", updated.getUserRole(),
                 "userBio", updated.getUserBio() != null ? updated.getUserBio() : ""
@@ -62,5 +63,11 @@ public class UserController {
     public ResponseEntity<Map<String, String>> deleteUser(@PathVariable String email) {
         userService.deleteUser(email);
         return ResponseEntity.ok(Map.of("message", "Profile deleted successfully"));
+    }
+
+    @GetMapping("/{userId}/email")
+    public ResponseEntity<Map<String, String>> getUserEmail(@PathVariable Integer userId) {
+        String email = userService.getUserEmailByUserId(userId);
+        return ResponseEntity.ok(Map.of("email", email));
     }
 }

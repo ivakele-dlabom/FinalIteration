@@ -88,10 +88,23 @@
   gap: 20px;
 }
 
+.madibaz-login__field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .madibaz-login__field {
   position: relative;
   display: flex;
   align-items: center;
+}
+
+.madibaz-login__error {
+  color: #d33636;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding-left: 1rem;
 }
 
 .madibaz-login__field-icon {

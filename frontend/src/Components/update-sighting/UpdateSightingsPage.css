@@ -27,7 +27,7 @@
     padding-right: 90px;
 }
 
-{/*Info Fields*/}
+/*Info Fields*/
 .info-fields{
     margin-top:140px;
     display: flex;
@@ -36,7 +36,7 @@
     justify-content: left;
 }
 
-{/*Dropdown*/}
+/*Dropdown*/
 .dropdown-bar{
     background: white;
     color: var(--color-neutral-500);
@@ -56,7 +56,7 @@
     margin-top: 30px;
 }
 
-{/*Photo block*/}
+/*Photo block*/
 .photo-container{
     text-align: center;
     margin-top: 10px;
@@ -88,7 +88,7 @@
     color: var(--color-neutral-500);
 }
 
-{/*Species List*/}
+/*Species List*/
 .species-container{
     padding: 5px 15px 15px;
     float: left;
@@ -160,7 +160,7 @@
     text-align: left;
 }
 
-{/*Buttons*/}
+/*Buttons*/
 .buttons{
     align-items: flex-end;
     display: flex;

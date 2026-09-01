@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import ActivitiesList, { type Activity } from "./ActivitiesList";
+import ActivityDetailsWrapper from "@/Components/view-activity/ActivityDetailsWrapper";
 
 interface Props {
     className?: string
@@ -18,8 +18,8 @@ type ActivityResponse = {
 };
 
 export default function ActivityListWrapper({className}: Props) {
-    const navigate = useNavigate();
     const [activities, setActivities] = useState<Activity[]>([]);
+    const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState("");
 
@@ -59,7 +59,7 @@ export default function ActivityListWrapper({className}: Props) {
     }, []);
 
     const handleView = (activityId: string) => {
-        navigate(`/join-activity/${activityId}`);
+        setSelectedActivityId(activityId);
     };
 
     if (loading) {
@@ -71,6 +71,9 @@ export default function ActivityListWrapper({className}: Props) {
     }
 
     return (
-        <ActivitiesList className={className} activities={activities} onView={handleView} />
+        <>
+            <ActivitiesList className={className} activities={activities} onView={handleView} />
+            <ActivityDetailsWrapper className={"flex-3"} activityId={selectedActivityId} />
+        </>
     );
 }

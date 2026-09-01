@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Camera, Pencil } from "lucide-react";
+import { z } from "zod";
 import "./EditProfile.css";
 
 export interface EditProfileFormData {
@@ -18,6 +19,17 @@ export interface EditProfileProps {
     onChangeCover?: () => void;
 }
 
+const editProfileSchema = z.object({
+    username: z
+        .string()
+        .min(3, "Username must be at least 3 characters")
+        .max(50, "Username must be at most 50 characters"),
+    email: z.string().email("Please enter a valid email address"),
+    bio: z.string().max(1000, "Bio must be at most 1000 characters"),
+});
+
+type FieldErrors = Partial<Record<keyof EditProfileFormData, string>>;
+
 const EditProfile: React.FC<EditProfileProps> = ({
                                                      initialData,
                                                      avatarUrl,
@@ -28,6 +40,7 @@ const EditProfile: React.FC<EditProfileProps> = ({
                                                      onChangeCover,
                                                  }) => {
     const [formData, setFormData] = useState<EditProfileFormData>(initialData);
+    const [errors, setErrors] = useState<FieldErrors>({});
 
     const handleChange = (field: keyof EditProfileFormData) => (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -35,7 +48,31 @@ const EditProfile: React.FC<EditProfileProps> = ({
         setFormData((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
+    // Clear a field's error as soon as the user focuses it to correct it
+    const handleFocus = (field: keyof EditProfileFormData) => () => {
+        setErrors((prev) => {
+            if (!prev[field]) return prev;
+            const next = { ...prev };
+            delete next[field];
+            return next;
+        });
+    };
+
     const handleSave = () => {
+        const result = editProfileSchema.safeParse(formData);
+        if (!result.success) {
+            const fieldErrors: FieldErrors = {};
+            for (const issue of result.error.issues) {
+                const field = issue.path[0] as keyof EditProfileFormData;
+                if (field && !fieldErrors[field]) {
+                    fieldErrors[field] = issue.message;
+                }
+            }
+            setErrors(fieldErrors);
+            return;
+        }
+
+        setErrors({});
         onSave?.(formData);
     };
 
@@ -75,10 +112,14 @@ const EditProfile: React.FC<EditProfileProps> = ({
               className="edit-profile__bio rounded-md border border-[#F4F7F259]"
               value={formData.bio}
               onChange={handleChange("bio")}
+              onFocus={handleFocus("bio")}
               rows={3}
           />
                     <Pencil size={14} className="edit-profile__bio-icon" />
                 </div>
+                {errors.bio && (
+                    <span className="edit-profile__error">{errors.bio}</span>
+                )}
 
                 <div className="edit-profile__section">
                     <h3 className="edit-profile__section-title">Personal Information</h3>
@@ -95,7 +136,11 @@ const EditProfile: React.FC<EditProfileProps> = ({
                                 className="edit-profile__input"
                                 value={formData.username}
                                 onChange={handleChange("username")}
+                                onFocus={handleFocus("username")}
                             />
+                            {errors.username && (
+                                <span className="edit-profile__error">{errors.username}</span>
+                            )}
                         </div>
 
                         <div className="edit-profile__field">
@@ -108,7 +153,11 @@ const EditProfile: React.FC<EditProfileProps> = ({
                                 className="edit-profile__input"
                                 value={formData.email}
                                 onChange={handleChange("email")}
+                                onFocus={handleFocus("email")}
                             />
+                            {errors.email && (
+                                <span className="edit-profile__error">{errors.email}</span>
+                            )}
                         </div>
                     </div>
                 </div>

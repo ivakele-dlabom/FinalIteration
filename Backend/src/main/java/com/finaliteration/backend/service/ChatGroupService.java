@@ -1,17 +1,23 @@
 package com.finaliteration.backend.service;
 
 import com.finaliteration.backend.model.ChatGroup;
+import com.finaliteration.backend.model.FriendList;
 import com.finaliteration.backend.model.GroupMembership;
+import com.finaliteration.backend.model.Notification;
 import com.finaliteration.backend.model.User;
+import com.finaliteration.backend.model.UserNotification;
 import com.finaliteration.backend.repository.ChatGroupRepository;
+import com.finaliteration.backend.repository.FriendListRepository;
 import com.finaliteration.backend.repository.GroupMembershipRepository;
+import com.finaliteration.backend.repository.NotificationRepository;
+import com.finaliteration.backend.repository.UserNotificationRepository;
 import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDate;
 import java.io.IOException;
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -21,6 +27,9 @@ public class ChatGroupService {
     private final ChatGroupRepository chatGroupRepository;
     private final GroupMembershipRepository groupMembershipRepository;
     private final UserRepository userRepository;
+    private final FriendListRepository friendListRepository;
+    private final NotificationRepository notificationRepository;
+    private final UserNotificationRepository userNotificationRepository;
 
     public List<ChatGroup> getChatGroupsByEmail(String email) {
         User user = userRepository.findByEmail(email)
@@ -105,5 +114,64 @@ public class ChatGroupService {
         }
 
         groupMembershipRepository.deleteByUserIdAndRoomId(user.getUserId(), roomId);
+    }
+
+    /**
+     * Returns the user's friends who are NOT already members of the given chat group.
+     */
+    public List<User> getInvitableFriends(String email, Integer roomId) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        chatGroupRepository.findById(roomId)
+                .orElseThrow(() -> new RuntimeException("Chat group not found with id: " + roomId));
+
+        List<FriendList> friendships = friendListRepository.findByUser1IdOrUser2Id(user.getUserId(), user.getUserId());
+
+        return friendships.stream()
+                .map(f -> f.getUser1Id().equals(user.getUserId()) ? f.getUser2Id() : f.getUser1Id())
+                .distinct()
+                // keep only friends that are not already members of the group
+                .filter(friendId -> !groupMembershipRepository.existsByUserIdAndRoomId(friendId, roomId))
+                .map(friendId -> userRepository.findById(friendId)
+                        .orElseThrow(() -> new RuntimeException("Friend user not found with id: " + friendId)))
+                .toList();
+    }
+
+    /**
+     * Sends a chat group invite from the inviter (identified by email) to the friend (by userId).
+     * Creates a notification of type GROUP_INVITE linked to the chat group.
+     */
+    public void inviteFriendToGroup(String inviterEmail, Integer roomId, Integer friendUserId) {
+        User inviter = userRepository.findByEmail(inviterEmail)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + inviterEmail));
+
+        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
+                .orElseThrow(() -> new RuntimeException("Chat group not found with id: " + roomId));
+
+        User friend = userRepository.findById(friendUserId)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + friendUserId));
+
+        if (groupMembershipRepository.existsByUserIdAndRoomId(friendUserId, roomId)) {
+            throw new RuntimeException("This user is already a member of the group");
+        }
+
+        Notification notification = Notification.builder()
+                .sender(inviter)
+                .recipient(friend)
+                .chatGroup(chatGroup)
+                .description(inviter.getUsername() + " invited you to join " + chatGroup.getGroupName())
+                .timeToSend(LocalTime.now())
+                .dateToSend(LocalDate.now())
+                .type("GROUP_INVITE")
+                .build();
+
+        Notification saved = notificationRepository.save(notification);
+
+        UserNotification userNotification = UserNotification.builder()
+                .userId(friend.getUserId())
+                .notificationId(saved.getNotificationId())
+                .build();
+        userNotificationRepository.save(userNotification);
     }
 }

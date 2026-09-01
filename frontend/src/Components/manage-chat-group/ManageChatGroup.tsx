@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { X, Users, Camera, Pencil, Calendar, Copy, Check } from "lucide-react";
 import "./ManageChatGroup.css";
 import {useModal} from "@/context/ModalContext.tsx";
+import {toast} from "@/Components/ui/toast.tsx";
 
 export interface ManageChatGroupProps {
     groupName: string;
@@ -46,6 +47,7 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
             setTimeout(() => setCopied(false), 1500);
         } catch {
             // clipboard access may be unavailable; fail silently
+            toast.add({type: "warning", description: "Copy no working, please copy the link manually"})
         }
         onCopyLink?.();
     };

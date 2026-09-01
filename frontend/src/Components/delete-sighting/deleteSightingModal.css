@@ -32,7 +32,7 @@
     padding-top: 10px;
 }
 
-{/*Sightings entry info*/}
+/*Sightings entry info*/
 .modal-species-entry{
     background: #57754b;
     border-radius: 20px;
@@ -65,7 +65,7 @@
     padding-bottom: 5px;
 }
 
-{/*Buttons*/}
+/*Buttons*/
 .modal-delete-buttons{
     display: flex;
     flex-direction: row;

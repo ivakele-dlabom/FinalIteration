@@ -18,13 +18,13 @@ export default function Navbar() {
   }
 
   return (
-      <div className={"flex-row gap-2 mt-10"}>
+      <div className={"flex-row gap-2"}>
         <nav className="w-full bg-green-100/80 px-6 sm:px-10 py-4">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
             {/* Logo */}
-            <span className="font-serif text-2xl sm:text-3xl text-neutral-800 shrink-0">
-          MadibazWild
-        </span>
+            <button onClick={() => navigate("/home")} className="hover:cursor-pointer font-serif text-2xl sm:text-3xl text-neutral-800 shrink-0">
+              MadibazWild
+            </button>
 
             {/* Search */}
               <SearchBar suggestions={tempList} />
