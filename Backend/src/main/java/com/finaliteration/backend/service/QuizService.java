@@ -3,6 +3,7 @@ package com.finaliteration.backend.service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -99,7 +100,7 @@ public class QuizService {
             }
         }
 
-        // Handle questions selected from the bank
+        //bank questions
         if (request.getExistingQuestionIds() != null) {
             for (Integer qid : request.getExistingQuestionIds()) {
                 if (!questionRepository.existsById(qid)) {
@@ -207,5 +208,38 @@ public class QuizService {
         if (!"ADMIN".equals(user.getUserRole())) {
             throw new ForbiddenActionException("Admin access required");
         }
+    }
+
+    @Transactional
+    public QuizSubmitResponse submitQuiz(Integer quizId, QuizSubmitRequest request){
+        User currentUser=getCurrentUser();
+        List<QuizQuestion>link=quizQuestionRepository.findByQuizId(quizId);
+        if(link.isEmpty()){
+            throw new QuizNotFoundException("Quiz not found or quiz has no questions" + quizId);
+
+        }
+        Quiz quiz=link.getFirst().getQuiz();
+        Map<Integer,Integer>submittedAnswers=request.getAnswers()!=null?request.getAnswers():Map.of();
+        int count=0;
+        int totalQs=link.size();
+        for(QuizQuestion l:link){
+            Question question = l.getQuestionRef();
+            Integer submittedOption=submittedAnswers.get(question.getId());
+            if(submittedOption==null){
+                continue;
+            }
+            List<QuizOption>options=quizOptionRepository.findByQuestion_Id(question.getId());
+            boolean isCorrect=options.stream().anyMatch(o->o.getOptionId().equals(submittedOption)&&Boolean.TRUE.equals(o.getIsCorrect()));
+            if (isCorrect){
+                count++;
+            }
+
+        }
+        int resultPecent=totalQs>0?(int)Math.round((count*100.0)/totalQs):0;
+        QuizAttempt attempt = QuizAttempt.builder().user(currentUser).quizId(quiz.getId()).typeId(quiz.getType().ordinal()).result(resultPecent).build();
+        attempt=quizAttemptRepository.save(attempt);
+        return QuizSubmitResponse.builder().attemptId(attempt.getAttemptId()).totalQuestions(totalQs).correctAnswers(count).resultPercentage(resultPecent).build();
+
+
     }
 }

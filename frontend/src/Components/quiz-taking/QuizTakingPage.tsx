@@ -75,8 +75,27 @@ export default function QuizTakingPage() {
     }
 
     async function handleSubmitQuiz() {
-        console.log(`Submitting quiz ${quizId}:`, answers);
-        navigate("/home");
+        try{
+            const token=localStorage.getItem("token");
+            const response=await fetch(`${API_BASE}/api/quizzes/${quizId}/submit`,{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json",
+                    Authorization:`Bearer ${token}`,
+
+                },
+                body:JSON.stringify({answers}),
+            });
+            if (!response.ok){
+                throw new Error("Failed to submit quiz");
+            }
+            const result=await response.json();
+            alert(`You scored ${result.resultPercentage}% (${result.correctAnswers}/${result.totalQuestions} correct)`);
+            navigate("/home");
+        }catch (e) {
+            console.error(e);
+            alert("Something went wrong while submitting your quiz.");
+        }
     }
 
     if (isLoading) {
