@@ -1,107 +1,243 @@
 import Navbar from "../navBar/NavBar.tsx";
-import "./SpeciesInfoPage.css"
+import "./SpeciesInfoPage.css";
+import {useEffect, useState} from "react";
+import {useNavigate, useParams} from "react-router-dom";
 
-type Species ={
-    animalID: number;
-    commonName: string,
-    scientificName: string,
-    generalInfo: string,
-    sizeInfo: string;
-    voiceInfo: string;
-    dietInfo: string;
-    habitatInfo: string;
-    generalHabitsInfo: string;
-    featuresInfo: string;
-    breedingInfo: string;
-    similarSpecies: string[];
-    rangeInfo: string;
-    iUCNStatus: string;
+type SpeciesResponse = {
+    animalId: number;
+    commonName: string;
+    scientificName: string;
+    generalInfo: string;
+    size: string;
+    voice: string;
+    diet: string;
+    habitat: string;
+    identifyingFeatures: string;
+    breeding: string;
+    similarSpecies: string;
+    rangeDesc: string;
+    iucnStatus: string;
     animalType: string;
-    speciesImageURL: string;
     rangeMapURL: string;
+    photoURLs: string[];
 }
 
-export default function SpeciesInfoPage(species: Species) {
+type SpeciesListItem = {
+    speciesId: number;
+    name: string;
+    scientificName: string;
+}
 
-    //Todo link up to logic. get corresponding animalID, fetch from database and reload page
-    const getPrevSpeciesPage ={
+export default function SpeciesInfoPage() {
+    const {speciesId} = useParams<{ speciesId: string }>();
+    const navigate = useNavigate();
 
-    }
+    const [species, setSpecies] = useState<SpeciesResponse | null>(null);
+    const [speciesList, setSpeciesList] = useState<SpeciesListItem[]>([]);
+    const [photoIndex, setPhotoIndex] = useState(0);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    const getNextSpeciesPage ={
+    useEffect(() => {
+        async function fetchSpecies() {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await fetch(`http://localhost:8089/api/species/${speciesId}`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
 
-    }
+                if (!response.ok) {
+                    setError("Could not load species info.");
+                    return;
+                }
 
-    const leftSpeciesPage = () =>
-        {return(
-            <div className={"left-species-info-body"}>
-                <h2 className = {"species-page-title"}>{species.commonName.toUpperCase()}</h2>
-                <img className = {"species-page-icon"} src={species.speciesImageURL}  alt={species.commonName}/>
-                <h2 className={"species-information-title"}>INFORMATION</h2>
-                    <div className={"species-info-block"}>
-                        <p className={"species-info-title"}>Common name: <span className={"species-info-content"}>{species.commonName}</span></p>
-                        <p className={"species-info-title"}>Scientific name: <span className={"species-info-content"}>{species.scientificName}</span></p>
-                        <p className={"species-info-title"}>Size: <span className={"species-info-content"}>{species.sizeInfo}</span></p>
-                        <p className={"species-info-title"}>Voice: <span className={"species-info-content"}>{species.voiceInfo}</span></p>
-                        <p className={"species-info-title"}>Breeding: <span className={"species-info-content"}>{species.breedingInfo}</span></p>
-                    </div>
-                <button className = {"previous-species-button"}>PREVIOUS SPECIES</button>
-            </div>
-        )
+                const data: SpeciesResponse = await response.json();
+                setSpecies(data);
+                setPhotoIndex(0);
+
+                // Fetch the species in the same animal group for prev/next navigation
+                const groupResponse = await fetch(`http://localhost:8089/api/species/by-animal-group/${data.animalId}`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
+
+                if (groupResponse.ok) {
+                    const groupData = await groupResponse.json();
+                    setSpeciesList(groupData.map((item: any) => ({
+                        speciesId: item.speciesId,
+                        name: item.name,
+                        scientificName: item.scientificName,
+                    })));
+                }
+            } catch (err) {
+                setError("Could not connect to the server.");
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
         }
 
-    const middleSpeciesPage = () =>{
-        return(
-            <div className={"middle-species-info-body"}>
-                <div className={"species-log-sighting-container"}>
-                    <h2 className={"species-log-title"}>IS THIS YOUR {species.animalType}?</h2>
-                    <button className = {"species-page-log-button"}>LOG SIGHTING</button>
-                </div>
-                <div className={"general-info-block"}>
-                    <p className={"species-info-title"}>General Info: <span className={"species-info-content"}>{species.generalInfo}</span></p>
-                </div>
-                <div className={"identifying-features-block"}>
-                    <p className={"species-info-title"}>Identifying features: <span className={"species-info-content"}>{species.featuresInfo}</span></p>
-                </div>
-                <div className={"habitat-block"}>
-                    <p className={"species-info-title"}>Habitat: <span className={"species-info-content"}>{species.habitatInfo}</span></p>
-                </div>
-                <div className={"general-habits-info"}>
-                    <p className={"species-info-title"}>General Habits: <span className={"species-info-content"}>{species.generalHabitsInfo}</span></p>
-                </div>
+        setLoading(true);
+        fetchSpecies();
+    }, [speciesId]);
 
-                <div className={"similar-species-block"}>
-                    <p className={"similar-species-title"}>Similar species: </p>
-                    {species.similarSpecies.map(similarSpecies =>(
-                        <span className = {"similar-species-item"}>{similarSpecies}, </span>
-                    ))}
-                </div>
+    const currentIndex = speciesList.findIndex(s => s.speciesId === Number(speciesId));
 
+    const handlePrevSpecies = () => {
+        if (currentIndex > 0) {
+            navigate(`/species-info/${speciesList[currentIndex - 1].speciesId}`);
+        }
+    };
+
+    const handleNextSpecies = () => {
+        if (currentIndex < speciesList.length - 1) {
+            navigate(`/species-info/${speciesList[currentIndex + 1].speciesId}`);
+        }
+    };
+
+    const handleNextPhoto = () => {
+        if (species && species.photoURLs && photoIndex < species.photoURLs.length - 1) {
+            setPhotoIndex(photoIndex + 1);
+        }
+    };
+
+    const handlePrevPhoto = () => {
+        if (photoIndex > 0) {
+            setPhotoIndex(photoIndex - 1);
+        }
+    };
+
+    if (loading) return <p>Loading species info...</p>;
+    if (error || !species) return <p>{error || "Species not found"}</p>;
+
+    const leftSpeciesPage = () => {
+        return (
+            <div className="left-species-info-body">
+                <h2 className="species-page-title">{species.commonName.toUpperCase()}</h2>
+                {species.photoURLs && species.photoURLs.length > 0 && (
+                    <div>
+                        <img
+                            className="species-page-icon"
+                            src={`http://localhost:8089${species.photoURLs[photoIndex]}`}
+                            alt={species.commonName}
+                            style={{width: "100%", maxHeight: "300px", objectFit: "cover", borderRadius: "6px"}}
+                        />
+                        {species.photoURLs.length > 1 && (
+                            <p style={{color: "white", textAlign: "center", fontSize: "14px"}}>
+                                <button onClick={handlePrevPhoto} disabled={photoIndex === 0}
+                                        style={{marginRight: "10px", cursor: "pointer"}}>&lt;</button>
+                                {photoIndex + 1} of {species.photoURLs.length}
+                                <button onClick={handleNextPhoto}
+                                        disabled={photoIndex === species.photoURLs.length - 1}
+                                        style={{marginLeft: "10px", cursor: "pointer"}}>&gt;</button>
+                            </p>
+                        )}
+                    </div>
+                )}
+                <span style={{
+                    display: "inline-block",
+                    background: "#7fa96c",
+                    color: "white",
+                    fontWeight: "bold",
+                    borderRadius: "4px",
+                    padding: "2px 10px",
+                    marginBottom: "8px"
+                }}>{species.iucnStatus}</span>
+                <h2 className="species-information-title">INFORMATION</h2>
+                <div className="species-info-block">
+                    <p className="species-info-title">Common name: <span
+                        className="species-info-content">{species.commonName}</span></p>
+                    <p className="species-info-title">Scientific name: <span
+                        className="species-info-content">{species.scientificName}</span></p>
+                    <p className="species-info-title">Size: <span
+                        className="species-info-content">{species.size}</span></p>
+                    <p className="species-info-title">Voice: <span
+                        className="species-info-content">{species.voice}</span></p>
+                    <p className="species-info-title">Food: <span
+                        className="species-info-content">{species.diet}</span></p>
+                    <p className="species-info-title">Breeding: <span
+                        className="species-info-content">{species.breeding}</span></p>
+                </div>
+                <button
+                    className="previous-species-button"
+                    onClick={handlePrevSpecies}
+                    disabled={currentIndex <= 0}
+                    style={{marginTop: "10px"}}
+                >
+                    PREVIOUS SPECIES
+                </button>
             </div>
-        )
-    }
+        );
+    };
 
-    const rightSpeciesPage = () =>{
-        return(
-            <div className={"right-species-info-body"}>
-                <h2 className={"distribution-title"}>DISTRIBUTION MAP</h2>
-                <img className = {"range-map"} src={species.rangeMapURL} alt={"range-map"} />
-                <h2 className={"range-title"}>RANGE</h2>
-                <p className={"range-info-content"}>{species.rangeInfo}</p>
-                <button className={"next-species-button"}>NEXT SPECIES</button>
+    const middleSpeciesPage = () => {
+        return (
+            <div className="middle-species-info-body">
+                <div className="species-log-sighting-container">
+                    <h2 className="species-log-title">IS THIS YOUR {species.animalType?.toUpperCase()}?</h2>
+                    <button className="species-page-log-button" onClick={() => navigate("/log-sighting")}>
+                        LOG SIGHTING
+                    </button>
+                </div>
+                <div className="identifying-features-block">
+                    <p className="species-info-title">Identifying features: <span
+                        className="species-info-content">{species.identifyingFeatures}</span></p>
+                </div>
+                <div className="habitat-block">
+                    <p className="species-info-title">Habitat: <span
+                        className="species-info-content">{species.habitat}</span></p>
+                </div>
+                <div className="general-habits-info">
+                    <p className="species-info-title">General info: <span
+                        className="species-info-content">{species.generalInfo}</span></p>
+                </div>
+                <div className="similar-species-block">
+                    <p className="similar-species-title">Similar species: </p>
+                    <span className="similar-species-item">{species.similarSpecies}</span>
+                </div>
             </div>
-        )
-    }
+        );
+    };
+
+    const rightSpeciesPage = () => {
+        return (
+            <div className="right-species-info-body">
+                <h2 className="distribution-title">DISTRIBUTION MAP</h2>
+                {species.rangeMapURL && (
+                    <img
+                        className="range-map"
+                        src={`http://localhost:8089${species.rangeMapURL}`}
+                        alt="range-map"
+                        style={{width: "100%", maxHeight: "250px", objectFit: "contain", borderRadius: "6px"}}
+                    />
+                )}
+                <h2 className="range-title">RANGE:</h2>
+                <p className="range-info-content">{species.rangeDesc}</p>
+                <button
+                    className="next-species-button"
+                    onClick={handleNextSpecies}
+                    disabled={currentIndex >= speciesList.length - 1}
+                    style={{marginTop: "10px"}}
+                >
+                    NEXT SPECIES
+                </button>
+            </div>
+        );
+    };
 
     return (
-    <div className={"species-info-page"}>
-        <Navbar/>
-        <div className={"species-info-container"}>
-            {leftSpeciesPage()}
-            {middleSpeciesPage()}
-            {rightSpeciesPage()}
+        <div className="species-info-page">
+            <Navbar/>
+            <div className="species-info-container">
+                {leftSpeciesPage()}
+                {middleSpeciesPage()}
+                {rightSpeciesPage()}
+            </div>
         </div>
-    </div>
-    )
-
+    );
 }

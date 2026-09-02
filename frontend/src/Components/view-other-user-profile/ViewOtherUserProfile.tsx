@@ -24,6 +24,7 @@ export interface ViewOtherUserProfileProps {
     coverUrl: string;
     stats: ProfileStats;
     achievements: Achievement[];
+    isFriend?: boolean;
     onAddUser?: () => void;
     onDeleteProfile?: () => void;
     onViewBadge?: (achievementId: string) => void;
@@ -38,8 +39,8 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                                                      coverUrl,
                                                      stats,
                                                      achievements,
+                                                     isFriend = false,
                                                      onAddUser,
-                                                     onDeleteProfile,
                                                      onViewBadge,
                                                  }) => {
     return (
@@ -52,11 +53,12 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                     <div className="view-profile__cover-overlay" />
                     <button
                         type="button"
-                        className="view-profile__edit-btn flex-row"
+                        className={`view-profile__edit-btn flex-row ${isFriend ? "view-profile__edit-btn--disabled" : ""}`}
                         onClick={onAddUser}
+                        disabled={isFriend}
                     >
                         <Plus className={"pr-2 size-8"}/>
-                        <span className={"add-friend-btn"}>Add friend</span>
+                        <span className={"add-friend-btn"}>{isFriend ? "Friends" : "Add friend"}</span>
                     </button>
 
                     <div className="view-profile__avatar-wrap">

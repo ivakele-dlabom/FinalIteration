@@ -22,11 +22,10 @@ interface Badge {
   interface ChatRoom {
     roomId: number;
     groupName: string;
-    publicStatus: "public" | "private"; // adjust union if there are other possible values
+    publicStatus: "public" | "private";
     groupInfo: string;
     descr: string;
-    createdDate: string; // ISO date string (e.g. "2026-05-10")
-
+    createdDate: string;
   }
 
 type ResponseUser  = {
@@ -35,153 +34,159 @@ type ResponseUser  = {
     userRole: string,
     userBio: string
 }
+
 export default function ViewProfileWrapper()  {
   const [isOpen, setIsOpen] = useState(false);
   const [friends, setFriends] = useState<Friend[]>([]);
   const [badges, setBadges] = useState<Badge[]>([]);
   const [chatRooms, setChatRooms] = useState<ChatRoom[]>([]);
+  const { user, setUser } = useUser();
+  const [responseUser, setResponseUser] = useState<ResponseUser | undefined>();
+  const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!user) return;
 
-    const { user, setUser } = useUser();
-    const [responseUser, setResponseUser] = useState<ResponseUser | undefined>()
-    const navigate = useNavigate();
-    const token = localStorage.getItem("token")
-
-    if (!user) {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      toast.add({ type: "error", description: "User is unknown. Please try to login again." });
+      navigate("/login");
       return;
     }
 
-    if (token == null) {
-        console.log("not logged in")
-        toast.add({type: "Error", description: "User is unknown. Please try to login again."})
-        navigate("/login");
-        return ;
-    }
-
     const fetchUser = async () => {
-      // Get the token from the storage
       const response = await fetch(`http://localhost:8089/api/users/${user.email}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
-      })
-
+      });
+      if (!response.ok) throw new Error("Failed to fetch user profile");
       const data: ResponseUser = await response.json();
       setResponseUser(data);
-    }
+    };
 
     const fetchFriends = async () => {
-        const response = await fetch(`http://localhost:8089/api/friends/${encodeURIComponent(user.email)}`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
-            },
-        });
-        const data: Friend[] = await response.json();
-        setFriends(data);
-    }
+      const response = await fetch(`http://localhost:8089/api/friends/${encodeURIComponent(user.email)}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) throw new Error("Failed to fetch friends");
+      const data: Friend[] = await response.json();
+      setFriends(data);
+    };
 
     const fetchBadges = async () => {
-        const response = await fetch(`http://localhost:8089/api/badges-earned/${encodeURIComponent(user.email)}`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
-            },
-        });
-        const data: Badge[] = await response.json();
-        setBadges(data);
-    }
+      const response = await fetch(`http://localhost:8089/api/badges-earned/${encodeURIComponent(user.email)}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) throw new Error("Failed to fetch badges");
+      const data: Badge[] = await response.json();
+      setBadges(data);
+    };
 
     const fetchChatRooms = async () => {
-        const response = await fetch(`http://localhost:8089/api/chat-group/${encodeURIComponent(user.email)}`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
-            },
+      const response = await fetch(`http://localhost:8089/api/chat-group/${encodeURIComponent(user.email)}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) throw new Error("Failed to fetch chat rooms");
+      const data: ChatRoom[] = await response.json();
+      setChatRooms(data);
+    };
+
+
+    const loadAll = async () => {
+      try {
+        await Promise.all([fetchUser(), fetchFriends(), fetchBadges(), fetchChatRooms()]);
+      } catch (err: any) {
+        console.error(err);
+        toast.add({
+          type: "error",
+          description: err.message || "Failed to load profile data.",
+          priority: "high",
         });
-        const data: ChatRoom[] = await response.json();
-        setChatRooms(data);
+      }
+    };
+
+    loadAll();
+  }, [user]);
+
+  const onEditProfile = () => {
+    navigate("/edit-profile");
+  };
+
+  const onDeleteProfile = () => {
+    setIsOpen(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!user) return;
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch(`http://localhost:8089/api/users/${encodeURIComponent(user.email)}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        setUser(null);
+        localStorage.removeItem('token');
+        setIsOpen(false);
+        toast.add({ type: "success", description: "Account successfully deleted" });
+        navigate("/login");
+      } else {
+        toast.add({
+          type: "error",
+          description: "Account not deleted",
+        });
+      }
+    } catch (error) {
+      toast.add({
+        type: "error",
+        description: "Account not deleted",
+      });
     }
+  };
 
+  if (!user) {
+    return null;
+  }
 
-    useEffect(() => {
+  const stats: ProfileStats = {
+    friends: friends.length,
+    badges: badges.length,
+    chatRooms: chatRooms.length
+  };
 
-        try {
-            fetchUser();
-            fetchFriends();
-            fetchBadges();
-            fetchChatRooms();
-        } catch (err) {
-
-          // Did not fetch the user, navigate to login
-          toast.add({
-            type: "error",
-            description: "User not found. Please log in again.",
-          })
-          // Resetting the user state and navigating to login
-          setUser(null);
-          navigate("/login");
+  return (
+    <section className={"bg-[#6d9370] h-screen"}>
+      <ViewProfile stats={stats} avatarUrl={AvatarImage} bio={responseUser ? responseUser.userBio : ""} name={user.username ?? "Unknown"} coverUrl={Cover} achievements={[
+        {
+          id: "first",
+          title: "something",
+          category: "category",
         }
-    }, [fetchUser])
-
-    const onEditProfile = () => {
-        navigate("/edit-profile");
-    }
-
-    const onDeleteProfile = () => {
-        setIsOpen(true);
-    }
-
-    const handleDeleteConfirm = async () => {
-        if (!user) return;
-        try {
-            const token = localStorage.getItem('token');
-            const response = await fetch(`http://localhost:8089/api/users/${encodeURIComponent(user.email)}`, {
-                method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
-            });
-
-            if (response.ok) {
-                setUser(null);
-                localStorage.removeItem('token');
-                setIsOpen(false);
-                toast.add({type: "Success", description: "Account successfully deleted"})
-                navigate("/login");
-            } else {
-                console.error("Failed to delete profile");
-            }
-        } catch (error) {
-            console.error("Error deleting profile:", error);
-        }
-    }
-
-    const stats: ProfileStats = {
-        friends: friends.length,
-        badges: badges.length,
-        chatRooms: chatRooms.length
-    }
-    return (
-        <section className={"bg-[#6d9370] h-screen"}>
-            <ViewProfile stats={stats} avatarUrl={AvatarImage} bio={ responseUser? responseUser.userBio: ""} name={user?.username ?? "Unknown"} coverUrl={Cover} achievements={[
-                {
-                    id: "first",
-                    title: "something",
-                    category: "category",
-                }
-            ]} email={user?.email ?? "N/A"} role={user?.userRole ?? "USER"} onEditProfile={onEditProfile} onDeleteProfile={onDeleteProfile}
-            />
-            <DeleteProfileModal
-                isOpen={isOpen}
-                onCancel={() => setIsOpen(false)}
-                onConfirm={handleDeleteConfirm}
-            />
-        </section>
-    )
+      ]} email={user.email ?? "N/A"} role={user.userRole ?? "USER"} onEditProfile={onEditProfile} onDeleteProfile={onDeleteProfile}
+      />
+      <DeleteProfileModal
+        isOpen={isOpen}
+        onCancel={() => setIsOpen(false)}
+        onConfirm={handleDeleteConfirm}
+      />
+    </section>
+  );
 }

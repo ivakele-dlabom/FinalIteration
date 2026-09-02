@@ -1,63 +1,185 @@
 import Navbar from "../navBar/NavBar.tsx";
-import SpeciesBlock from "./SpeciesBlock.tsx";
-import SightingsList from "./SightingsList.tsx";
-import DeleteSightingModal from "../delete-sighting/DeleteSightingModal.tsx"
-import "./ViewSightingPage.css"
-import {useState} from "react";
+import DeleteSightingModal from "../delete-sighting/DeleteSightingModal.tsx";
+import "./ViewSightingPage.css";
+import {useEffect, useState} from "react";
+import {useNavigate, useParams} from "react-router-dom";
+import {Trash2} from "lucide-react";
+import type {SightingsSummary} from "@/Components/view-sighting/SightingType.ts";
 
+export default function ViewSightingPage() {
+    const {speciesId} = useParams<{ speciesId: string }>();
+    const navigate = useNavigate();
 
-type SightingEntry = {
-    species: string;
-    location: string;
-    date: string;
-    entryNum: number;
-}
+    const [sightings, setSightings] = useState<SightingsSummary[]>([]);
+    const [speciesName, setSpeciesName] = useState("");
+    const [speciesPhotoURL, setSpeciesPhotoURL] = useState<string | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-//const testList =[
-//    {location: "South Campus", date: "14 April 2026" },
-//    {location: "South Campus", date: "14 April 2026"},
-//    {location: "South Campus", date: "16 April 2026"},
-//    {location: "North Campus", date: "2 May 2026"},
-//    {location: "South Campus", date: "25 May 2026"},
-//]
+    // Delete modal state
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedSighting, setSelectedSighting] = useState<SightingsSummary | null>(null);
 
-export default function ViewSightingPage()
-{ //Delete confirmation modal logic
-    const[isModalOpen, setIsModalOpen] = useState<boolean>(false);
+    useEffect(() => {
+        async function fetchSightings() {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await fetch(`http://localhost:8089/api/life-list/species/${speciesId}`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
 
-    const handleShowModal = () => {
+                if (!response.ok) {
+                    setError("Could not load sightings.");
+                    return;
+                }
+
+                const data = await response.json();
+                // Map backend SightingDetailRequest fields to our frontend type
+                const mapped: SightingsSummary[] = data.map((item: any) => ({
+                    sightingId: item.sightingId,
+                    location: item.location,
+                    sightingDate: item.sightingDate,
+                    pictureURL: item.imageURL || null,
+                }));
+                setSightings(mapped);
+            } catch (err) {
+                setError("Could not connect to the server.");
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        async function fetchSpeciesInfo() {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await fetch(`http://localhost:8089/api/species/${speciesId}`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    setSpeciesName(data.commonName || "");
+                    // Use first photo if available
+                    if (data.photoURLs && data.photoURLs.length > 0) {
+                        setSpeciesPhotoURL(`http://localhost:8089${data.photoURLs[0]}`);
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        fetchSightings();
+        fetchSpeciesInfo();
+    }, [speciesId]);
+
+    const handleEditOpen = (sightingId: number) => {
+        navigate(`/update-sighting/${sightingId}`);
+    };
+
+    const handleShowModal = (sighting: SightingsSummary) => {
+        setSelectedSighting(sighting);
         setIsModalOpen(true);
-    }
+    };
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
-    }
+        setSelectedSighting(null);
+    };
 
-    //Todo navigate to edit sighting page
-    const handleEditOpen = () =>{
+    const handleDeleteSighting = async () => {
+        if (!selectedSighting) return;
+        try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(`http://localhost:8089/api/sighting/${selectedSighting.sightingId}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                }
+            });
 
-    }
+            if (response.ok) {
+                setSightings(prev => prev.filter(s => s.sightingId !== selectedSighting.sightingId));
+            }
+        } catch (err) {
+            console.error(err);
+        } finally {
+            handleCloseModal();
+        }
+    };
 
-    //todo wire up to delete logic
-    const handleDeleteSighting = () =>{
+    if (loading) return <p>Loading sightings...</p>;
+    if (error) return <p>{error}</p>;
 
-    }
+    return (
+        <div className="sightings-page">
+            {isModalOpen && selectedSighting && (
+                <DeleteSightingModal
+                    sightingEntry={{
+                        species: speciesName,
+                        location: selectedSighting.location,
+                        date: selectedSighting.sightingDate,
+                        entryNum: sightings.indexOf(selectedSighting) + 1
+                    }}
+                    onClose={handleCloseModal}
+                    onConfirm={handleDeleteSighting}
+                />
+            )}
+            <Navbar/>
+            <div className="sightings-container">
+                {/* Species block on the left */}
+                <div className="species-block">
+                    <h2 className="species-title">{speciesName.toUpperCase()}</h2>
+                    {speciesPhotoURL && (
+                        <img className="sp-img" src={speciesPhotoURL} alt={speciesName}/>
+                    )}
+                    <div className="view-info">
+                        <h2 className="info-page-title">VIEW INFO PAGE FOR {speciesName.toUpperCase()}</h2>
+                        <button className="view-button" onClick={() => navigate(`/species-info/${speciesId}`)}>
+                            SPECIES INFO PAGE
+                        </button>
+                    </div>
+                </div>
 
-    const sightingTest: SightingEntry ={
-        species: "MartialEagle",
-        location: "South Campus",
-        date: "14 April 2026",
-        entryNum: 1
-    }
-
-   return(
-       <div className={"sightings-page"}>
-           {isModalOpen && <DeleteSightingModal sightingEntry = {sightingTest} onClose = {handleCloseModal} onConfirm={handleDeleteSighting} />}
-           <Navbar />
-          <div className={"sightings-container"}>
-           {SpeciesBlock(sightingTest.species)}
-           {SightingsList(handleCloseModal,handleDeleteSighting,handleEditOpen,handleShowModal)}
-          </div>
-       </div>
-   )
+                {/* Sightings list on the right */}
+                <div className="sightings-list">
+                    <h2 className="sightings-title">RECORDED SIGHTINGS</h2>
+                    {sightings.length === 0 ? (
+                        <p style={{color: "white"}}>No sightings recorded for this species yet.</p>
+                    ) : (
+                        sightings.map((sighting, index) => (
+                            <div key={sighting.sightingId}>
+                                <p className="sighting-location">{index + 1}. {sighting.location}</p>
+                                <div className="sighting-bottom">
+                                    <p className="sighting-date">{sighting.sightingDate}</p>
+                                    <div className="buttons">
+                                        {sighting.pictureURL && (
+                                            <button className="sighting-edit-button">YOUR PICTURE</button>
+                                        )}
+                                        <button
+                                            className="sighting-edit-button"
+                                            onClick={() => handleEditOpen(sighting.sightingId)}>
+                                            EDIT
+                                        </button>
+                                        <button
+                                            className="sighting-delete-button"
+                                            onClick={() => handleShowModal(sighting)}>
+                                            <Trash2 className="sighting-delete-symbol"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
+            </div>
+        </div>
+    );
 }

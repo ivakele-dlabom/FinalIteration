@@ -74,4 +74,12 @@ public class FriendController {
                 .toList();
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/status")
+    public ResponseEntity<Map<String, Boolean>> getFriendshipStatus(
+            @RequestParam String email1,
+            @RequestParam String email2) {
+        boolean areFriends = friendService.areFriends(email1, email2);
+        return ResponseEntity.ok(Map.of("areFriends", areFriends));
+    }
 }

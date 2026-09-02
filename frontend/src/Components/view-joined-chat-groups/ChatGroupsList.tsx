@@ -3,13 +3,13 @@ import "./ViewJoinedChatGroups.css";
 export interface ChatRoom {
     id: string;
     name: string;
-    lastMessageSender: string;
-    lastMessage: string;
     time: string;
     unreadCount?: number;
     avatarUrl?: string;
     avatarColor?: string;
+    chatAdmin: string;
 }
+
 
 export interface ChatGroupsListProps {
     title?: string;
@@ -25,7 +25,7 @@ const ChatGroupsList: React.FC<ChatGroupsListProps> = ({
                                                          onSelectRoom,
                                                      }) => {
     return (
-        <div className="chat-rooms flex-1">
+        <div className="chat-rooms w-[40%]">
             <div className="chat-rooms__header">
                 <h2 className="chat-rooms__title">{title}</h2>
             </div>
@@ -51,9 +51,7 @@ const ChatGroupsList: React.FC<ChatGroupsListProps> = ({
 
                         <div className="chat-rooms__info">
                             <span className="chat-rooms__name">{room.name}</span>
-                            <span className="chat-rooms__preview">
-                {room.lastMessageSender}: {room.lastMessage}
-              </span>
+
                         </div>
 
                         <div className="chat-rooms__meta">

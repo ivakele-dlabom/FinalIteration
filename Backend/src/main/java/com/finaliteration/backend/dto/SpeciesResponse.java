@@ -14,8 +14,8 @@ import java.util.List;
 @Builder
 public class SpeciesResponse {
     private Integer animalId;
-    private String scientificName;
     private String commonName;
+    private String scientificName;
     private String iucnStatus;
     private String animalType;
     private String generalInfo;

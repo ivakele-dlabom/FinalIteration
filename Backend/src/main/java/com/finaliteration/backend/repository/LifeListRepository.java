@@ -9,6 +9,8 @@ import java.util.List;
 
 public interface LifeListRepository extends JpaRepository<LifeList,Integer> {
 
-    @EntityGraph(attributePaths = "user")
-    List<LifeList> findByUserID(User userID);
+    @EntityGraph(attributePaths = "userID")
+    LifeList findByUserID(User userID);
+
+
 }

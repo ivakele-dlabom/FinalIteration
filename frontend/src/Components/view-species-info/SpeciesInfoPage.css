@@ -1,4 +1,4 @@
-{/*Species info page container*/}
+/*Species info page container*/
 .species-info-page{
     background-color: #628553;
     width: 100%;
@@ -13,7 +13,7 @@
     flex-direction: row;
 }
 
-{/*Left species info page*/}
+/*Left species info page*/
 .left-species-info-body{
 padding-left: 5px;
 padding-right: 10px;
@@ -69,7 +69,7 @@ min-width: 350px;
     height: 35px;
 }
 
-{/*Middle species info page*/}
+/*Middle species info page*/
 .middle-species-info-body{
     height:200px;
     min-width: 250px;
@@ -162,7 +162,7 @@ min-width: 350px;
     height: 35px;
 }
 
-{/*Right Species Info Page*/}
+/*Right Species Info Page*/
 .right-species-info-body{
     align-items: center;
     padding-right: 5px;

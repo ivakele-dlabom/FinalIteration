@@ -4,15 +4,12 @@
   margin: 0 auto;
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: black;
-  padding-right: 10px;
-  padding-left: 10px;
-  padding-top: 10px;
+
 
 }
 
 .event-cover {
   width: 100%;
-  border-radius: 16px;
   overflow: hidden;
   aspect-ratio: 2.8 / 1;
 }
@@ -180,4 +177,33 @@
 .event-leave-btn:focus-visible {
   outline: 2px solid #ff1a1a;
   outline-offset: 2px;
+}
+
+.event-join-btn {
+  display: block;
+  width: 100%;
+  background: #2f855a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.event-join-btn:hover {
+  background: #276749;
+}
+
+.event-join-btn:focus-visible {
+  outline: 2px solid #2f855a;
+  outline-offset: 2px;
+}
+
+.event-leave-btn:disabled,
+.event-join-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

@@ -1,6 +1,6 @@
 USE MadibazWild;
 
-CREATE table SystemUser 
+CREATE table SystemUser
 (userID Int auto_increment primary key,
 username VARCHAR (50) NOT NULL,
 userPassword VARCHAR (50) NOT NULL,
@@ -15,29 +15,39 @@ anName VARCHAR (50) NOT NULL,
 anDescription VARCHAR (1000) NOT NULL);
 
 Create table Species
-(speciesID Int auto_increment primary key,
- animalID int NOT NULL,
- scientificName VARCHAR (50) NOT NULL,
- commonName VARCHAR (50) NOT NULL,
- spDescription VARCHAR (1000) NOT NULL,
- IUCNStatus VARCHAR (50) NOT NULL,
- rangeMap longblob NOT NULL,
- animalType VARCHAR (50) NOT NULL,
- foreign key (animalID) References AnimalGroup(animalID)
- );
- 
+(
+  speciesID Int auto_increment primary key,
+  animalID int NOT NULL,
+  scientificName VARCHAR(50) NOT NULL,
+  commonName VARCHAR(50) NOT NULL,
+  IUCNStatus VARCHAR(50) NOT NULL,
+  rangeMap longblob,
+  animalType VARCHAR(50) NOT NULL,
+  generalInfo VARCHAR(1000) NOT NULL,
+  size VARCHAR(500) NOT NULL,
+  voice VARCHAR(500) NOT NULL,
+  diet VARCHAR(1000) NOT NULL,
+  habitat VARCHAR(1000) NOT NULL,
+  generalHabits VARCHAR(3000) NOT NULL,
+  identifyingFeatures VARCHAR(2000) NOT NULL,
+  breeding VARCHAR(2000) NOT NULL,
+  similarSpecies VARCHAR(200) NOT NULL,
+  rangeDesc VARCHAR(3000) NOT NULL,
+  foreign key (animalID) References AnimalGroup(animalID)
+);
+
  Create table SpeciesPhoto
  (photoID Int auto_increment primary key,
   speciesID Int NOT NULL,
   picture longblob,
   Foreign key (speciesID) References Species(speciesID)
  );
- 
+
  Create table LifeList
  (listID Int auto_increment primary key,
   userID int NOT NULL,
  foreign key (userID) references SystemUser(userID));
- 
+
  CREATE table AnimalFact
 (factID INT auto_increment primary key,
 factDescription VarChar(1000) NOT NULL,
@@ -81,7 +91,7 @@ CREATE TABLE GroupMembership (
 
 CREATE TABLE Activity
 (activityID INT auto_increment primary key,
-roomID INT NOT NULL,
+roomID INT ,
 title VARCHAR (50) NOT NULL,
 aDescription VARCHAR (1000),
 location VARCHAR (100) NOT NULL,
@@ -94,13 +104,20 @@ foreign key (roomID) References ChatGroup(roomID)
 CREATE TABLE Notification
 (notificationID INT auto_increment primary key,
  senderUserID int NOT NULL,
+ recipientUserID int NOT NULL,
+ roomID INT NOT NULL,
  nDescription VarChar (1000) NOT NULL,
  timeToSend time NOT NULL,
  dateToSend date NOT NULL,
  nType VARCHAR(50) NOT NULL,
- Foreign Key (senderUserID) references SystemUser(userID)
+ Foreign Key (senderUserID) references SystemUser(userID),
+ Foreign Key (recipientUserID) references SystemUser(userID),
+ Foreign Key (roomID) references ChatGroup(roomID)
  );
- 
+
+
+
+
  create table FriendList
 (user1ID int NOT NULL,
 user2ID int NOT NULL,
@@ -136,7 +153,9 @@ FOREIGN KEY (questionID) REFERENCES Question(questionID)
 CREATE TABLE Badge(
 badgeID INT auto_increment primary key,
 badgeName VARCHAR(50) NOT NULL,
-badgeDescription VARCHAR (100) NOT NULL
+badgeDescription VARCHAR(100) NOT NULL,
+badgeImg longblob,
+badgeImgType VARCHAR(50)
 );
 
 CREATE TABLE BadgeEarned(
@@ -151,6 +170,8 @@ foreign key (userID) references SystemUser(userID)
 create table IdentificationGoal
 (identificationID INT auto_increment primary key,
 goalNum int NOT NULL,
+goalName varchar(100) NOT NULL,
+goalDescription varchar(1000),
 userID int,
 animalID int,
 foreign key (userID) references SystemUser(userId),
@@ -161,7 +182,12 @@ Create table Quiz
 (quizID Int,
  typeID Int,
  Primary Key (quizID, typeID),
- difficulty VARCHAR(6) NOT NULL);
+ title VARCHAR(200) NOT NULL,
+ description VARCHAR(1000),
+ numberOfQuestions Int,
+ openingDate datetime NOT NULL DEFAULT '2026-01-01 00:00:00',
+ closingDate datetime NOT NULL DEFAULT '2026-01-01 00:00:00',
+ createdBy Int NOT NULL DEFAULT 1);
 
 Create table ChallengeQuiz
 (quizID INT NOT NULL,
@@ -173,7 +199,8 @@ FOREIGN KEY (quizID) REFERENCES Quiz(quizID)
 Create table CasualQuiz(
 quizID INT PRIMARY KEY NOT NULL,
 averageResult INT NOT NULL,
-FOREIGN KEY (quizID) REFERENCES Quiz(quizID)
+typeID INT,
+FOREIGN KEY (quizID) REFERENCES Quiz(quizID),
 );
 
 Create Table UserNotification
@@ -182,12 +209,15 @@ notificationID int NOT NULL,
 Foreign key (userID) References SystemUser(userID),
 Foreign key (notificationID) References Notification(notificationID)
  );
- 
+
 Create table QuizQuestion 
 (quizID INT,
 questionID INT,
-Primary Key(quizID, questionID),
-FOREIGN KEY (questionID) REFERENCES Question(questionID)
+typeID INT,
+quizQuestionID INT auto_increment,
+Primary Key(quizQuestionID),
+FOREIGN KEY (quizID) REFERENCES Quiz(quizID),
+FOREIGN KEY (questionID) REFERENCES Question(questionID),
 );
 
 create table Message

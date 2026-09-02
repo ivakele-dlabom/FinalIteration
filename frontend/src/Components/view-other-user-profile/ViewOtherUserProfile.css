@@ -58,9 +58,20 @@
     transition: background 0.2s ease, transform 0.15s ease;
 }
 
-.view-profile__edit-btn:hover {
+.view-profile__edit-btn:hover:not(.view-profile__edit-btn--disabled) {
     background: rgba(109, 147, 112, 0.75);
     transform: translateY(-1px);
+}
+
+.view-profile__edit-btn--disabled {
+    background: rgba(120, 120, 120, 0.55);
+    color: rgba(244, 247, 242, 0.6);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.view-profile__edit-btn--disabled:hover {
+    transform: none;
 }
 
 .view-profile__avatar-wrap {

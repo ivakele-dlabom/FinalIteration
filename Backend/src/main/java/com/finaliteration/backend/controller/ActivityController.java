@@ -36,6 +36,11 @@ public class ActivityController {
         return ResponseEntity.ok(activityService.getActivityById(activityId));
     }
 
+    @GetMapping("/{activityId}/members")
+    public ResponseEntity<List<java.util.Map<String, Object>>> getActivityMembers(@PathVariable Integer activityId) {
+        return ResponseEntity.ok(activityService.getActivityMembers(activityId));
+    }
+
     @PostMapping
     public ResponseEntity<ActivityResponse> createActivity(@RequestBody ActivityRequest request,
                                                            @AuthenticationPrincipal User currentUser) {

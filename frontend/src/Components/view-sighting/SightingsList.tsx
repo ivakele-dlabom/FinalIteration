@@ -10,8 +10,6 @@ type Sighting = {
 
 
 export default function SightingsList(
-                                      handleCloseModal,
-                                      handleDeleteSighting,
                                       handleEditOpen,
                                       handleShowModal) {
 

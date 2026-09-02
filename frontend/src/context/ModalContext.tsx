@@ -11,6 +11,19 @@ export interface ModalContextType {
   setFriendRequest: (value: boolean) => void
   deleteProfile: boolean,
   setDeleteProfile: (value: boolean) => void
+  manageChatGroup: boolean,
+  setManageChatGroup: (value: boolean) => void,
+
+  groupChatInviteData: {
+    roomId: string,
+    userId: string,
+  },
+  setGroupChatInviteData: (value: {
+    roomId: string,
+    userId: string,
+  }) => void,
+  inviteFriends: boolean,
+  setInviteFriends: (value: boolean) => void,
 }
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
@@ -21,6 +34,14 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const [joinChatGroupId, setJoinChatGroupId] = useState("");
   const [friendRequest, setFriendRequest] = useState(false);
   const [deleteProfile, setDeleteProfile] = useState(false);
+  const [manageChatGroup, setManageChatGroup] = useState(false);
+  const [inviteFriends, setInviteFriends] = useState(false);
+  const [groupChatInviteData, setGroupChatInviteData] = useState<{
+    roomId: string,
+    userId: string,
+  }>({
+    roomId: "", userId: "",
+  });
 
   const value: ModalContextType = {
     sendGroupInvite,
@@ -33,6 +54,12 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
     setFriendRequest,
     deleteProfile,
     setDeleteProfile,
+    manageChatGroup,
+    setManageChatGroup,
+    groupChatInviteData,
+    setGroupChatInviteData,
+    inviteFriends,
+    setInviteFriends
   };
 
   return (

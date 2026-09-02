@@ -7,10 +7,9 @@
   --btn-bg: #8fae7d;
 
   width: 100%;
-  max-width: 640px;
+  max-width: 840px;
   padding: 24px;
   background: var(--bg-green);
-  border-radius: 16px;
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 

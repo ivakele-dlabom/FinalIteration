@@ -133,6 +133,15 @@ public class SpeciesService {
         return species.getRangeMap();
     }
 
+    @Transactional(readOnly = true)
+    public byte[] getFirstPhoto(Integer speciesId) {
+        var photos = speciesPhotoService.getPhotosBySpeciesId(speciesId);
+        if (photos.isEmpty()) {
+            return null;
+        }
+        return speciesPhotoService.getPhotoImage(photos.get(0).getPhotoId());
+    }
+
     private Species getSpeciesEntityById(Integer speciesID) {
         return speciesRepository.findBySpeciesId(speciesID)
                 .orElseThrow(() -> new ResourceNotFoundException("Species not found with id " + speciesID));

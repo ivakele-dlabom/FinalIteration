@@ -13,14 +13,18 @@ const tempList = [
 export default function Navbar() {
   const navigate = useNavigate();
 
+  const handleMessagesClick = () => {
+      navigate("/chats");
+  }
+
   return (
       <div className={"flex-row gap-2"}>
         <nav className="w-full bg-green-100/80 px-6 sm:px-10 py-4">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
             {/* Logo */}
-            <span className="font-serif text-2xl sm:text-3xl text-neutral-800 shrink-0">
-          MadibazWild
-        </span>
+            <button onClick={() => navigate("/home")} className="hover:cursor-pointer font-serif text-2xl sm:text-3xl text-neutral-800 shrink-0">
+              MadibazWild
+            </button>
 
             {/* Search */}
               <SearchBar suggestions={tempList} />
@@ -31,7 +35,7 @@ export default function Navbar() {
               {/*
           TODO: Add the view message page logic
           */}
-              <button aria-label="Messages" className="hover:text-neutral-950">
+              <button onClick={handleMessagesClick} aria-label="Messages" className="hover:cursor-pointer hover:text-neutral-950">
                 <MessageSquareText className="h-6 w-6" fill="currentColor" />
               </button>
               {/*

@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +28,7 @@ public class SightingController {
         return ResponseEntity.ok(sightings);
     }
 
-    @GetMapping("/{listId}")
+    @GetMapping("/by-list/{listId}")
     public ResponseEntity<List<SightingResponse>> getSightingsByListID(@PathVariable Integer listId) {
         if(listId == null)
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
@@ -58,15 +59,15 @@ public class SightingController {
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<SightingResponse> createSighting(@ModelAttribute SightingRequest sightingRequest, @AuthenticationPrincipal User curUser) throws IOException {
+    public ResponseEntity<SightingResponse> createSighting(@ModelAttribute SightingRequest sightingRequest,  @AuthenticationPrincipal User currentUser) throws IOException {
 
-        SightingResponse response = sightingService.createSighting(sightingRequest, curUser);
+        SightingResponse response = sightingService.createSighting(sightingRequest, currentUser);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @DeleteMapping("/{speciesId}")
-    public ResponseEntity<Void> deleteSighting(@PathVariable Integer speciesId) {
-        sightingService.deleteSighting(speciesId);
+    @DeleteMapping("/{sightingId}")
+    public ResponseEntity<Void> deleteSighting(@PathVariable Integer sightingId) {
+        sightingService.deleteSighting(sightingId);
         return ResponseEntity.noContent().build();
     }
 

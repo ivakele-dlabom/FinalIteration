@@ -1,4 +1,4 @@
-{/*Sightings page*/}
+/*Sightings page*/
 .sightings-page{
     background-color: #628553;
     height: 740px;
@@ -10,7 +10,7 @@
     margin-top: 15px;
 }
 
-{/*Species block*/}
+/*Species block*/
 .species-block{
     display: flex;
     flex-direction: column;
@@ -62,7 +62,7 @@
     margin-bottom: 3px;
 }
 
-{/*Sightings list*/}
+/*Sightings list*/
 .sightings-list{
     display: flex;
     flex-direction: column;

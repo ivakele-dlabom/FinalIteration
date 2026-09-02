@@ -13,7 +13,7 @@ interface DeleteSightingProps {
     sightingEntry: Sighting;
 }
 
-export default function deleteSightingModal({sightingEntry, onClose, onConfirm}: DeleteSightingProps) {
+export default function DeleteSightingModal({sightingEntry, onClose, onConfirm}: DeleteSightingProps) {
     const speciesEntry =
         <div className={"modal-species-entry"}>
          <h2 className={"modal-entry-title"}>{sightingEntry.species}</h2>

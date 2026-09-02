@@ -1,46 +1,71 @@
 //List of all observations for a given user
-import React, {useEffect,useState} from "react";
-import {Link, useParams} from "react-router-dom";
-import type {SightingSummaryEntry} from "@/Components/life-list/LifeListTypes.ts";
+import React, {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
 
-const LifeListPage: React.FC = () => {
-    const { userId } = useParams<{ userId: string }>(); // Get userId from URL
+export interface SightingSummaryEntry{
+    speciesId: number;
+    commonName: string;
+    observationCount: number;
+}
+
+const LifeListContent: React.FC = () => {
+    const navigate = useNavigate();
     const [speciesList, setSpeciesList] = useState<SightingSummaryEntry[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState("");
 
     useEffect(() => {
-        fetch(`http://localhost:8080/api/life-list/${userId}`)
-            .then(response => response.json())
-            .then(data => {
+        const fetchLifeListContent = async () => {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await fetch(`http://localhost:8089/api/life-list/getSummary`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
+
+                if (!response.ok) {
+                    setLoadError("Could not load your life list.");
+                    return;
+                }
+
+                const data: SightingSummaryEntry[] = await response.json();
                 setSpeciesList(data);
+            } catch (err) {
+                setLoadError("Could not connect to the server.");
+                console.error(err);
+            } finally {
                 setLoading(false);
-            });
-    }, [userId]);
+            }
+        };
+        fetchLifeListContent();
+    }, []);
 
     if (loading) return <p>Loading your life list...</p>;
+    if (loadError) return <p>{loadError}</p>;
 
     return (
-        <div>
-            <h1>My Life List</h1>
+        <div className="list_content">
+            <h2 className="list_title">YOUR LIFE LIST</h2>
 
             {speciesList.length === 0 ? (
-                <p>You haven't logged any sightings yet. Log some sightings to view here!</p>
+                <p style={{color: "white"}}>You haven't logged any sightings yet. Log some sightings to view here!</p>
             ) : (
-                <ul>
-                    {speciesList.map(species => (
-                        <li key={species.speciesId} style={{ marginBottom: '10px', display: 'flex', justifyContent: 'space-between', width: '300px' }}>
-                            <span><strong>{species.commonName}</strong> ({species.observationCount} observations)</span>
-                            <Link to={`/life-list/${userId}/species/${species.speciesId}`}>
-                                <button>View</button>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+                speciesList.map((species, index) => (
+                    <div key={species.speciesId} className="bottom-container">
+                        <div>
+                            <p className="entry_name">{index + 1}. {species.commonName}</p>
+                            <p className="entry_count">{species.observationCount} observation{species.observationCount !== 1 ? "s" : ""}</p>
+                        </div>
+                        <button className="view_button" onClick={() => navigate(`/view-sighting/${species.speciesId}`)}>
+                            VIEW
+                        </button>
+                    </div>
+                ))
             )}
         </div>
     );
 };
 
-export default LifeListPage;
-
-
+export default LifeListContent;

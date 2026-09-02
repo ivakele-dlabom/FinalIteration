@@ -74,6 +74,19 @@ public class FriendService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return friendListRepository.findByUser1IdOrUser2Id(user.getUserId(), user.getUserId());
     }
+
+    public boolean areFriends(String email1, String email2) {
+        User user1 = userRepository.findByEmail(email1)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email1));
+        User user2 = userRepository.findByEmail(email2)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email2));
+
+        Integer id1 = user1.getUserId();
+        Integer id2 = user2.getUserId();
+
+        return friendListRepository.findByUser1IdOrUser2Id(id1, id1).stream()
+                .anyMatch(f -> f.getUser1Id().equals(id2) || f.getUser2Id().equals(id2));
+    }
     public List<User> getFriendUsers(String email) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));

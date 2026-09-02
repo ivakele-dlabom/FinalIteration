@@ -53,6 +53,17 @@ public class SpeciesController {
                 .body(rangeMap);
     }
 
+    @GetMapping("/{speciesId}/photos/first")
+    public ResponseEntity<byte[]> getFirstSpeciesPhoto(@PathVariable Integer speciesId) {
+        byte[] photo = speciesService.getFirstPhoto(speciesId);
+        if (photo == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_PNG)
+                .body(photo);
+    }
+
     @GetMapping("/search-list")
     public ResponseEntity<List<SpeciesSearchResponse>> getSpeciesSearchList()
     {List<SpeciesSearchResponse> response = speciesService.getAllSpeciesSearchNames();

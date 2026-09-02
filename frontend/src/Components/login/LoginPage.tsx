@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { z } from "zod";
 import "./LoginPage.css";
 import {useNavigate} from "react-router-dom";
 import {useUser} from "../../context/UserContext.tsx";
+import {toast} from "@/Components/ui/toast.tsx";
 
 export interface LoginResponseData {
   userId:number,
@@ -24,6 +26,13 @@ export interface LoginPageProps {
   onSignUpClick?: () => void;
 }
 
+const loginSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
+type FieldErrors = Partial<Record<"email" | "password", string>>;
+
 const LoginPage: React.FC<LoginPageProps> = ({
   backgroundUrl,
   onForgotPassword,
@@ -34,14 +43,41 @@ const LoginPage: React.FC<LoginPageProps> = ({
     password: "",
     rememberMe: false,
   });
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const {user, setUser} = useUser();
 
+  // Clear a field's error as soon as the user focuses it to correct it
+  const handleFocus = (field: keyof FieldErrors) => () => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const result = loginSchema.safeParse(formData);
+    if (!result.success) {
+      const fieldErrors: FieldErrors = {};
+      for (const issue of result.error.issues) {
+        const field = issue.path[0] as keyof FieldErrors;
+        if (field && !fieldErrors[field]) {
+          fieldErrors[field] = issue.message;
+        }
+      }
+      setErrors(fieldErrors);
+      return;
+    }
+
+    setErrors({});
+
     try {
-      const  response = await fetch('http://localhost:8089/api/auth/login', {
+      const  response = await fetch('http://localhost:8089/api/auth/login',{
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -52,6 +88,10 @@ const LoginPage: React.FC<LoginPageProps> = ({
         }),
       });
 
+      if (!response.ok) {
+        toast.add({ title: "Error", description: "Invalid email or password.", type: "error" });
+        return;
+      }
 
       // sign in successful
       const data: LoginResponseData = await response.json();
@@ -76,6 +116,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
 
     } catch (error) {
       console.error('Error:', error);
+      toast.add({ title: "Error", description: "Could not log in. Please try again.", type: "error" });
     }
   };
 
@@ -101,45 +142,55 @@ const LoginPage: React.FC<LoginPageProps> = ({
           </p>
         </div>
 
-        <form className="madibaz-login__form" onSubmit={handleSubmit}>
-          <div className="madibaz-login__field">
-            <Mail size={18} className="madibaz-login__field-icon" />
-            <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="E-mail"
-              className="madibaz-login__input"
-              value={formData.email}
-              onChange={(e) =>
-                setFormData((prev) => ({ ...prev, email: e.target.value }))
-              }
-              required
-            />
+        <form className="madibaz-login__form" onSubmit={handleSubmit} noValidate>
+          <div className="madibaz-login__field-group">
+            <div className="madibaz-login__field">
+              <Mail size={18} className="madibaz-login__field-icon" />
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="E-mail"
+                className="madibaz-login__input"
+                value={formData.email}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, email: e.target.value }))
+                }
+                onFocus={handleFocus("email")}
+              />
+            </div>
+            {errors.email && (
+              <span className="madibaz-login__error">{errors.email}</span>
+            )}
           </div>
 
-          <div className="madibaz-login__field">
-            <Lock size={18} className="madibaz-login__field-icon" />
-            <input
-              id="password"
-              name="password"
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              className="madibaz-login__input madibaz-login__input--with-toggle"
-              value={formData.password}
-              onChange={(e) =>
-                setFormData((prev) => ({ ...prev, password: e.target.value }))
-              }
-              required
-            />
-            <button
-              type="button"
-              className="madibaz-login__toggle-btn"
-              onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
+          <div className="madibaz-login__field-group">
+            <div className="madibaz-login__field">
+              <Lock size={18} className="madibaz-login__field-icon" />
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                className="madibaz-login__input madibaz-login__input--with-toggle"
+                value={formData.password}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, password: e.target.value }))
+                }
+                onFocus={handleFocus("password")}
+              />
+              <button
+                type="button"
+                className="madibaz-login__toggle-btn"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+            {errors.password && (
+              <span className="madibaz-login__error">{errors.password}</span>
+            )}
           </div>
 
           <div className="madibaz-login__options-row">
@@ -173,7 +224,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
           </button>
         </form>
 
-        <p className="madibaz-login__signup-row">
+        <p className='madibaz-login__signup-row'>
           Don&apos;t have an account?{" "}
           <button
             type="button"
