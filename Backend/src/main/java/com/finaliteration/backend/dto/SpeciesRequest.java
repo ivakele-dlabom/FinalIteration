@@ -24,6 +24,7 @@ public class SpeciesRequest {
     private String voice;
     private String diet;
     private String habitat;
+    private String generalHabits;
     private String breeding;
     private String identifyingFeatures;
     private String similarSpecies;

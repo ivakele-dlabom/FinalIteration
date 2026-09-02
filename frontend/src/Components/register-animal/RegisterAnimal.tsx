@@ -36,6 +36,8 @@ export default function RegisterAnimal(){
     const[error, setError] = useState("");
     const[saving, setSaving] = useState(false);
 
+    const[animalGeneralHabits, setGeneralHabits] = useState("");
+
     useEffect(() => {
         async function fetchAnimalGroups() {
             try {
@@ -80,6 +82,7 @@ export default function RegisterAnimal(){
         setPhotos([]);
         setDistributionMap(null);
         setError("");
+        setGeneralHabits("");
     }
 
     async function handleSave(e: FormEvent){
@@ -113,6 +116,7 @@ export default function RegisterAnimal(){
         formData.append("identifyingFeatures", animalIdFeatures);
         formData.append("similarSpecies", animalSimilarSpecies);
         formData.append("rangeDesc", animalRange);
+        formData.append("generalHabits", animalGeneralHabits);
 
         if (animalDistributionMap) {
             formData.append("rangeMapFile", animalDistributionMap);
@@ -193,6 +197,8 @@ export default function RegisterAnimal(){
                         <label>Habitat:</label>
                         <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
 
+                        <label>General Habits:</label>
+                        <input id="general-habits" className="register-animal-input" type="text" value={animalGeneralHabits} onChange={(e)=> setGeneralHabits(e.target.value)}/>
 
                     </div>
                     <div className="register-animal-col3">
