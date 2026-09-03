@@ -17,4 +17,5 @@ public interface SpeciesRepository extends JpaRepository<Species, Integer> {
 
     @EntityGraph(attributePaths = "speciesphotos")
     List<Species> findByAnimalGroupAnimalID(Integer animalGroupAnimalID);
+    boolean existsByScientificNameIgnoreCase(String scientificName);
 }

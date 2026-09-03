@@ -88,12 +88,30 @@ export default function RegisterAnimal(){
     async function handleSave(e: FormEvent){
         e.preventDefault();
 
-        if (!animalGroupId || !animalComName.trim() || !animalSciName.trim() || !animalIUCN || !animalGeneralInfo.trim()) {
+        if (
+            !animalGroupId ||
+            !animalComName.trim() ||
+            !animalSciName.trim() ||
+            !animalIUCN ||
+            !animalGeneralInfo.trim() ||
+            !animalSize.trim() ||
+            !animalVoice.trim() ||
+            !animalFood.trim() ||
+            !animalHabitat.trim() ||
+            !animalBreeding.trim() ||
+            !animalIdFeatures.trim() ||
+            !animalSimilarSpecies.trim() ||
+            !animalRange.trim()
+        ) {
             setError("Please fill in all fields.");
             return;
         }
         if (animalPhotos.length === 0) {
             setError("Please upload at least one photo.");
+            return;
+        }
+        if (!animalDistributionMap) {
+            setError("Please upload a distribution map.");
             return;
         }
         setError("");
@@ -117,10 +135,7 @@ export default function RegisterAnimal(){
         formData.append("similarSpecies", animalSimilarSpecies);
         formData.append("rangeDesc", animalRange);
         formData.append("generalHabits", animalGeneralHabits);
-
-        if (animalDistributionMap) {
-            formData.append("rangeMapFile", animalDistributionMap);
-        }
+        formData.append("rangeMapFile", animalDistributionMap);
         animalPhotos.forEach(photo => {
             formData.append("photos", photo);
         });
@@ -136,8 +151,13 @@ export default function RegisterAnimal(){
             });
 
             if (!response.ok) {
-                const errData = await response.json();
-                setError(errData.error ?? "Failed to save animal.");
+                let message = "Failed to save animal.";
+                try {
+                    const errData = await response.json();
+                    message = errData.error ?? message;
+                } catch {
+                }
+                setError(message);
                 return;
             }
 

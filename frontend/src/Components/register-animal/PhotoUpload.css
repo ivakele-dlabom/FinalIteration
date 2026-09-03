@@ -29,3 +29,10 @@
     color: #7FA96C;
     font-weight: bold;
 }
+.photo-upload-error,
+.multi-photo-upload-error {
+    color: #FF3131;
+    font-weight: bold;
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+}

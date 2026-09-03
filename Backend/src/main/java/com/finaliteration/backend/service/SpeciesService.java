@@ -66,10 +66,14 @@ public class SpeciesService {
         );
         return response;
     }
-
     public SpeciesResponse createSpecies(SpeciesRequest speciesRequest) throws IOException {
         AnimalGroup animalGroup = animalGroupRepository.findById(speciesRequest.getAnimalId())
                 .orElseThrow(() -> new ResourceNotFoundException("AnimalGroup not found with id " + speciesRequest.getAnimalId()));
+
+        if (speciesRequest.getScientificName() != null
+                && speciesRepository.existsByScientificNameIgnoreCase(speciesRequest.getScientificName())) {
+            throw new IllegalArgumentException("An animal with this scientific name already exists");
+        }
 
         Species species = new Species();
         species.setAnimalGroup(animalGroup);
@@ -89,7 +93,6 @@ public class SpeciesService {
         response.setPhotoURLs(photoResponses.stream().map(SpeciesPhotoResponse::getPhotoURL).toList());
         return response;
     }
-
     public SpeciesResponse updatedSpecies(Integer speciesID, SpeciesRequest speciesRequest) throws IOException {
         Species species = getSpeciesEntityById(speciesID);
 

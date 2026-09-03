@@ -16,6 +16,7 @@ type PhotoPreview = {
 export default function MultiPhotoUpload({ value, onChange, inputId = "multi-photo-upload-input" }: MultiPhotoUploadProps) {
     const [previews, setPreviews] = useState<PhotoPreview[]>([]);
     const [isDragging, setIsDragging] = useState(false);
+    const [error, setError] = useState("");
 
     useEffect(() => {
         if (value.length === 0) {
@@ -44,7 +45,9 @@ export default function MultiPhotoUpload({ value, onChange, inputId = "multi-pho
         if (!fileList) return;
         const validFiles = Array.from(fileList).filter((file) => file.type.startsWith("image/"));
         if (validFiles.length !== fileList.length) {
-            alert("Invalid file type!");
+            setError("Some files were skipped because they were not images.");
+        } else {
+            setError("");
         }
         if (validFiles.length > 0) {
             onChange([...value, ...validFiles]);
@@ -112,6 +115,7 @@ export default function MultiPhotoUpload({ value, onChange, inputId = "multi-pho
                 style={{ display: "none" }}
                 onChange={handleFileSelect}
             />
+            {error && <p className="multi-photo-upload-error">{error}</p>}
         </div>
     );
 }
