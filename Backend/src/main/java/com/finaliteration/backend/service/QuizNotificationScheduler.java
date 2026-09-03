@@ -20,7 +20,7 @@ public class QuizNotificationScheduler {
     private final UserNotificationRepository userNotificationRepository;
     private final UserRepository userRepository;
 
-    @Scheduled(cron = "0 0 12 * * *") // runs once daily at midnight
+    @Scheduled(cron = "0 0 0 * * *") // runs once daily at midnight
     public void checkQuizNotifications() {
         LocalDate today = LocalDate.now();
         LocalDateTime startOfDay = today.atStartOfDay();
@@ -54,7 +54,7 @@ public class QuizNotificationScheduler {
     private void broadcastNotification(User systemSender, String description, String type) {
         Notification notification = Notification.builder()
                 .sender(systemSender)
-                .recipient(systemSender) // placeholder; real fan-out is via UserNotification
+                .recipient(systemSender)
                 .description(description)
                 .timeToSend(LocalTime.now())
                 .dateToSend(LocalDate.now())

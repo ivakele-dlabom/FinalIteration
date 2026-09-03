@@ -13,4 +13,5 @@ public interface UserNotificationRepository extends JpaRepository<UserNotificati
 
     Optional<UserNotification> findByUserIdAndNotificationId(Integer userId, Integer notificationId);
     List<UserNotification> findByUserId(Integer userId);
+    void deleteByUserIdAndNotificationId(Integer userId,Integer notificationId);
 }

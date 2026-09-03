@@ -25,4 +25,9 @@ public class NotificationController {
         notificationService.clearAllForUser(email);
         return ResponseEntity.noContent().build();
     }
+    @DeleteMapping("/{email}/{notificationId}")
+    public ResponseEntity<Void> deleteOne(@PathVariable String email,@PathVariable Integer notificationId) {
+        notificationService.deleteOneForUser(email,notificationId);
+        return ResponseEntity.noContent().build();
+    }
 }

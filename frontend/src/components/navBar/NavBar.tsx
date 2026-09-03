@@ -1,7 +1,8 @@
-import { MessageSquareText, Bell, UserCircle } from "lucide-react";
+import { MessageSquareText, UserCircle } from "lucide-react";
 import SubNav from "./SubNav.tsx";
 import SearchBar from "../search-bar/SearchBar.tsx";
 import { useNavigate } from "react-router-dom";
+import NotificationBell from "@/Components/notification/NotificationBell.tsx";
 
 
 const tempList = [
@@ -41,9 +42,9 @@ export default function Navbar() {
               {/*
           TODO: Add the view the notification logic
           */}
-              <button aria-label="Notifications" className="hover:text-neutral-950">
-                <Bell className="h-6 w-6" fill="currentColor" />
-              </button>
+                <NotificationBell/>
+
+
               {/*
           TODO: Add the view profile logic
           */}
