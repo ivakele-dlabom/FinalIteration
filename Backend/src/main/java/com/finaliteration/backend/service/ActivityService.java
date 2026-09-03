@@ -221,14 +221,28 @@ public class ActivityService {
         if (request.getTitle() == null || request.getTitle().isBlank())
             throw new IllegalArgumentException("Activity title is required");
 
+        if (request.getTitle().length() > 50)
+            throw new IllegalArgumentException("Activity title must be 50 characters or fewer");
+
         if (request.getLocation() == null || request.getLocation().isBlank())
             throw new IllegalArgumentException("Start location is required");
+
+        if (request.getLocation().length() > 100)
+            throw new IllegalArgumentException("Location must be 100 characters or fewer");
+
+        if (request.getDescription() != null && request.getDescription().length() > 1000)
+            throw new IllegalArgumentException("Description must be 1000 characters or fewer");
 
         if (request.getActivityDate() == null)
             throw new IllegalArgumentException("Activity date is required");
 
         if (request.getActivityTime() == null)
             throw new IllegalArgumentException("Activity time is required");
+
+        LocalDateTime activityDateTime = LocalDateTime.of(request.getActivityDate(), request.getActivityTime());
+        if (activityDateTime.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("Activity date and time cannot be in the past");
+        }
 
         if (request.getVisibility() == null ||
                 !(request.getVisibility().equalsIgnoreCase("public") || request.getVisibility().equalsIgnoreCase("private"))) {

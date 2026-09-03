@@ -41,12 +41,14 @@ export default function AddBadge(){
                   });
 
                  if (!response.ok) {
-                     const errData = await response.json();
-                     if (errData.error) {
-                         setError(errData.error);
-                     } else {
-                         setError("Failed to save badge.");
+                     let message = "Failed to save badge.";
+                     try {
+                         const errData = await response.json();
+                         message = errData.error ?? message;
+                     } catch {
+
                      }
+                     setError(message);
                      return;
                  }
 
