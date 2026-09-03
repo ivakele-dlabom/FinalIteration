@@ -55,4 +55,12 @@ public class MessageService {
 
         return messageRepository.save(message);
     }
+
+    public void deleteMessage(Integer messageId,User currentUser){
+        Message message =messageRepository.findById(messageId).orElseThrow(()->new RuntimeException("no message found"));
+        if (!message.getUser().getUserId().equals(currentUser.getUserId())){
+            throw new RuntimeException("You can only delete you own messages");
+        }
+        messageRepository.delete(message);
+    }
 }

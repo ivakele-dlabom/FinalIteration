@@ -1,9 +1,11 @@
 package com.finaliteration.backend.controller;
 
 import com.finaliteration.backend.model.Message;
+import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -45,6 +47,15 @@ public class MessageController {
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+    @DeleteMapping("/{messageId}")
+    public ResponseEntity<Map<String,String>>deleteMessage(@PathVariable Integer messageId, @AuthenticationPrincipal User currentUser){
+        try{
+            messageService.deleteMessage(messageId,currentUser);
+            return ResponseEntity.ok(Map.of("message","Message deleted"));
+        }catch(RuntimeException e){
+            return ResponseEntity.badRequest().body(Map.of("error",e.getMessage()));
         }
     }
 }

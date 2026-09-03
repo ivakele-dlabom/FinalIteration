@@ -74,6 +74,7 @@ function App() {
             <Route path="/group-invite/:notificationId" element={<ViewGroupInviteWrapper />} />
             <Route path="/badges" element={<ViewBadges />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
+            {/*<Route path="/chat/:roomId" element={<ChatRoomWrapper />} />*/}
           </Routes>
           </ExpertModalProvider>
         </ModalProvider>
