@@ -4,7 +4,7 @@ import PhotoBlock from "./PhotoBlock.tsx";
 import Dropdown from "./Dropdown.tsx";
 import SpeciesList from "./SpeciesList.tsx";
 import "./LogSighting.css"
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 
 export interface LogSightingProps {
     speciesId: number;
@@ -13,7 +13,11 @@ export interface LogSightingProps {
     sightingDate: Date;
 }
 export default function LogSighting(){
-    const[speciesId, setSpeciesName] = useState(0);
+    const routerLocation = useLocation();
+    // Pre-select a species if navigated here from the species info page.
+    const preSelectedSpeciesId = (routerLocation.state as { speciesId?: number } | null)?.speciesId ?? 0;
+
+    const[speciesId, setSpeciesName] = useState(preSelectedSpeciesId);
     const [location,setLocation] = useState("");
     const [sightingImg, setSightingImg] = useState<File|null>(null);
     const [error, setError] = useState("");
@@ -79,8 +83,8 @@ export default function LogSighting(){
 
     const buttons =
         <span className={"buttons"}>
-          <button className = {"log-button"} type = "submit" onClick ={handleSave}>LOG SIGHTING</button>
-          <button className = {"cancel-button"} type = "submit" onClick={handleCancel}>CANCEL</button>
+          <button className = {"log-sighting-button"} type = "submit" onClick ={handleSave}>LOG SIGHTING</button>
+          <button className = {"log-cancel-button"} type = "submit" onClick={handleCancel}>CANCEL</button>
         </span>;
 
     return(
@@ -89,8 +93,9 @@ export default function LogSighting(){
             <div className={"log-sighting-body"} onSubmit = {handleSave}>
                 <div className={"log-sighting-heading"}>
                     <h2 className={"log-title"}>LOG YOUR SIGHTING</h2>
-                    <span className={"info-text"}>*indicates required field</span>
-                <p className={"log-sighting-error"}>{error}</p></div>
+                    <p className={"log-sighting-error"}>{error}</p>
+                    <span className={"log-info-text"}>*indicates required field</span>
+                </div>
                 <div className = "log-components">
                     <SpeciesList value= {speciesId} onChange = {(e) => setSpeciesName((e))}/>
                     <div className={"right-content"}>

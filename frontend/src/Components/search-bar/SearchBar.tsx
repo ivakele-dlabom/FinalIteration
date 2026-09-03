@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import "./SearchBar.css"
 import {Search} from "lucide-react";
 import {useNavigate} from "react-router-dom";
@@ -21,13 +21,6 @@ type SpeciesSearchResponse ={
         //Search suggestion list
         const[filteredSuggestions, setFilteredSuggestions] = useState<SpeciesSearchResponse[]>([]);
         const[inputValue, setInputValue] = useState('');
-
-        const handleSearch = (e: React.FormEvent) => {
-            e.preventDefault();
-            // TODO: wire up search logic
-            console.log("searching for:",inputValue);
-
-        };
 
         //Fetch search list data
         useEffect(() => {
@@ -85,8 +78,7 @@ type SpeciesSearchResponse ={
             setFilteredSuggestions(filteredSuggestions);
         }
 
-        //Select item and hide suggestions.
-        //Todo call search function
+        //Select item and search for species page. Reset suggestions for when user returns
         const handleSelect = (value:SpeciesSearchResponse) => {
             setInputValue(value.name)
             setFilteredSuggestions([]);
@@ -96,7 +88,6 @@ type SpeciesSearchResponse ={
         //Search bar
         return(
            <form
-               onSubmit = {handleSearch}
            className="search-form">
 
             <div className = "searchbar-container"

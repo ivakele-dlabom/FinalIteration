@@ -19,7 +19,7 @@ type ListProps<T> ={
     renderItem: (item: T) => React.ReactNode,
 };
 
-function List<T>({title,items,renderItem}: ListProps<T>) {
+function List<SpeciesByAnGroupResponse>({title,items,renderItem}: ListProps<SpeciesByAnGroupResponse>) {
     return(
         <div style={{ marginBottom: "1rem"}} className="list">
             <h3 className={"list-title"}>{title}</h3>
@@ -78,12 +78,12 @@ const [error, setError] = useState("");
         if(!speciesList)
             return;
 
-        const chameleons = speciesList.filter((item) => item.type === "Chameleons")
-        const geckos = speciesList.filter((item) => item.type === "Geckos")
-        const skinks = speciesList.filter((item) => item.type === "Skinks")
-        const snakes = speciesList.filter((item) => item.type === "Snakes")
-        const tortoises = speciesList.filter((item) => item.type === "Tortoises")
-        const turtles = speciesList.filter((item) => item.type === "Turtles")
+        const chameleons = speciesList.filter((item) => item.type === "Chameleon")
+        const geckos = speciesList.filter((item) => item.type === "Gecko")
+        const skinks = speciesList.filter((item) => item.type === "Skink")
+        const snakes = speciesList.filter((item) => item.type === "Snake")
+        const tortoises = speciesList.filter((item) => item.type === "Tortoise")
+        const turtles = speciesList.filter((item) => item.type === "Turtle")
 
         return (
             <div className={"lists-container"}>
@@ -126,7 +126,7 @@ const [error, setError] = useState("");
         const mongoose = speciesList.filter((item) => item.type === "Mongoose")
         const porcupine = speciesList.filter((item) => item.type === "Porcupine")
         const dassie = speciesList.filter((item) => item.type === "Sub-Ungulate")
-        const smallAntelope = speciesList.filter((item) => item.type === "Small-antelope")
+        const smallAntelope = speciesList.filter((item) => item.type === "Small antelope")
         const rodent = speciesList.filter((item) => item.type === "Rodent")
         const ungulate = speciesList.filter((item) => item.type === "Ungulate")
 
@@ -145,11 +145,11 @@ const [error, setError] = useState("");
                         items = {porcupine}
                         renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                     <List
-                        title = "Sub-ungulate"
+                        title = "Dassie"
                         items = {dassie}
                         renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                     <List
-                        title = "Small Antelopes"
+                        title = "Small Buck"
                         items = {smallAntelope}
                         renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                     <List
@@ -185,51 +185,19 @@ const [error, setError] = useState("");
         )
     }
 
-
-    //Todo finish in a more efficient format
     function loadBirds(): ReactNode{
         if(!speciesList)
             return;
 
-        const mousebirds = speciesList.filter((item) => item.type === "Mousebird")
-        const nightjars = speciesList.filter((item) => item.type === "Nightjar")
-        const orioles = speciesList.filter((item) => item.type === "Oriole")
-        const owls = speciesList.filter((item) => item.type === "Owl")
-        const pigeons = speciesList.filter((item) => item.type === "Pigeon")
-        const plovers = speciesList.filter((item) => item.type === "Plover")
-        const prinias = speciesList.filter((item) => item.type === "Prinia")
-        const robins = speciesList.filter((item) => item.type === "Robin")
-        const secretarybird = speciesList.filter((item) => item.type === "Secretarybird")
-        const shoveller = speciesList.filter((item) => item.type === "Shoveller")
-        const shrikes = speciesList.filter((item) => item.type === "Shrike")
-        const sparrows = speciesList.filter((item) => item.type === "Sparrow")
-        const sparrowhawks = speciesList.filter((item) => item.type === "Sparrowhawk")
-        const spurfowls = speciesList.filter((item) => item.type === "Spurfowl")
-        const starlings = speciesList.filter((item) => item.type === "Starling")
-        const storks = speciesList.filter((item) => item.type === "Stork")
-        const sunbirds = speciesList.filter((item) => item.type === "Sunbird")
-        const swallows = speciesList.filter((item) => item.type === "Swallow")
-        const swifts = speciesList.filter((item) => item.type === "Swift")
-        const teals = speciesList.filter((item) => item.type === "Teal")
-        const terns = speciesList.filter((item) => item.type === "Tern")
-        const thickKnees = speciesList.filter((item) => item.type === "Thick-Knee")
-        const thrushes = speciesList.filter((item) => item.type === "Thrushe")
-        const wagtails = speciesList.filter((item) => item.type === "Wagtail")
-        const warblers = speciesList.filter((item) => item.type === "Warbler")
-        const waxbills = speciesList.filter((item) => item.type === "Waybill")
-        const whiteEyes = speciesList.filter((item) => item.type === "White-eye")
-        const weavers = speciesList.filter((item) => item.type === "Weaver")
-        const wydahs = speciesList.filter((item) => item.type === "Wydah")
-
         return(
             <div className={"lists-container"}>
                 <List
-                    title = "Apalis"
-                    items = {speciesList.filter((item) => item.type === "Apalis")}
+                    title = "Apalis, Prinia and Wagtails"
+                    items = {speciesList.filter((item) => item.type === "Apalis" || item.type === "Prinia" || item.type === "Wagtail")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Bee-eaters"
-                    items = {speciesList.filter((item) => item.type === "BeeEater")}
+                    items = {speciesList.filter((item) => item.type === "Bee-eater")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Bishops"
@@ -237,26 +205,22 @@ const [error, setError] = useState("");
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Bokmakierie"
-                    items = {speciesList.filter((item) => item.type === "Bokmakierie")}
+                    items = {speciesList.filter((item) => item.type === "Bushshrike")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Boubous"
                     items = {speciesList.filter((item) => item.type === "Boubou")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Bul buls"
+                    title = "Bulbuls"
                     items = {speciesList.filter((item) => item.type === "Bulbul")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Buzzards"
-                    items = {speciesList.filter((item) => item.type === "Buzzard")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Canaries"
                     items = {speciesList.filter((item) => item.type === "Canary")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Cisticola"
+                    title = "Cisticolas"
                     items = {speciesList.filter((item) => item.type === "Cisticola")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
@@ -264,7 +228,7 @@ const [error, setError] = useState("");
                     items = {speciesList.filter((item) => item.type === "Coot")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Cormerants"
+                    title = "Cormorants"
                     items = {speciesList.filter((item) => item.type === "Cormorant")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
@@ -284,68 +248,36 @@ const [error, setError] = useState("");
                     items = {speciesList.filter((item) => item.type === "Cuckoo")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Doves"
-                    items = {speciesList.filter((item) => item.type === "Dove")}
+                    title = "Doves and Pigeons"
+                    items = {speciesList.filter((item) => item.type === "Dove" || item.type ==="Pigeon")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Drongos"
                     items = {speciesList.filter((item) => item.type === "Drongo")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Ducks"
-                    items = {speciesList.filter((item) => item.type === "Duck")}
+                    title = "Ducks, Geese, Shovellers and Teals"
+                    items = {speciesList.filter((item) => item.type === "Duck" || item.type === "Goose" || item.type == "Shoveller" || item.type === "Teal")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Eagles"
-                    items = {speciesList.filter((item) => item.type === "Eagle")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Egrets"
-                    items = {speciesList.filter((item) => item.type === "Egret")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Falcons"
-                    items = {speciesList.filter((item) => item.type === "Falcon")}
+                    title = "Egrets, Herons and Storks"
+                    items = {speciesList.filter((item) => item.type === "Egret" || item.type === "Heron" || item.type === "Stork")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Flycatchers"
                     items = {speciesList.filter((item) => item.type === "Flycatcher")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Geese"
-                    items = {speciesList.filter((item) => item.type === "Goose")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Goshawks"
-                    items = {speciesList.filter((item) => item.type === "Goshawk")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
                     title = "Grassbirds"
                     items = {speciesList.filter((item) => item.type === "Grassbird")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Guineafowl"
-                    items = {speciesList.filter((item) => item.type === "Guineafowl")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Gulls"
-                    items = {speciesList.filter((item) => item.type === "Gull")}
+                    title = "Gulls and Terns"
+                    items = {speciesList.filter((item) => item.type === "Gull" || item.type ==="Tern")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Hammerkop"
                     items = { speciesList.filter((item) => item.type === "Hammerkop")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Harriers"
-                    items = { speciesList.filter((item) => item.type === "Harrier")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Harrier-Hawks"
-                    items = {speciesList.filter((item) => item.type === "Harrier-Hawk")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Herons"
-                    items = {speciesList.filter((item) => item.type === "Heron")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Hoopoe"
@@ -360,27 +292,91 @@ const [error, setError] = useState("");
                     items = {speciesList.filter((item) => item.type === "Ibis")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Kestrels"
-                    items = {speciesList.filter((item) => item.type === "Kestrel")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
                     title = "Kingfishers"
                     items = {speciesList.filter((item) => item.type === "Kingfisher")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
-                    title = "Kites"
-                    items = {speciesList.filter((item) => item.type === "Kite")}
-                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-                <List
-                    title = "Martins"
-                    items = { speciesList.filter((item) => item.type === "Martin")}
+                    title = "Raptors"
+                    items = {speciesList.filter((item) =>
+                        item.type === "Buzzard" || item.type ==="Eagle"||item.type === "Falcon" || item.type === "Goshawk" ||
+                        item.type === "Harrier" || item.type === "Harrier-Hawk" ||item.type === "Kestrel" || item.type === "Kite" || item.type === "Sparrowhawk")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
                     title = "Moorhen"
                     items = {speciesList.filter((item) => item.type === "Moorhen")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
-
-
+                <List
+                    title= "Mousebirds"
+                    items = {speciesList.filter((item) => item.type ==="Mousebird")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Nightjars"}
+                    items={speciesList.filter((item) => item.type ==="Nightjar")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Orioles"}
+                    items={speciesList.filter((item) => item.type ==="Oriole")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Owls"}
+                    items={speciesList.filter((item) => item.type ==="Owl")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Plovers and Lapwings and Thick-knees"}
+                    items={speciesList.filter((item) => item.type ==="Plover" || item.type ==="Lapwing" || item.type ==="Thick-knee")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Robin-Chats"}
+                    items={speciesList.filter((item) => item.type ==="Robin-chat")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                      title={"Secretarybird"}
+                      items={speciesList.filter((item) => item.type === "Secretarybird")}
+                      renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Sparrows"}
+                    items={speciesList.filter((item) => item.type === "Sparrow")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Spurfowl and Guineafowl"}
+                    items={speciesList.filter((item) => item.type === "Spurfowl" || item.type === "Guineafowl")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Starlings"}
+                    items={speciesList.filter((item) => item.type === "Starling")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Sunbirds"}
+                    items={speciesList.filter((item) => item.type === "Sunbird")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Swallows, Swifts and Martins"}
+                    items={speciesList.filter((item) => item.type === "Swallow" || item.type ==="Swift" || item.type ==="Martin")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Thrushes"}
+                    items={speciesList.filter((item) => item.type === "Thrush")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Warblers"}
+                    items={speciesList.filter((item) => item.type === "Warbler")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Waxbills"}
+                    items={speciesList.filter((item) => item.type === "Waxbill")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Weavers"}
+                    items={speciesList.filter((item) => item.type === "Weaver")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"White-eyes"}
+                    items={speciesList.filter((item) => item.type === "White-eye")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
+                    title={"Whydahs"}
+                    items={speciesList.filter((item) => item.type === "Whydah")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
             </div>
         )
     }
@@ -400,7 +396,8 @@ const [error, setError] = useState("");
     }
 
   return (
-   <div className={"container"}><Navbar/>
+   <div className={"animal-list-content-container"}>
+       <Navbar/>
        <h1 className = "page-heading">{anName}</h1>
        <div className={"animal-list-container"}>
            {loadContent()}

@@ -96,9 +96,9 @@ export default function UpdateSighting() {
     if (loading) return <p>Loading sighting...</p>;
 
     const buttons =
-        <span className={"buttons"}>
-          <button className={"update-button"} type="submit">UPDATE SIGHTING</button>
-          <button className={"cancel-button"} type="button" onClick={handleCancel}>CANCEL</button>
+        <span className={"update-buttons"}>
+          <button className={"update-sighting-button"} type="submit">UPDATE SIGHTING</button>
+          <button className={"update-cancel-button"} type="button" onClick={handleCancel}>CANCEL</button>
         </span>;
 
     return (
@@ -110,7 +110,7 @@ export default function UpdateSighting() {
                 <div className="log-components">
                     <SpeciesList value={speciesId} onChange={setSpecies}/>
                     <div className={"right-content"}>
-                        <div className={"info-fields"}>
+                        <div className={"update-info-fields"}>
                             <h2 className={"location-title"}>EDIT LOCATION</h2>
                             <Dropdown value={location} onChange={setLocation} inputId={"dropdown-bar"}/>
                             <h2 className={"update-date-title"}>EDIT DATE</h2>
