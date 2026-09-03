@@ -8,18 +8,18 @@
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-.container{
+.animal-list-content-container{
     background: #628553;
-    width: 100%;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .page-heading{
     text-align: center;
-    font-size: 28px;
+    font-size: 30px;
     border-bottom: 2px solid #E0EFD9;
     margin: 3px;
-    padding: 4px;
+    padding: 5px;
     font-weight: bold;
     color: white;
 }
@@ -31,10 +31,11 @@
     align-items: flex-start;
     gap: 15px;
     position: relative;
-    border-bottom: 1px solid #E0EFD9;
+    border-bottom: 2px solid #E0EFD9;
+    padding-bottom: 5px;
     margin-bottom: 5px;
-    margin-left: 7px;
-    margin-right: 7px;
+    margin-left: 10px;
+    margin-right: 10px;
 }
 
 .species-block-img{
@@ -51,39 +52,47 @@
     gap: 2px;
     color: white;
     margin-top: 20px;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-.species-name{
+.list-species-name{
     font-weight: bold;
-    font-style: italic;
-    width: 200px;
-
+    font-style: normal;
+    width: 250px;
+    font-size:1.3rem;
 }
 
-.species-scientific-name{
+.list-species-scientific-name{
     font-style: italic;
     color: #E0EFD9;
-
+    font-size: 1.1rem;
 }
 
 .species-block button{
-    color: #E0EFD9;
+    color: white;
     background-color: #7fa96c;
-    font-size: 15px;
+    font-size: 1rem;
     font-weight: bold;
     border-radius: 4px;
-    width: 130px;
-    height: 40px;
+    border: 3px solid #7FA96C;
+    width: 150px;
+    height: 45px;
     margin-top: 10px;
+}
+
+.species-block button:hover{
+ border-color:#E0EFD9;
+ cursor: pointer;
 }
 
 /*List Formatting*/
 .list-title{
     font-weight: bold;
     color: white;
-    font-size: 21px;
+    font-size: 25px;
+    text-align: center;
     margin-bottom: 10px;
-    border-bottom: 1px #E0EFD9 solid;
+    border-bottom: 2px #E0EFD9 solid;
     margin-left: 7px;
     margin-right: 7px;
 }
@@ -93,7 +102,7 @@
     flex-direction: column;
     gap: 20px;
     padding: 10px;
-    width: 780px;
+    width: 850px;
     overflow-y: auto;
     scrollbar-color: #7fa96c #628553;
     max-height: 500px;
@@ -101,11 +110,11 @@
 
 .list{
     flex: 1;
-    max-width: 900px;
+    width: 800px;
     display: block;
     background-color: #57754b;
     overflow-y: auto;
-    max-height: 300px;
+    max-height: fit-content;
 }
 
 .animal-list-container{

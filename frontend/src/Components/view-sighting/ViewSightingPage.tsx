@@ -136,14 +136,14 @@ export default function ViewSightingPage() {
             <Navbar/>
             <div className="sightings-container">
                 {/* Species block on the left */}
-                <div className="species-block">
-                    <h2 className="species-title">{speciesName.toUpperCase()}</h2>
+                <div className="view-species-block">
+                    <h2 className="view-species-title">{speciesName.toUpperCase()}</h2>
                     {speciesPhotoURL && (
-                        <AuthImage className="sp-img" path={speciesPhotoURL} alt={speciesName}/>
+                        <AuthImage className="view-sp-img" path={speciesPhotoURL} alt={speciesName}/>
                     )}
                     <div className="view-info">
                         <h2 className="info-page-title">VIEW INFO PAGE FOR {speciesName.toUpperCase()}</h2>
-                        <button className="view-button" onClick={() => navigate(`/species-info/${speciesId}`)}>
+                        <button className="species-page-view-button" onClick={() => navigate(`/species-info/${speciesId}`)}>
                             SPECIES INFO PAGE
                         </button>
                     </div>

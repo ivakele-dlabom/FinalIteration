@@ -58,6 +58,7 @@
 .expert-entry-name {
     color: #3c502e;
     font-size: 17px;
+    font-weight: bold;
     margin: 0;
     text-align: left;
 }
@@ -92,4 +93,5 @@
 
 .expert-info-return:hover {
     background-color: #6b9459;
+    cursor: pointer;
 }

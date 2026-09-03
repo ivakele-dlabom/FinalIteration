@@ -8,9 +8,9 @@
 .right-landing-section .fact-title {
     text-align: center;
     text-transform: uppercase;
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    color:  #E0EFD9;
+    color:  white;
     margin: 0;
 }
 
@@ -19,7 +19,7 @@
     color: white;
     text-align: center;
     text-transform: uppercase;
-    font-size: 1rem;
+    font-size: 1.6rem;
     font-weight: 700;
     margin: 0;
 }
@@ -27,7 +27,7 @@
 .right-landing-section button[name="log"] {
     background-color: #7FA96C;
     color: #FFFFFF;
-    border: none;
+    border: 2px solid #7FA96C;
     border-radius: 8px;
     padding: 10px;
     font-weight: bold;
@@ -53,4 +53,8 @@
 .fact-info-text {
     margin: 4px 0 0 0;
     color: #E0EFD9;
+}
+
+.right-landing-section button[name="log"]:hover{
+    border-color: #E0EFD9;
 }

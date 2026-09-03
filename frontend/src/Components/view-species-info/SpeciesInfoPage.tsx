@@ -126,7 +126,7 @@ export default function SpeciesInfoPage() {
                             path={species.photoURLs[photoIndex]}
                             className="species-page-icon"
                             alt={species.commonName}
-                            style={{width: "100%", maxHeight: "300px", objectFit: "cover", borderRadius: "6px"}}
+                            style={{width: "100%", maxHeight: "350px", objectFit: "cover", borderRadius: "6px", paddingTop: "5px"}}
                         />
                         {species.photoURLs.length > 1 && (
                             <p style={{color: "white", textAlign: "center", fontSize: "14px"}}>
@@ -154,7 +154,7 @@ export default function SpeciesInfoPage() {
                     <p className="species-info-title">Common name: <span
                         className="species-info-content">{species.commonName}</span></p>
                     <p className="species-info-title">Scientific name: <span
-                        className="species-info-content">{species.scientificName}</span></p>
+                        className="species-scientific-name-content">{species.scientificName}</span></p>
                     <p className="species-info-title">Size: <span
                         className="species-info-content">{species.size}</span></p>
                     <p className="species-info-title">Voice: <span
@@ -164,14 +164,6 @@ export default function SpeciesInfoPage() {
                     <p className="species-info-title">Breeding: <span
                         className="species-info-content">{species.breeding}</span></p>
                 </div>
-                <button
-                    className="previous-species-button"
-                    onClick={handlePrevSpecies}
-                    disabled={currentIndex <= 0}
-                    style={{marginTop: "10px"}}
-                >
-                    PREVIOUS SPECIES
-                </button>
             </div>
         );
     };
@@ -215,19 +207,11 @@ export default function SpeciesInfoPage() {
                         path={species.rangeMapURL}
                         className="range-map"
                         alt="range-map"
-                        style={{width: "100%", maxHeight: "250px", objectFit: "contain", borderRadius: "6px"}}
+                        style={{width: "100%", maxHeight: "450px", objectFit: "cover", borderRadius: "6px", paddingTop: "5px"}}
                     />
                 )}
-                <h2 className="range-title">RANGE:</h2>
+                <h2 className="range-title">RANGE</h2>
                 <p className="range-info-content">{species.rangeDesc}</p>
-                <button
-                    className="next-species-button"
-                    onClick={handleNextSpecies}
-                    disabled={currentIndex >= speciesList.length - 1}
-                    style={{marginTop: "10px"}}
-                >
-                    NEXT SPECIES
-                </button>
             </div>
         );
     };
@@ -240,6 +224,24 @@ export default function SpeciesInfoPage() {
                 {middleSpeciesPage()}
                 {rightSpeciesPage()}
             </div>
+            <span className={"species-view-buttons"}>
+                   <button
+                       className="previous-species-button"
+                       onClick={handlePrevSpecies}
+                       disabled={currentIndex <= 0}
+                       style={{marginTop: "10px"}}
+                   >
+                    PREVIOUS SPECIES
+                </button>
+                <button
+                    className="next-species-button"
+                    onClick={handleNextSpecies}
+                    disabled={currentIndex >= speciesList.length - 1}
+                    style={{marginTop: "10px"}}
+                >
+                    NEXT SPECIES
+                </button>
+                </span>
         </div>
     );
 }

@@ -4,20 +4,20 @@
 }
 
 .update-sighting-title{
-    font-size: 22px;
+    font-size: 25px;
     font-style: normal;
     color: white;
     white-space: nowrap;
     padding: 5px;
-    display: flex;
-    justify-content: space-between;
     border-bottom: 1px solid white;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .log-components{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .right-content{
@@ -28,8 +28,8 @@
 }
 
 /*Info Fields*/
-.info-fields{
-    margin-top:140px;
+.update-info-fields{
+    margin-top:20px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -53,7 +53,7 @@
 .photo-title{
     font-size: 20px;
     text-align: left;
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 /*Photo block*/
@@ -86,6 +86,25 @@
     left: 50%;
     transform: translate(-50%, -50%);
     color: var(--color-neutral-500);
+}
+
+.update-date-title{
+    font-size: 20px;
+    text-align: left;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.update-activity-input{
+    background: white;
+    color: var(--color-neutral-500);
+    height: 40px;
+    width: 320px;
+    font-size: 15px;
+    border-radius: 10px;
 }
 
 /*Species List*/
@@ -136,11 +155,9 @@
     font-size: 18px;
     font-weight: normal;
     color: #cfe1c6;
-
     align-items: center;
     text-align: left;
     font-style: italic;
-    border-bottom: 2px solid white;
     padding-bottom: 5px;
 }
 
@@ -161,16 +178,16 @@
 }
 
 /*Buttons*/
-.buttons{
+.update-buttons{
     align-items: flex-end;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    padding-top: 40px;
+    margin-top: 40px;
     padding-bottom: 10px;
 }
 
-.update-button{
+.update-sighting-button{
     font-size: 15px;
     font-weight: bold;
     font-style: normal;
@@ -185,7 +202,7 @@
     height: 40px;
 }
 
-.cancel-button{
+.update-cancel-button{
     font-size: 15px;
     font-weight: bold;
     font-style: normal;
@@ -198,6 +215,13 @@
     display: inline-block;
     width: 140px;
     height: 40px;
+}
+
+.update-sighting-button:hover{
+    border-color: #E0EFD9;
+}
+.update-cancel-button:hover{
+    border-color: #E0EFD9;
 }
 
 /*Species list names (shared with SpeciesList component)*/
@@ -218,7 +242,6 @@
     align-items: center;
     text-align: left;
     font-style: italic;
-    border-bottom: 2px solid white;
     padding-bottom: 5px;
 }
 
@@ -237,6 +260,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 2px solid white;
 }
 
 .species-item-text{

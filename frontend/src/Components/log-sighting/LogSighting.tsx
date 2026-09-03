@@ -83,8 +83,8 @@ export default function LogSighting(){
 
     const buttons =
         <span className={"buttons"}>
-          <button className = {"log-button"} type = "submit" onClick ={handleSave}>LOG SIGHTING</button>
-          <button className = {"cancel-button"} type = "submit" onClick={handleCancel}>CANCEL</button>
+          <button className = {"log-sighting-button"} type = "submit" onClick ={handleSave}>LOG SIGHTING</button>
+          <button className = {"log-cancel-button"} type = "submit" onClick={handleCancel}>CANCEL</button>
         </span>;
 
     return(
@@ -93,8 +93,9 @@ export default function LogSighting(){
             <div className={"log-sighting-body"} onSubmit = {handleSave}>
                 <div className={"log-sighting-heading"}>
                     <h2 className={"log-title"}>LOG YOUR SIGHTING</h2>
-                    <span className={"info-text"}>*indicates required field</span>
-                <p className={"log-sighting-error"}>{error}</p></div>
+                    <p className={"log-sighting-error"}>{error}</p>
+                    <span className={"log-info-text"}>*indicates required field</span>
+                </div>
                 <div className = "log-components">
                     <SpeciesList value= {speciesId} onChange = {(e) => setSpeciesName((e))}/>
                     <div className={"right-content"}>

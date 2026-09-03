@@ -126,7 +126,7 @@ const [error, setError] = useState("");
         const mongoose = speciesList.filter((item) => item.type === "Mongoose")
         const porcupine = speciesList.filter((item) => item.type === "Porcupine")
         const dassie = speciesList.filter((item) => item.type === "Sub-Ungulate")
-        const smallAntelope = speciesList.filter((item) => item.type === "Small-antelope")
+        const smallAntelope = speciesList.filter((item) => item.type === "Small antelope")
         const rodent = speciesList.filter((item) => item.type === "Rodent")
         const ungulate = speciesList.filter((item) => item.type === "Ungulate")
 
@@ -145,11 +145,11 @@ const [error, setError] = useState("");
                         items = {porcupine}
                         renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                     <List
-                        title = "Sub-ungulate"
+                        title = "Dassie"
                         items = {dassie}
                         renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                     <List
-                        title = "Small Antelopes"
+                        title = "Small Buck"
                         items = {smallAntelope}
                         renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                     <List
@@ -396,7 +396,7 @@ const [error, setError] = useState("");
     }
 
   return (
-   <div className={"container"}>
+   <div className={"animal-list-content-container"}>
        <Navbar/>
        <h1 className = "page-heading">{anName}</h1>
        <div className={"animal-list-container"}>

@@ -33,8 +33,8 @@ function SpeciesRow({item, isSelected, onSelect}: {
             onClick={() => onSelect(item)}>
             <div className="species-item-row">
                 <div className="species-item-text">
-                    <p className="species-list-name">{item.name}</p>
-                    <p className="species-list-scientific-name">{item.scientificName}</p>
+                    <p className="log-species-list-name">{item.name}</p>
+                    <p className="log-species-list-scientific-name">{item.scientificName}</p>
                 </div>
                 <button
                     type="button"
