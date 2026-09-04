@@ -299,6 +299,7 @@ export default function RegisterAnimal(){
                                 <option value="Endangered">Endangered</option>
                                 <option value="Vulnerable">Vulnerable</option>
                                 <option value="Near Threatened">Near Threatened</option>
+                                <option value ="Least Concerned">Least Concern</option>
                             </select>
                         </div>
                         <div className="register-animal-col4">
