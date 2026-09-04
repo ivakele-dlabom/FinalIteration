@@ -96,6 +96,23 @@ public class ChatGroupController {
                 .toList();
         return ResponseEntity.ok(response);
     }
+    @GetMapping("/chat-groups/discover/{email}")
+    public ResponseEntity<List<Map<String, Object>>> getDiscoverablePublicGroups(@PathVariable String email) {
+        List<ChatGroup> chatGroups = chatGroupService.getDiscoverablePublicGroups(email);
+        List<Map<String, Object>> response = chatGroups.stream()
+                .map(cg -> {
+                    var map = new java.util.HashMap<String, Object>();
+                    map.put("roomId", cg.getRoomId());
+                    map.put("groupName", cg.getGroupName());
+                    map.put("publicStatus", cg.getPublicStatus());
+                    map.put("groupInfo", cg.getGroupInfo());
+                    map.put("descr", cg.getDescr());
+                    map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
+                    return (Map<String, Object>) map;
+                })
+                .toList();
+        return ResponseEntity.ok(response);
+    }
 
     @PostMapping("/chat-group/join")
     public ResponseEntity<Map<String, Object>> joinGroup(@RequestBody Map<String, Object> request) {

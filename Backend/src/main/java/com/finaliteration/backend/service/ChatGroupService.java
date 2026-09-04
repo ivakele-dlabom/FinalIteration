@@ -106,6 +106,19 @@ public class ChatGroupService {
 
         return chatGroupRepository.findAllById(roomIds);
     }
+    public List<ChatGroup> getDiscoverablePublicGroups(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        List<GroupMembership> memberships = groupMembershipRepository.findByUserId(user.getUserId());
+        List<Integer> joinedRoomIds = memberships.stream()
+                .map(GroupMembership::getRoomId)
+                .toList();
+
+        return chatGroupRepository.findByPublicStatus("public").stream()
+                .filter(group -> !joinedRoomIds.contains(group.getRoomId()))
+                .toList();
+    }
 
     @org.springframework.transaction.annotation.Transactional
     public void leaveGroup(String email, Integer roomId) {
