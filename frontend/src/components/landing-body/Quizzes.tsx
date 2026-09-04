@@ -45,7 +45,7 @@ export const Quizzes = () => {
 
     return (
         <div className={"quizzes-div"}>
-            <h2>Quizzes</h2>
+            <h2 className="quizzes-heading">Quizzes</h2>
             <hr className="divider"/>
             <div className={"challenge-quiz-actions"}>
                 <div className={"quizzes-link-left-section"}>

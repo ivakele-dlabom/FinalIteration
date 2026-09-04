@@ -7,6 +7,7 @@ type SpeciesSearchResponse ={
     speciesId: number;
     name: string;
     scientificName: string;
+    animalType: string;
 }
 
     const SearchBar = () => {
@@ -72,8 +73,9 @@ type SpeciesSearchResponse ={
 
             setInputValue(inputValue);
 
+            //Search by name or animal type (i.e. snake, owl etc.)
             const filteredSuggestions = speciesList.filter((suggestion) =>
-            suggestion.name.toLowerCase().includes(inputValue.toLowerCase())
+            suggestion.name.toLowerCase().includes(inputValue.toLowerCase()) || suggestion.animalType.toLowerCase().includes(inputValue.toLowerCase())
             );
             setFilteredSuggestions(filteredSuggestions);
         }

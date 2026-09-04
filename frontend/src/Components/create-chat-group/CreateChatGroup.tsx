@@ -29,6 +29,7 @@ export default function CreateChatGroup() {
         });
     }
 
+
     async function sendInvites(roomId: number) {
         const token = localStorage.getItem("token");
         for (const friendId of selectedFriendIds) {
@@ -52,6 +53,7 @@ export default function CreateChatGroup() {
         setGroupPhoto(null);
         setSelectedFriendIds(new Set());
         setError("");
+        navigate("/chats")
     }
 
     async function handleSave(e: FormEvent) {

@@ -1,0 +1,96 @@
+.search-existing-badges-container {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 24px 20px;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+.search-existing-badges-title {
+    color: #3C502E;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+}
+
+.search-existing-badges-subtitle {
+    color: #57754B;
+    font-size: 12px;
+    margin: 0 0 16px 0;
+    line-height: 1.4;
+}
+
+.search-existing-badges-input {
+    background-color: #E0EFD9;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.search-existing-badges-status {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #57754B;
+}
+
+.search-existing-badges-error {
+    color: #FF3131;
+}
+
+.search-existing-badges-warning {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FF3131;
+}
+
+.search-existing-badges-list {
+    margin: 12px 0 0 0;
+    padding: 0;
+    max-height: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search-existing-badges-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #E0EFD9;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.search-existing-badges-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+}
+
+
+.search-existing-badges-name {
+    color: #000000;
+    font-weight: 700;
+    font-size: 13px;
+    margin: 0;
+}
+
+.search-existing-badges-desc {
+    color: #57754B;
+    font-size: 12px;
+    margin: 2px 0 0 0;
+
+}
+
+.search-existing-badges-empty {
+    color: #57754B;
+    font-size: 13px;
+    padding: 8px 2px;
+}

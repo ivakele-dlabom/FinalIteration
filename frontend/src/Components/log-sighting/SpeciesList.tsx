@@ -6,6 +6,7 @@ type SpeciesSearchResponse ={
     speciesId: number;
     name: string;
     scientificName: string;
+    animalType: string;
 }
 
 type SelectedSpeciesProps ={
@@ -126,9 +127,10 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
 
      setInputValue(inputValue);
 
-     //Filter on common name or scientific name
+     //Filter on common name or animal type
      const filteredSuggestions = speciesList.filter((suggestion) =>
-         suggestion.name.toLowerCase().includes(inputValue.toLowerCase()) || suggestion.scientificName.toLowerCase().includes(inputValue.toLowerCase));
+         suggestion.name.toLowerCase().includes(inputValue.toLowerCase()) || suggestion.animalType.toLowerCase().includes(inputValue.toLowerCase())
+     );
 
   setFilteredSuggestions(filteredSuggestions);
  }

@@ -30,13 +30,18 @@ export default function ViewActivityInvite({ invite, onAccept, onDecline, onDone
     const [showDecline, setShowDecline] = useState(false);
     const [error, setError] = useState("");
 
+    const [submitting, setSubmitting] = useState(false);
+
     async function handleAcceptClick() {
+        setSubmitting(true);
         try {
             await onAccept(joinGroup);
             setShowAccept(true);
         } catch (err) {
-            setError("Could not accept the invite. Please try again.");
+            setError(err instanceof Error ? err.message : "Could not accept the invite. Please try again.");
             console.error(err);
+        } finally {
+            setSubmitting(false);
         }
     }
 
@@ -50,7 +55,7 @@ export default function ViewActivityInvite({ invite, onAccept, onDecline, onDone
             setShowDecline(false);
             onDone();
         } catch (err) {
-            setError("Could not decline the invite. Please try again.");
+            setError(err instanceof Error ? err.message :"Could not decline the invite. Please try again.");
             console.error(err);
         }
     }
@@ -108,8 +113,8 @@ export default function ViewActivityInvite({ invite, onAccept, onDecline, onDone
                         </div>
                     {error && <p className="activity-invite-error">{error}</p>}
                     <div className="activity-invite-buttons">
-                        <button className="activity-invite-btn-accept" type="button" onClick={handleAcceptClick}>Accept Invite</button>
-                        <button className="activity-invite-btn-decline" type="button" onClick={handleDeclineClick}>Decline Invite</button>
+                        <button className="activity-invite-btn-accept" type="button" onClick={handleAcceptClick} disabled={submitting}>Accept Invite</button>
+                        <button className="activity-invite-btn-decline" type="button" onClick={handleDeclineClick} disabled={submitting}>Decline Invite</button>
                     </div>
                     </div>
             </div>

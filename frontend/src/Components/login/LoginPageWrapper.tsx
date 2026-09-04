@@ -1,6 +1,7 @@
 import React from "react";
 import LoginPage from "./LoginPage";
 import { useNavigate } from "react-router-dom";
+import BgImage from "./assets/zebras-on-south-campus.jpg";
 
 const LoginPageWrapper: React.FC = () => {
   const navigate = useNavigate();
@@ -9,7 +10,7 @@ const LoginPageWrapper: React.FC = () => {
   };
   return (
     <LoginPage
-      backgroundUrl="/backgrounds/savanna.jpg"
+      backgroundUrl={BgImage}
       onLogin={(data) => console.log("login", data)}
       onForgotPassword={() => console.log("forgot password")}
       onSignUpClick={onSignUpClick}

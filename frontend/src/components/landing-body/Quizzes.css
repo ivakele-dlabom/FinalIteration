@@ -15,7 +15,10 @@
     background: transparent;
     padding: 0;
 }
-
+.quizzes-heading{
+    background: transparent;
+    color: white;
+}
 
 
 .challenge-quiz-actions {
