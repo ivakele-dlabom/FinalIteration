@@ -28,6 +28,12 @@ public class SightingController {
         return ResponseEntity.ok(sightings);
     }
 
+    @GetMapping("/recent")
+    public ResponseEntity<List<SightingResponse>> getRecentSightingsByUserId(@AuthenticationPrincipal User user) {
+        List<SightingResponse> response = sightingService.getSightingByUserId(user);
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/by-list/{listId}")
     public ResponseEntity<List<SightingResponse>> getSightingsByListID(@PathVariable Integer listId) {
         if(listId == null)

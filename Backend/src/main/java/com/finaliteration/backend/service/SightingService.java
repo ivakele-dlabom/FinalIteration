@@ -4,7 +4,6 @@ package com.finaliteration.backend.service;
 import com.finaliteration.backend.dto.SightingRequest;
 import com.finaliteration.backend.dto.SightingResponse;
 import com.finaliteration.backend.exception.ResourceNotFoundException;
-import com.finaliteration.backend.model.LifeList;
 import com.finaliteration.backend.model.Sighting;
 import com.finaliteration.backend.model.Species;
 import com.finaliteration.backend.model.User;
@@ -14,7 +13,6 @@ import com.finaliteration.backend.repository.SpeciesRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -90,6 +88,14 @@ public class SightingService {
         return sighting.getPicture();
     }
 
+    @Transactional(readOnly = true)
+    public List<SightingResponse> getSightingByUserId(User user) {
+        return sightingRepository.getRecentSightingsForUser(user.getUserId())
+                .stream()
+                .map(SightingResponse::from)
+                .toList();
+    }
+
     //Create new sighting
     public SightingResponse createSighting(SightingRequest sightingRequest, User curUser) throws IOException {
         if(!speciesRepository.existsById(sightingRequest.getSpeciesId()))
@@ -109,32 +115,8 @@ public class SightingService {
 
         Sighting savedSighting = sightingRepository.save(sighting);
         return SightingResponse.from(savedSighting);
-
-
-//        Species species = speciesRepository.findBySpeciesId(sightingRequest.getSpeciesID())
-//                .orElseThrow(() -> new ResourceNotFoundException("Species with id " + sightingRequest.getSpeciesID()));
-//
-//        LifeList lifeList = lifeListRepository.findById(sightingRequest.getListID())
-//                .orElseThrow(() -> new ResourceNotFoundException("List with id " + sightingRequest.getListID()));
-//
-//        Sighting sighting = new Sighting();
-//        sighting.setSpeciesId(species);
-//        sighting.setListId(lifeList);
-//
-//         MultipartFile picture = sightingRequest.getPictureURL();
-//
-//        if(picture != null && !picture.isEmpty()) {
-//            sighting.setPicture(picture.getBytes());
-//        }
-//
-//        sighting.setLocation(sightingRequest.getLocation());
-//        sighting.setSightingDate(sightingRequest.getSightingDate());
-//
-//        Sighting savedSighting = sightingRepository.save(sighting);
-//        return SightingResponse.from(savedSighting);
     }
 
-    //Todo fix
     //Update sighting Entry
     public SightingResponse updateSighting(Integer sightingId,SightingRequest sightingRequest) throws IOException {
         if(!sightingRepository.existsById(sightingId))
