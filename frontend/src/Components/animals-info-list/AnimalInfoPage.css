@@ -9,7 +9,7 @@
 }
 
 .animal-list-content-container{
-    background: #628553;
+    /*background: #628553;*/
     display: flex;
     flex-direction: column;
 }
