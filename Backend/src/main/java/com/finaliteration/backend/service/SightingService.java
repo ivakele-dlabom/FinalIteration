@@ -159,6 +159,12 @@ public class SightingService {
 
         sighting.setLocation(sightingRequest.getLocation());
         sighting.setSightingDate(sightingRequest.getSightingDate());
+
+        // Photo is optional. Only replace the existing picture when a new one is uploaded.
+        if(sightingRequest.getPictureURL() != null && !sightingRequest.getPictureURL().isEmpty()) {
+            sighting.setPicture(sightingRequest.getPictureURL().getBytes());
+        }
+
         Sighting savedSighting = sightingRepository.save(sighting);
         return SightingResponse.from(savedSighting);
     }

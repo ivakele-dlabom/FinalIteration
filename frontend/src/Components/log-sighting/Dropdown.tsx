@@ -11,7 +11,6 @@ export default function Dropdown({value, onChange, inputId}:DropdownProps) {
     let locations = ["Bird Street Campus", "George Campus", "Missionvale Campus", "North Campus", "Ocean Sciences Campus", "Second Avenue Campus", "South Campus"]
 
     const [dropdown, setDropdown] = useState<string[]>([]);
-    const [selected, setSelected] = useState("");
 
     function loadLocations() {
         setDropdown(locations);
@@ -23,7 +22,6 @@ export default function Dropdown({value, onChange, inputId}:DropdownProps) {
 
 
     const handleChange = (e: { target: { value: SetStateAction<string>; }; }) => {
-        setSelected(e.target.value);
         onChange(e.target.value.toString())
     };
 
@@ -31,7 +29,7 @@ export default function Dropdown({value, onChange, inputId}:DropdownProps) {
         <div className="dropdown">
             <select
             className={inputId}
-            value ={selected}
+            value ={value}
             onChange={handleChange}
             >
                 <option disabled ={true}

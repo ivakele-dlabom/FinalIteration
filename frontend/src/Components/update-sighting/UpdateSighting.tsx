@@ -5,6 +5,7 @@ import SpeciesList from "../log-sighting/SpeciesList.tsx";
 import "./UpdateSightingsPage.css";
 import {type FormEvent, useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
+import {useAuthImage} from "@/lib/useAuthImage.ts";
 
 export default function UpdateSighting() {
     const {sightingId} = useParams<{ sightingId: string }>();
@@ -14,8 +15,13 @@ export default function UpdateSighting() {
     const [location, setLocation] = useState("");
     const [date, setDate] = useState("");
     const [imageURL, setImageURL] = useState<File | null>(null);
+    // Path to the existing photo (if any) so it can be shown as a preview.
+    const [existingPicturePath, setExistingPicturePath] = useState<string | null>(null);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
+
+    // Load an authenticated preview of the current photo, if there is one.
+    const existingPreview = useAuthImage(existingPicturePath);
 
     // Fetch existing sighting data on mount
     useEffect(() => {
@@ -37,9 +43,14 @@ export default function UpdateSighting() {
                 const data = await response.json();
                 setSpecies(data.speciesId || 0);
                 setLocation(data.location || "");
-                // Convert date format for the input (backend returns yyyy-MM-dd)
+                // Backend returns the date as yyyy-MM-dd, which the date input accepts directly.
                 if (data.sightingDate) {
                     setDate(data.sightingDate);
+                }
+                // The backend always returns a picture URL; useAuthImage returns null
+                // gracefully if there is no actual photo behind it.
+                if (data.pictureURL) {
+                    setExistingPicturePath(data.pictureURL);
                 }
             } catch (err) {
                 setError("Could not connect to the server.");
@@ -62,22 +73,33 @@ export default function UpdateSighting() {
 
         try {
             const token = localStorage.getItem("token");
+
+            const formData = new FormData();
+            formData.append("speciesId", speciesId.toString());
+            formData.append("location", location);
+            formData.append("sightingDate", date);
+            // Photo is optional; only send it if the user chose a new one.
+            if (imageURL) {
+                formData.append("pictureURL", imageURL);
+            }
+
             const response = await fetch(`http://localhost:8089/api/sighting/${sightingId}`, {
                 method: "PUT",
                 headers: {
-                    "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({
-                    speciesId: speciesId,
-                    location: location,
-                    sightingDate: date,
-                }),
+                body: formData,
             });
 
             if (!response.ok) {
-                const errData = await response.json();
-                setError(errData.error ?? "Failed to update sighting");
+                let message = "Failed to update sighting";
+                try {
+                    const errData = await response.json();
+                    message = errData.error ?? message;
+                } catch {
+                    // response had no JSON body
+                }
+                setError(message);
                 return;
             }
 
@@ -97,7 +119,7 @@ export default function UpdateSighting() {
 
     const buttons =
         <span className={"update-buttons"}>
-          <button className={"update-sighting-button"} type="submit">UPDATE SIGHTING</button>
+          <button className={"update-sighting-button"} type="submit" onClick={handleUpdate}>UPDATE SIGHTING</button>
           <button className={"update-cancel-button"} type="button" onClick={handleCancel}>CANCEL</button>
         </span>;
 
@@ -117,7 +139,7 @@ export default function UpdateSighting() {
                             <input id="date" className="update-activity-input" type="date" value={date}
                                    onChange={(e) => setDate(e.target.value)}/>
                             <h2 className={"photo-title"}>HAVE A PHOTO? UPLOAD HERE</h2>
-                            <PhotoBlock value={imageURL} onChange={setImageURL}/>
+                            <PhotoBlock value={imageURL} onChange={setImageURL} initialPreview={existingPreview}/>
                         </div>
                         {buttons}
                     </div>
