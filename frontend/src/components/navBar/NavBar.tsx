@@ -20,41 +20,40 @@ export default function Navbar() {
 
   return (
       <div className={"flex-row gap-2"}>
-        <nav className="w-full bg-green-100/80 px-6 sm:px-10 py-4">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
-            {/* Logo */}
-            <button onClick={() => navigate("/home")} className="hover:cursor-pointer font-serif text-2xl sm:text-3xl text-neutral-800 shrink-0">
-              MadibazWild
-            </button>
+        <nav className="w-full bg-[#E0EFD9] px-3 sm:px-4 py-4 border-b-2 border-[#7FA96C]">
+            <div className="flex items-center justify-between gap-4 flex-wrap w-full">
+                <button onClick={() => navigate("/home")}
+                        className="hover:cursor-pointer font-serif text-2xl sm:text-3xl text-[#3C502E] shrink-0">
+                    MadibazWild
+                </button>
+                {/* Logo */}
+                <div className="flex items-center gap-5 sflex-wrap justify-end">
+                    {/* Search */}
+                    <div className="w-40 sm:w-56 md:w-64 min-w-0">
+                        <SearchBar suggestions={tempList}/>
+                    </div>
 
-            {/* Search */}
-              <SearchBar suggestions={tempList} />
-
-            {/* Icons */}
-            <div className="flex items-center gap-5 shrink-0 text-neutral-800">
-
-              {/*
-          TODO: Add the view message page logic
-          */}
-              <button onClick={handleMessagesClick} aria-label="Messages" className="hover:cursor-pointer hover:text-neutral-950">
-                <MessageSquareText className="h-6 w-6" fill="currentColor" />
-              </button>
-              {/*
-          TODO: Add the view the notification logic
-          */}
-                <NotificationBell/>
+                    {/* Icons */}
+                    <div className="flex items-center gap-5 shrink-0 text-neutral-800">
 
 
-              {/*
-          TODO: Add the view profile logic
-          */}
-              <button onClick={() => navigate("/profile")} aria-label="Profile" className="hover:cursor-pointer hover:text-neutral-950">
-                <UserCircle className="h-7 w-7" />
-              </button>
+                        <button onClick={handleMessagesClick} aria-label="Messages"
+                                className="hover:cursor-pointer hover:text-neutral-950">
+                            <MessageSquareText className="h-6 w-6" fill="currentColor"/>
+                        </button>
+
+                        <NotificationBell/>
+
+                        <button onClick={() => navigate("/profile")} aria-label="Profile"
+                                className="hover:cursor-pointer hover:text-neutral-950">
+                            <UserCircle className="h-7 w-7"/>
+                        </button>
+                    </div>
+                </div>
+
             </div>
-          </div>
         </nav>
-        <SubNav/>
+          <SubNav/>
       </div>
 
   );

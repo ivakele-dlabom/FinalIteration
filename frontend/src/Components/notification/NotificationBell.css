@@ -1,5 +1,7 @@
 .notif-bell-container {
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
 .notif-bell-button {
@@ -8,6 +10,10 @@
     border: none;
     cursor: pointer;
     color: #000;;
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    line-height: 0;
 }
 
 .notif-bell-icon {
