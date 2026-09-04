@@ -27,7 +27,7 @@ export default function ActivityListWrapper({className}: Props) {
         const fetchActivities = async () => {
             try {
                 const token = localStorage.getItem("token");
-                const response = await fetch("http://localhost:8089/api/activities", {
+                const response = await fetch("http://localhost:8089/api/activities/my", {
                     method: "GET",
                     headers: {
                         Authorization: `Bearer ${token}`,
