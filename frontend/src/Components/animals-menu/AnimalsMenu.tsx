@@ -1,4 +1,3 @@
-import AnimalBlock from "./AnimalBlock.tsx";
 import animalIcons from "./AnimalIcons.tsx"
 import "./AnimalsMenu.css"
 import Navbar from "../navBar/NavBar.tsx";
@@ -15,6 +14,7 @@ export default function AnimalsMenu() {
 const [animalGroups, setAnimalGroups] = useState<AnimalGroupResponse[]>([]);
 const [loading, setLoading] = useState(true)
 const [error, setError] = useState("");
+    const navigate = useNavigate();
 
         useEffect(() => {
             async function fetchAnimalGroups() {
@@ -54,10 +54,18 @@ const [error, setError] = useState("");
         }
 
     const onAnimalGroupNavigate = (name: string, animalId: number) =>{
-        const navigate = useNavigate();
-
         navigate(`/animal-info/${name}/${animalId}/`);
     }
+
+    function AnimalBlock(anName: string, animalId: number) {
+            return(
+                <div className="animal-block">
+                    <h2 className={"block-title"}>{anName}</h2>
+                    <button type = "submit" className = {"view-button"} onClick={() =>navigate((`/animals-info/${anName}/${animalId}`))}>VIEW {anName}</button>
+                </div>
+            )
+    }
+
 
     return (
     <div className="menu-container">
