@@ -4,24 +4,28 @@ import type { DragEvent, ChangeEvent } from "react";
 type PhotoUploadProps ={
     value: File|null;
     onChange: (File: File | null) => void;
+    // Optional pre-existing image to display when no new file has been chosen yet
+    // (e.g. the current photo when updating a sighting).
+    initialPreview?: string | null;
 }
 
 
 
-export default function PhotoBlock({value, onChange}:PhotoUploadProps) {
+export default function PhotoBlock({value, onChange, initialPreview = null}:PhotoUploadProps) {
  const[imageSrc, setImageSrc] = useState<string|null>(null);
  const[isDragging, setIsDragging] = useState(false);
 
- useEffect(()=>{
+ // Show the existing image (if any) until the user selects a new file.
+ useEffect(() => {
      if(!value) {
-         setImageSrc(null)
+         setImageSrc(initialPreview);
          return;
      }
 
      const reader = new FileReader();
      reader.onload = () =>setImageSrc(reader.result as string);
      reader.readAsDataURL(value);
- }, [value]);
+ }, [value, initialPreview]);
 
     const processFile = useCallback((file: File | undefined) => {
         if (file && file.type.startsWith("image/")) {
@@ -47,27 +51,11 @@ export default function PhotoBlock({value, onChange}:PhotoUploadProps) {
         e.preventDefault();
         setIsDragging(false);
         processFile(e.dataTransfer.files[0]);
-
-        const file = e.dataTransfer.files[0];
-        if(file && file.type.startsWith("image/")){
-            const reader = new FileReader();
-            reader.onload = () => setImageSrc(reader.result as string)
-            reader.readAsDataURL(file);
-        }
-        else
-        {alert("Invalid file type!");}
     },[processFile]);
 
     const handleFileSelect = useCallback((e:ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if(file && file.type.startsWith("image/")){
-            const reader = new FileReader();
-            reader.onload = () => setImageSrc(reader.result as string)
-        reader.readAsDataURL(file);
-        }
-        else
-        {alert("Invalid file type!");}
-    },[])
+        processFile(e.target.files?.[0]);
+    },[processFile])
 
     return (
         <div className="photo-container">

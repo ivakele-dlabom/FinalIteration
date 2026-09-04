@@ -71,8 +71,8 @@ public class SightingController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{sightingId}")
-    public ResponseEntity<SightingResponse> updateSighting(@PathVariable Integer sightingId, @RequestBody SightingRequest sightingRequest) throws IOException {
+    @PutMapping(value = "/{sightingId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<SightingResponse> updateSighting(@PathVariable Integer sightingId, @ModelAttribute SightingRequest sightingRequest) throws IOException {
         SightingResponse response = sightingService.updateSighting(sightingId,sightingRequest);
         return ResponseEntity.ok(response);
     }
