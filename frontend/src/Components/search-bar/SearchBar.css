@@ -1,15 +1,15 @@
-/* style.css */
+
 * {
     box-sizing: border-box;
 }
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-}
+/*body {*/
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*    height: 100vh;*/
+/*    margin: 0;*/
+/*    font-family: Arial, sans-serif;*/
+/*}*/
 
 .search-form{
     display: flex;
@@ -17,6 +17,7 @@ body {
 
     flex: 1;
     max-width: 300px;
+    min-width:0;
 }
 
 .searchbar-container {
