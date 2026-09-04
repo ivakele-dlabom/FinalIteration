@@ -19,6 +19,8 @@ public interface SightingRepository extends JpaRepository<Sighting,Integer> {
 
     List<Sighting> findBySpeciesId(int id);
 
+    List<Sighting> findByListIdOrderBySightingDateDesc(int listId);
+
     Sighting getSightingById(int sightingId);
 
     @Query("SELECT COUNT(s) FROM Sighting s " +
@@ -37,5 +39,11 @@ public interface SightingRepository extends JpaRepository<Sighting,Integer> {
     @Query ("SELECT s FROM Sighting s " +
     "WHERE s.listId.userID.userId = :userId AND s.speciesId.speciesId = :speciesId")
     List<Sighting> getSightingsForUserAndSpecies(@Param("userId") Integer userId, @Param("speciesId") Integer speciesId);
+
+    //Get all sightings for a user, most recent first (used for the landing page recent sightings)
+    @Query("SELECT s FROM Sighting s " +
+    "WHERE s.listId.userID.userId = :userId " +
+    "ORDER BY s.sightingDate DESC")
+    List<Sighting> getRecentSightingsForUser(@Param("userId") Integer userId);
 
 }

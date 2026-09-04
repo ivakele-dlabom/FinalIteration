@@ -1,22 +1,66 @@
 //create css file then import it
 import "./MiddleLandingTop.css"
+import {useEffect, useState} from "react";
 
 type Sighting = {
-    id: string;
-    animal: string;
-    date: string;
-    location: string;
+sightingID: number;
+speciesId: number;
+species: string;
+listID: number;
+location: string;
+sightingDate: string;
+pictureURL: string;
 };
+
 type Username={
     username?:string;
 }
-const examples: Sighting[]=[
-    {id:"1", animal:"Puff addar", date:"3 April", location:"North Campus"},
-    {id:"2", animal:"Blue duiker", date:"27 March", location:"Grysbok trail"},
-    {id:"3", animal:"Monkey", date:"12 March", location:"South Campus"}
-]
+
+function formatDate(dateStr: string) {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString("en-ZA", { day: "numeric", month: "long" });
+}
 
 export default function MiddleLandingTop({username="username"}:Username){
+const[sightings,setSightings] = useState<Sighting[]>([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState<string | null>(null);
+    useEffect(() => {
+        async function fetchRecentSightings(){
+            const token = localStorage.getItem("token");
+
+            try{
+                const response = await fetch("http://localhost:8089/api/sighting/recent", {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+
+                if(!response.ok){
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const data: Sighting[] = await response.json();
+
+                // Sort by date logged, most recent first, and keep the top 3.
+                const sorted = [...data].sort((a, b) => {
+                    const dateTimeA = `${a.sightingDate}`;
+                    const dateTimeB = `${b.sightingDate}`;
+                    return dateTimeB.localeCompare(dateTimeA);
+                });
+
+                setSightings(sorted.slice(0,3))
+            }
+            catch(err){
+            console.error("Could not load recent sightings: " + err);
+            setError("Could not load your recent sightings");
+            }
+            finally {
+                setLoading(false);
+            }
+        }
+
+        fetchRecentSightings();
+    }, []);
+
     return(
         <div className="middle-landing-top">
             <h1 className="message">
@@ -26,16 +70,25 @@ export default function MiddleLandingTop({username="username"}:Username){
                         Recent Sightings
                     </h2>
 
+                    {loading && <p className="sightings-status">Loading recent sightings...</p>}
+                    {!loading && error && <p className="sightings-status">{error}</p>}
+                    {!loading && !error && sightings.length === 0 && (
+                        <p className="sightings-status">No sightings made yet.</p>
+                    )}
+
+                    {!loading && !error && sightings.length > 0 && (
+
                     <ul className="sighting-list">
-                        {examples.map((sighting)=>(
-                        <li key={sighting.id} className="sihting-row">
-                            <p className="sighting-row__animal">{sighting.animal}</p>
+                        {sightings.map((sighting)=>(
+                        <li key={sighting.sightingID} className="sihting-row">
+                            <p className="sighting-row__animal">{sighting.species}</p>
                             <p className="sighting-row__details">
-                                {sighting.date} · {sighting.location}
+                                {formatDate(sighting.sightingDate)} · {sighting.location}
                             </p>
                         </li>
                         ))}
                     </ul>
+                    )}
                 </section>
 
 
