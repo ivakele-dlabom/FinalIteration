@@ -129,6 +129,8 @@ const LoginPage: React.FC<LoginPageProps> = ({
         <h1 className="madibaz-login__brand-title">
 
           <br />
+          Madibaz
+          <br/>
           Wild
         </h1>
         <p className="madibaz-login__brand-tagline">Log in to start exploring</p>
