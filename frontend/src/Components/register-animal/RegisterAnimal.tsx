@@ -5,11 +5,38 @@ import "./RegisterAnimal.css"
 import PhotoUpload from "./PhotoUpload.tsx";
 import MultiPhotoUpload from "./MultiPhotoUpload.tsx";
 import Navbar from "../navBar/NavBar.tsx";
+import SearchExistingAnimals from "./SearchExistingAnimals.tsx";
 
 type AnimalGroupOption = {
     animalID: number;
     anName: string;
     anDescription: string;
+};
+const ANIMAL_TYPES_BY_GROUP: Record<string, string[]> = {
+    birds: [
+        "Apalis", "Prinia", "Wagtail", "Bee-eater", "Bishop", "Bushshrike",
+        "Boubou", "Bulbul", "Canary", "Cisticola", "Coot", "Cormorant",
+        "Coucal", "Crane", "Crow", "Cuckoo", "Dove", "Pigeon", "Drongo",
+        "Duck", "Goose", "Shoveller", "Teal", "Egret", "Heron", "Stork",
+        "Flycatcher", "Grassbird", "Gull", "Tern", "Hammerkop", "Hoopoe",
+        "Hornbill", "Ibis", "Kingfisher", "Buzzard", "Eagle", "Falcon",
+        "Goshawk", "Harrier", "Harrier-Hawk", "Kestrel", "Kite",
+        "Sparrowhawk", "Moorhen", "Mousebird", "Nightjar", "Oriole", "Owl",
+        "Penguin", "Plover", "Lapwing", "Thick-knee", "Robin-chat",
+        "Secretarybird", "Sparrow", "Spurfowl", "Guineafowl", "Starling",
+        "Sunbird", "Swallow", "Swift", "Martin", "Thrush", "Warbler",
+        "Waxbill", "Weaver", "White-eye", "Whydah",
+    ],
+    mammals: [
+        "Monkey", "Mongoose", "Porcupine", "Sub-Ungulate", "Small antelope",
+        "Rodent", "Ungulate",
+    ],
+    reptiles: [
+        "Chameleon", "Gecko", "Skink", "Snake", "Tortoise", "Turtle",
+    ],
+    amphibians: [
+        "Frog", "Toad",
+    ],
 };
 
 export default function RegisterAnimal(){
@@ -19,6 +46,7 @@ export default function RegisterAnimal(){
     const[groupsLoading, setGroupsLoading] = useState(true);
 
     const[animalGroupId, setAnimalGroupId]=useState("");
+    const[animalTypeField, setAnimalTypeField] = useState("");
     const[animalComName, setComName] = useState("");
     const[animalSciName, setSciName]=useState("");
     const[animalSize, setSize] = useState("");
@@ -35,6 +63,8 @@ export default function RegisterAnimal(){
     const[animalDistributionMap, setDistributionMap] = useState<File|null>(null);
     const[error, setError] = useState("");
     const[saving, setSaving] = useState(false);
+
+    const[animalGeneralHabits, setGeneralHabits] = useState("");
 
     useEffect(() => {
         async function fetchAnimalGroups() {
@@ -63,8 +93,18 @@ export default function RegisterAnimal(){
         fetchAnimalGroups();
     }, []);
 
+    useEffect(() => {
+        setAnimalTypeField("");
+    }, [animalGroupId]);
+
+    const selectedGroup = animalGroups.find(g => g.animalID === Number(animalGroupId));
+    const availableTypes = selectedGroup
+        ? ANIMAL_TYPES_BY_GROUP[selectedGroup.anName.toLowerCase()] ?? []
+        : [];
+
     function handleCancel(){
         setAnimalGroupId("");
+        setAnimalTypeField("");
         setComName("");
         setSciName("");
         setSize("");
@@ -80,30 +120,52 @@ export default function RegisterAnimal(){
         setPhotos([]);
         setDistributionMap(null);
         setError("");
+        setGeneralHabits("");
     }
 
     async function handleSave(e: FormEvent){
         e.preventDefault();
 
-        if (!animalGroupId || !animalComName.trim() || !animalSciName.trim() || !animalIUCN || !animalGeneralInfo.trim()) {
+        if (
+            !animalGroupId ||
+            !animalTypeField ||
+            !animalComName.trim() ||
+            !animalSciName.trim() ||
+            !animalIUCN ||
+            !animalGeneralInfo.trim() ||
+            !animalSize.trim() ||
+            !animalVoice.trim() ||
+            !animalFood.trim() ||
+            !animalHabitat.trim() ||
+            !animalBreeding.trim() ||
+            !animalIdFeatures.trim() ||
+            !animalSimilarSpecies.trim() ||
+            !animalRange.trim()
+        ) {
             setError("Please fill in all fields.");
+            return;
+        }
+        if (!availableTypes.includes(animalTypeField)) {
+            setError("Please select a valid animal type for the chosen group.");
             return;
         }
         if (animalPhotos.length === 0) {
             setError("Please upload at least one photo.");
             return;
         }
+        if (!animalDistributionMap) {
+            setError("Please upload a distribution map.");
+            return;
+        }
         setError("");
         setSaving(true);
-
-        const selectedGroup = animalGroups.find(g => g.animalID === Number(animalGroupId));
 
         const formData = new FormData();
         formData.append("animalId", animalGroupId);
         formData.append("scientificName", animalSciName);
         formData.append("commonName", animalComName);
         formData.append("iucnStatus", animalIUCN);
-        formData.append("animalType", selectedGroup?.anName ?? "");
+        formData.append("animalType", animalTypeField);
         formData.append("generalInfo", animalGeneralInfo);
         formData.append("size", animalSize);
         formData.append("voice", animalVoice);
@@ -113,10 +175,8 @@ export default function RegisterAnimal(){
         formData.append("identifyingFeatures", animalIdFeatures);
         formData.append("similarSpecies", animalSimilarSpecies);
         formData.append("rangeDesc", animalRange);
-
-        if (animalDistributionMap) {
-            formData.append("rangeMapFile", animalDistributionMap);
-        }
+        formData.append("generalHabits", animalGeneralHabits);
+        formData.append("rangeMapFile", animalDistributionMap);
         animalPhotos.forEach(photo => {
             formData.append("photos", photo);
         });
@@ -132,8 +192,13 @@ export default function RegisterAnimal(){
             });
 
             if (!response.ok) {
-                const errData = await response.json();
-                setError(errData.error ?? "Failed to save animal.");
+                let message = "Failed to save animal.";
+                try {
+                    const errData = await response.json();
+                    message = errData.error ?? message;
+                } catch {
+                }
+                setError(message);
                 return;
             }
 
@@ -151,87 +216,107 @@ export default function RegisterAnimal(){
     return(
         <>
         <Navbar/>
-        <div className = "register-animal-body">
-            <form className = "register-animal-page" onSubmit = {handleSave}>
-                <div className = "register-animal-heading">
-                <h1>REGISTER ANIMAL </h1>
-                </div>
-                <div className="register-animal">
-                    <div className="register-animal-col1">
-                        <label>Animal Group: </label>
-                        <select name="group" value={animalGroupId} onChange={event => setAnimalGroupId(event.target.value)}>
-                            <option value="">{groupsLoading ? "Loading..." : "Select Group..."}</option>
-                            {animalGroups.map(group => (
-                                <option key={group.animalID} value={group.animalID}>{group.anName}</option>
-                            ))}
-                        </select>
+        <div className="register-animal-layout">
+            <div className="register-animal-search-column">
+                <SearchExistingAnimals/>
+            </div>
 
-                        <label>Common Name:</label>
-                        <input id ="common-name" className="register-animal-input" type="text" value={animalComName} onChange={(e)=> setComName(e.target.value)}/>
-
-                        <label>Scientific Name:</label>
-                        <input id ="scientific-name" className="register-animal-input" type="text" value={animalSciName} onChange={(e)=> setSciName(e.target.value)}/>
-
-                        <label>Size:</label>
-                        <input id ="size" className="register-animal-input" type="text" value={animalSize} onChange={(e)=> setSize(e.target.value)}/>
-                        <label>Voice:</label>
-                        <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
-
-
+            <div className = "register-animal-body">
+                <form className = "register-animal-page" onSubmit = {handleSave}>
+                    <div className = "register-animal-heading">
+                    <h1>REGISTER ANIMAL </h1>
                     </div>
-                    <div className="register-animal-col2">
+                    <div className="register-animal">
+                        <div className="register-animal-col1">
+                            <label>Animal Group: </label>
+                            <select name="group" value={animalGroupId} onChange={event => setAnimalGroupId(event.target.value)}>
+                                <option value="">{groupsLoading ? "Loading..." : "Select Group..."}</option>
+                                {animalGroups.map(group => (
+                                    <option key={group.animalID} value={group.animalID}>{group.anName}</option>
+                                ))}
+                            </select>
+
+                            <label>Animal Type:</label>
+                            <select
+                                name="animalType"
+                                value={animalTypeField}
+                                disabled={!animalGroupId}
+                                onChange={(e) => setAnimalTypeField(e.target.value)}
+                            >
+                                <option value="">
+                                    {!animalGroupId ? "Select group first..." : "Select Type..."}
+                                </option>
+                                {availableTypes.map(type => (
+                                    <option key={type} value={type}>{type}</option>
+                                ))}
+                            </select>
+
+                            <label>Common Name:</label>
+                            <input id ="common-name" className="register-animal-input" type="text" value={animalComName} onChange={(e)=> setComName(e.target.value)}/>
+
+                            <label>Scientific Name:</label>
+                            <input id ="scientific-name" className="register-animal-input" type="text" value={animalSciName} onChange={(e)=> setSciName(e.target.value)}/>
+
+                            <label>Size:</label>
+                            <input id ="size" className="register-animal-input" type="text" value={animalSize} onChange={(e)=> setSize(e.target.value)}/>
+                            <label>Voice:</label>
+                            <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
 
 
-                        <label>Food:</label>
-                        <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
-                        <label>Breeding:</label>
-                        <input id ="breeding" className="register-animal-input" type="text" value={animalBreeding} onChange={(e)=> setBreeding(e.target.value)}/>
-
-                        <label>Identifying Features:</label>
-                        <input id ="identifying-features" className="register-animal-input" type="text" value={animalIdFeatures} onChange={(e)=> setIdFeatures(e.target.value)}/>
-
-                        <label>Habitat:</label>
-                        <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
+                        </div>
+                        <div className="register-animal-col2">
 
 
+                            <label>Food:</label>
+                            <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
+                            <label>Breeding:</label>
+                            <input id ="breeding" className="register-animal-input" type="text" value={animalBreeding} onChange={(e)=> setBreeding(e.target.value)}/>
+
+                            <label>Identifying Features:</label>
+                            <input id ="identifying-features" className="register-animal-input" type="text" value={animalIdFeatures} onChange={(e)=> setIdFeatures(e.target.value)}/>
+
+                            <label>Habitat:</label>
+                            <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
+
+                            <label>General Habits:</label>
+                            <input id="general-habits" className="register-animal-input" type="text" value={animalGeneralHabits} onChange={(e)=> setGeneralHabits(e.target.value)}/>
+
+                        </div>
+                        <div className="register-animal-col3">
+                            <label>General Info:</label>
+                            <input id ="general-info" className="register-animal-input" type="text" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
+
+                            <label>Similar Species:</label>
+                            <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
+
+                            <label>Range:</label>
+                            <input id ="range" className="register-animal-input" type="text" value={animalRange} onChange={(e)=> setRange(e.target.value)}/>
+                            <label>IUCN Status: </label>
+                            <select name="IUCN" value={animalIUCN} onChange={event => setIUCN(event.target.value)}>
+                                <option value="">Select Status...</option>
+                                <option value="Extinct">Extinct</option>
+                                <option value="Critically Endangered">Critically Endangered</option>
+                                <option value="Endangered">Endangered</option>
+                                <option value="Vulnerable">Vulnerable</option>
+                                <option value="Near Threatened">Near Threatened</option>
+                                <option value ="Least Concerned">Least Concern</option>
+                            </select>
+                        </div>
+                        <div className="register-animal-col4">
+                           <label className="animal">Photo:</label>
+                           <MultiPhotoUpload value={animalPhotos} onChange={setPhotos} inputId="animal-photos-input"/>
+                           <label className="animal">Distribution Map:</label>
+                           <PhotoUpload value={animalDistributionMap} onChange={setDistributionMap} inputId="animal-distribution-map-input"/>
+                        </div>
                     </div>
-                    <div className="register-animal-col3">
-                        <label>General Info:</label>
-                        <input id ="general-info" className="register-animal-input" type="text" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
-
-                        <label>Similar Species:</label>
-                        <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
-
-                        <label>Range:</label>
-                        <input id ="range" className="register-animal-input" type="text" value={animalRange} onChange={(e)=> setRange(e.target.value)}/>
-                        <label>IUCN Status: </label>
-                        <select name="IUCN" value={animalIUCN} onChange={event => setIUCN(event.target.value)}>
-                            <option value="">Select Status...</option>
-                            <option value="EX">EX</option>
-                            <option value="EW">EW</option>
-                            <option value="CR">CR</option>
-                            <option value="EN">EN</option>
-                            <option value="VU">VU</option>
-                            <option value="NT">NT</option>
-                            <option value="LC">LC</option>
-                            <option value="DD">DD</option>
-                            <option value="NE">NE</option>
-                        </select>
+                    {error && <p className="register-animal-error">{error}</p>}
+                    <div className="register-animal-buttons">
+                        <button className="register-animal-btn-save" type="submit" disabled={saving}>{saving ? "SAVING..." : "SAVE"}</button>
+                        <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>CANCEL</button>
                     </div>
-                    <div className="register-animal-col4">
-                       <label className="animal">Photo:</label>
-                       <MultiPhotoUpload value={animalPhotos} onChange={setPhotos} inputId="animal-photos-input"/>
-                       <label className="animal">Distribution Map:</label>
-                       <PhotoUpload value={animalDistributionMap} onChange={setDistributionMap} inputId="animal-distribution-map-input"/>
-                    </div>
-                </div>
-                {error && <p className="register-animal-error">{error}</p>}
-                <div className="register-animal-buttons">
-                    <button className="register-animal-btn-save" type="submit" disabled={saving}>{saving ? "SAVING..." : "SAVE"}</button>
-                    <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>CANCEL</button>
-                </div>
 
-            </form>
+                </form>
+            </div>
         </div>
         </>
     )

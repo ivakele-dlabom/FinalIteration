@@ -1,5 +1,6 @@
 import Navbar from "../navBar/NavBar.tsx";
 import DeleteSightingModal from "../delete-sighting/DeleteSightingModal.tsx";
+import AuthImage from "@/Components/common/AuthImage.tsx";
 import "./ViewSightingPage.css";
 import {useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
@@ -19,6 +20,13 @@ export default function ViewSightingPage() {
     // Delete modal state
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedSighting, setSelectedSighting] = useState<SightingsSummary | null>(null);
+
+    // Tracks which sightings currently have their picture shown (by sightingId).
+    const [openPictures, setOpenPictures] = useState<Record<number, boolean>>({});
+
+    const togglePicture = (sightingId: number) => {
+        setOpenPictures(prev => ({...prev, [sightingId]: !prev[sightingId]}));
+    };
 
     useEffect(() => {
         async function fetchSightings() {
@@ -68,7 +76,7 @@ export default function ViewSightingPage() {
                     setSpeciesName(data.commonName || "");
                     // Use first photo if available
                     if (data.photoURLs && data.photoURLs.length > 0) {
-                        setSpeciesPhotoURL(`http://localhost:8089${data.photoURLs[0]}`);
+                        setSpeciesPhotoURL(data.photoURLs[0]);
                     }
                 }
             } catch (err) {
@@ -135,14 +143,14 @@ export default function ViewSightingPage() {
             <Navbar/>
             <div className="sightings-container">
                 {/* Species block on the left */}
-                <div className="species-block">
-                    <h2 className="species-title">{speciesName.toUpperCase()}</h2>
+                <div className="view-species-block">
+                    <h2 className="view-species-title">{speciesName.toUpperCase()}</h2>
                     {speciesPhotoURL && (
-                        <img className="sp-img" src={speciesPhotoURL} alt={speciesName}/>
+                        <AuthImage className="view-sp-img" path={speciesPhotoURL} alt={speciesName}/>
                     )}
                     <div className="view-info">
                         <h2 className="info-page-title">VIEW INFO PAGE FOR {speciesName.toUpperCase()}</h2>
-                        <button className="view-button" onClick={() => navigate(`/species-info/${speciesId}`)}>
+                        <button className="species-page-view-button" onClick={() => navigate(`/species-info/${speciesId}`)}>
                             SPECIES INFO PAGE
                         </button>
                     </div>
@@ -161,7 +169,11 @@ export default function ViewSightingPage() {
                                     <p className="sighting-date">{sighting.sightingDate}</p>
                                     <div className="buttons">
                                         {sighting.pictureURL && (
-                                            <button className="sighting-edit-button">YOUR PICTURE</button>
+                                            <button
+                                                className="sighting-picture-button"
+                                                onClick={() => togglePicture(sighting.sightingId)}>
+                                                {openPictures[sighting.sightingId] ? "CLOSE PICTURE" : "VIEW PICTURE"}
+                                            </button>
                                         )}
                                         <button
                                             className="sighting-edit-button"
@@ -175,6 +187,13 @@ export default function ViewSightingPage() {
                                         </button>
                                     </div>
                                 </div>
+                                {sighting.pictureURL && openPictures[sighting.sightingId] && (
+                                    <img
+                                        className="sighting-picture"
+                                        src={`data:image/png;base64,${sighting.pictureURL}`}
+                                        alt={`Sighting at ${sighting.location}`}
+                                    />
+                                )}
                             </div>
                         ))
                     )}

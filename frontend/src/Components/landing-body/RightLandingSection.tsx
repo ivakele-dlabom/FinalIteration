@@ -1,6 +1,7 @@
 import "./RightLandingSection.css";
 import {useNavigate} from "react-router-dom";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
+import {useAuthImage} from "@/lib/useAuthImage.ts";
 
 type FunFactResponse = {
     speciesId: number;
@@ -12,8 +13,15 @@ type FunFactResponse = {
 export default function RightLandingSection() {
     const navigate = useNavigate();
     const [funFact, setFunFact] = useState<FunFactResponse | null>(null);
+    // Guard against React StrictMode double-invocation causing a double fetch.
+    const hasFetched = useRef(false);
+
+    const factImage = useAuthImage(funFact?.photoURL);
 
     useEffect(() => {
+        if (hasFetched.current) return;
+        hasFetched.current = true;
+
         async function fetchFunFact() {
             try {
                 const token = localStorage.getItem("token");
@@ -43,11 +51,13 @@ export default function RightLandingSection() {
             <h2 className="fact-title">Today's Fun Fact</h2>
             {funFact ? (
                 <>
-                    <img
-                        className="fact-img"
-                        src={`http://localhost:8089${funFact.photoURL}`}
-                        alt={funFact.speciesName}
-                    />
+                    {factImage && (
+                        <img
+                            className="fact-img"
+                            src={factImage}
+                            alt={funFact.speciesName}
+                        />
+                    )}
                     <div className="fact-info-box">
                         <span className="fact-title">{funFact.speciesName.toUpperCase()}</span>
                         <p className="fact-info-text">{funFact.factDescription}</p>

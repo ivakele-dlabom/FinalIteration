@@ -1,8 +1,6 @@
 package com.finaliteration.backend.controller;
 
-import com.finaliteration.backend.dto.QuizCreateRequest;
-import com.finaliteration.backend.dto.QuizQuestionResponse;
-import com.finaliteration.backend.dto.QuizResponse;
+import com.finaliteration.backend.dto.*;
 import com.finaliteration.backend.model.QuizType;
 import com.finaliteration.backend.service.QuizService;
 import com.finaliteration.backend.exception.InvalidQuizDataException;
@@ -41,5 +39,10 @@ public class QuizController {
         } catch (IllegalArgumentException e) {
             throw new InvalidQuizDataException("Invalid quiz type: " + type);
         }
+    }
+    @PostMapping("/{quizId}/submit")
+    public ResponseEntity<QuizSubmitResponse>submitQuiz(@PathVariable Integer quizId, @RequestBody QuizSubmitRequest request){
+        return ResponseEntity.ok(quizService.submitQuiz(quizId,request));
+
     }
 }

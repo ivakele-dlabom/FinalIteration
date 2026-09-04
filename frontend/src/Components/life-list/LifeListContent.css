@@ -20,7 +20,7 @@
     background-color : #57744B;
     border-radius: 5px;
     display: inline-block;
-    width: 530px;
+    width: 600px;
     overflow-y: auto;
     scrollbar-color: #7fa96c #628553;
     max-height: 550px;
@@ -38,11 +38,12 @@
 }
 
 .list_title{
-    font-size: 20px;
+    font-size: 1.5rem;
     font-weight: bold;
     font-style: normal;
     border-bottom: 2px solid white;
     text-decoration-color: white;
+    text-align:center;
     color: white;
     margin-bottom: 5px;
     white-space: nowrap;
@@ -73,15 +74,15 @@ font-size: 18px;
   font-size: 15px;
     font-weight: bold;
     font-style: normal;
-    color: #cfe1c6;
+    color: white;
     text-align: center;
     border: 3px solid #7fa96c;
     padding: 2px;
     background-color : #7fa96c;
     border-radius: 5px;
     display: inline-block;
-    width: 120px;
-    height: 30px;
+    width: 125px;
+    height: 35px;
     margin-bottom:  5px;
 }
 
@@ -93,12 +94,15 @@ font-size: 18px;
     background-color:#57754b;
     width: 350px;
     align-self: flex-start;
-    padding-bottom: 25px;
+    padding-bottom: 30px;
     color: white;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: 10px;
 }
 
 .goals-title{
-    font-size: 20px;
+    font-size: 1.5rem;
     font-weight: bold;
     font-style: normal;
     border-bottom: 2px solid white;
@@ -115,4 +119,9 @@ font-size: 18px;
     padding-left: 5px;
     padding-right: 5px;
     padding-bottom: 2px;
+}
+
+.view_button:hover {
+    border-color: #E0EFD9;
+    cursor: pointer;
 }

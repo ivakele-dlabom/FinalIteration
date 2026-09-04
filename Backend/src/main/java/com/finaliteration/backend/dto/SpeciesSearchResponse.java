@@ -15,10 +15,12 @@ public class SpeciesSearchResponse {
     private int speciesId;
     private String name;
     private String scientificName;
+    private String animalType;
 
     public static SpeciesSearchResponse from(Species species)
     {return SpeciesSearchResponse.builder()
             .speciesId(species.getSpeciesId())
             .name(species.getCommonName())
-            .scientificName(species.getScientificName()).build();}
+            .scientificName(species.getScientificName())
+            .animalType(species.getAnimalType()).build();}
 }

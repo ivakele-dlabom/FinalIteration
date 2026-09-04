@@ -1,5 +1,6 @@
 package com.finaliteration.backend.controller;
 
+import com.finaliteration.backend.dto.GroupInviteResponse;
 import com.finaliteration.backend.model.ChatGroup;
 import com.finaliteration.backend.model.GroupMembership;
 import com.finaliteration.backend.model.User;
@@ -8,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,7 +24,7 @@ public class ChatGroupController {
 
     private final ChatGroupService chatGroupService;
 
-    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/chat-group", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Map<String, Object>> createChatGroup(
             @RequestParam("name") String name,
             @RequestParam(value = "description", required = false) String description,
@@ -37,7 +39,7 @@ public class ChatGroupController {
             return ResponseEntity.badRequest().body(Map.of("error", "Visibility is required"));
         }
 
-         User principal = (User) authentication.getPrincipal();
+        User principal = (User) authentication.getPrincipal();
         String email = principal.getEmail();
 
         try {
@@ -88,6 +90,23 @@ public class ChatGroupController {
                     map.put("groupInfo", cg.getGroupInfo());
                     map.put("descr", cg.getDescr());
                     map.put("chatAdmin", cg.getChatAdmin());
+                    map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
+                    return (Map<String, Object>) map;
+                })
+                .toList();
+        return ResponseEntity.ok(response);
+    }
+    @GetMapping("/chat-groups/discover/{email}")
+    public ResponseEntity<List<Map<String, Object>>> getDiscoverablePublicGroups(@PathVariable String email) {
+        List<ChatGroup> chatGroups = chatGroupService.getDiscoverablePublicGroups(email);
+        List<Map<String, Object>> response = chatGroups.stream()
+                .map(cg -> {
+                    var map = new java.util.HashMap<String, Object>();
+                    map.put("roomId", cg.getRoomId());
+                    map.put("groupName", cg.getGroupName());
+                    map.put("publicStatus", cg.getPublicStatus());
+                    map.put("groupInfo", cg.getGroupInfo());
+                    map.put("descr", cg.getDescr());
                     map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
                     return (Map<String, Object>) map;
                 })
@@ -162,5 +181,25 @@ public class ChatGroupController {
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
+    }
+
+    @GetMapping("/chat-group/invites/{notificationId}")
+    public ResponseEntity<GroupInviteResponse> getGroupInvite(@PathVariable Integer notificationId,
+                                                              @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(chatGroupService.getGroupInvite(notificationId, currentUser));
+    }
+
+    @PostMapping("/chat-group/invites/{notificationId}/accept")
+    public ResponseEntity<Void> acceptGroupInvite(@PathVariable Integer notificationId,
+                                                  @AuthenticationPrincipal User currentUser) {
+        chatGroupService.acceptGroupInvite(notificationId, currentUser);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/chat-group/invites/{notificationId}/decline")
+    public ResponseEntity<Void> declineGroupInvite(@PathVariable Integer notificationId,
+                                                   @AuthenticationPrincipal User currentUser) {
+        chatGroupService.declineGroupInvite(notificationId, currentUser);
+        return ResponseEntity.ok().build();
     }
 }

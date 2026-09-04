@@ -49,12 +49,20 @@ export default function CreateActivity(){
     }
 
     async function handleSave(e: FormEvent){
-        e.preventDefault();
-        if (!name.trim() || !date || !time || !location.trim()) {
+            e.preventDefault();
+            if (!name.trim() || !date || !time || !location.trim()) {
                 setError("Please fill in all fields before saving.");
                 return;
             }
-        setError("");
+
+            const selectedDateTime = new Date(`${date}T${time}`);
+            if (selectedDateTime.getTime() < Date.now()) {
+                setError("Activity date and time cannot be in the past.");
+                return;
+            }
+
+            setError("");
+            // ...rest unchanged
 
         try {
             const token = localStorage.getItem("token");

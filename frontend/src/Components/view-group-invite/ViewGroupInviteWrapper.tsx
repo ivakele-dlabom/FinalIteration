@@ -19,6 +19,11 @@ export default function ViewGroupInviteWrapper() {
     const [error, setError] = useState("");
 
     useEffect(() => {
+        if (!notificationId || isNaN(Number(notificationId))) {
+            setError("Invalid invite.");
+            setLoading(false);
+            return;
+        }
         async function fetchInvite() {
             try {
                 const token = localStorage.getItem("token");
@@ -44,23 +49,29 @@ export default function ViewGroupInviteWrapper() {
         fetchInvite();
     }, [notificationId]);
 
-    async function handleAccept() {
-        const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8089/api/chat-group/invites/${notificationId}/accept`, {
-            method: "POST",
-            headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!response.ok) throw new Error("Failed to accept invite");
-    }
+   async function handleAccept() {
+       const token = localStorage.getItem("token");
+       const response = await fetch(`http://localhost:8089/api/chat-group/invites/${notificationId}/accept`, {
+           method: "POST",
+           headers: { Authorization: `Bearer ${token}` },
+       });
+       if (!response.ok) {
+           const errData = await response.json().catch(() => null);
+           throw new Error(errData?.error ?? "Failed to accept invite");
+       }
+   }
 
-    async function handleDecline() {
-        const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8089/api/chat-group/invites/${notificationId}/decline`, {
-            method: "POST",
-            headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!response.ok) throw new Error("Failed to decline invite");
-    }
+   async function handleDecline() {
+       const token = localStorage.getItem("token");
+       const response = await fetch(`http://localhost:8089/api/chat-group/invites/${notificationId}/decline`, {
+           method: "POST",
+           headers: { Authorization: `Bearer ${token}` },
+       });
+       if (!response.ok) {
+           const errData = await response.json().catch(() => null);
+           throw new Error(errData?.error ?? "Failed to decline invite");
+       }
+   }
 
     if (loading) return <p>Loading invite...</p>;
     if (error || !invite) return <p>{error || "Invite not found."}</p>;

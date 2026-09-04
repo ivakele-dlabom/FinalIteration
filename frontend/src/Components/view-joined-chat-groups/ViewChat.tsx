@@ -16,11 +16,12 @@ export interface ViewChatProps {
     roomAvatarColor?: string;
     messages: ChatMessage[];
     onCompose?: () => void;
+    onDeleteMessage?: (messageId:string)=>void;
     isAdmin: boolean
     roomId?: string,
 }
 
-const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubtitle = "Group info", roomAvatarUrl, roomAvatarColor = "#c96a68", messages, onCompose,
+const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubtitle = "Group info", roomAvatarUrl, roomAvatarColor = "#c96a68", messages, onCompose, onDeleteMessage,
 
                                            }) => {
     const navigate = useNavigate();
@@ -117,6 +118,11 @@ const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubti
                 </span>
                             )}
                             <p className="view-chat__bubble-text">{message.text}</p>
+                            {message.isOwn &&(
+                                <button type="button" className="view-chat__delete-btn" onClick={()=> onDeleteMessage?.(message.id)}>
+                                    Delete message
+                                </button>
+                            )}
                         </div>
                     </div>
                 ))}

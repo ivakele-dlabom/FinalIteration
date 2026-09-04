@@ -9,6 +9,127 @@
     justify-content: center;
 }
 
+.quiz-confirm-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+}
+
+.quiz-confirm-modal{
+    background:white;
+    border-radius:16px;
+    padding:32px;
+    width:90%;
+    max-width:380px;
+    text-align:center;
+    position:relative;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.quiz-confirm-icon {
+    font-size: 2.5rem;
+    color: #3f5a37;
+    margin-bottom: 8px;
+}
+.quiz-confirm-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 20px;
+    line-height: 1.4;
+}
+.quiz-confirm-stats{
+    display:flex;
+    justify-content: space-around;
+    background:#d9e7d1;
+    border-radius:10px;
+    padding:14px 20px;
+    margin-bottom:14px;
+}
+.quiz-confirm-stat{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap:4px;
+}
+.quiz-confirm-stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #2f4229;
+}
+.quiz-confirm-stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2f4229;
+}
+.quiz-confirm-warning-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4caf50;
+    flex: none;
+}
+.quiz-confirm-cancel {
+    flex: 1;
+    background: #d9e7d1;
+    color: #2f4229;
+    border: none;
+    border-radius: 24px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.quiz-confirm-submit {
+    flex: 1;
+    background: #3f5a37;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.quiz-confirm-submit:hover {
+    background: #35492e;
+}
+.quiz-confirm-cancel:hover {
+    background: #c5d9bb;
+}
+.quiz-confirm-buttons {
+    display: flex;
+    gap: 12px;
+}
+.quiz-confirm-warning {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #333;
+    margin: 0 0 20px;
+}
+.quiz-confirm-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #1f2a1c;
+}
+
+.quiz-confirm-close{
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #333;
+}
 .quiz-taking-page--status {
     align-items: center;
     justify-content: center;

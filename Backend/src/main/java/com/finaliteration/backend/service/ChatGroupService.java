@@ -1,5 +1,8 @@
 package com.finaliteration.backend.service;
 
+import com.finaliteration.backend.dto.GroupInviteResponse;
+import com.finaliteration.backend.exception.ForbiddenActionException;
+import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.ChatGroup;
 import com.finaliteration.backend.model.FriendList;
 import com.finaliteration.backend.model.GroupMembership;
@@ -37,6 +40,7 @@ public class ChatGroupService {
         return chatGroupRepository.findByChatAdmin(user);
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public ChatGroup createChatGroup(String email, String name, String description, String visibility, MultipartFile photo) throws IOException {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
@@ -59,7 +63,17 @@ public class ChatGroupService {
                 .createdDate(LocalDate.now())
                 .build();
 
-        return chatGroupRepository.save(chatGroup);
+        ChatGroup savedGroup = chatGroupRepository.save(chatGroup);
+
+        GroupMembership adminMembership = GroupMembership.builder()
+                .userId(user.getUserId())
+                .roomId(savedGroup.getRoomId())
+                .joinedDate(LocalDate.now().atStartOfDay())
+                .memberStatus("active")
+                .build();
+        groupMembershipRepository.save(adminMembership);
+
+        return savedGroup;
     }
 
     public GroupMembership joinGroup(String email, Integer roomId) {
@@ -103,6 +117,19 @@ public class ChatGroupService {
 
         return chatGroupRepository.findAllById(roomIds);
     }
+    public List<ChatGroup> getDiscoverablePublicGroups(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        List<GroupMembership> memberships = groupMembershipRepository.findByUserId(user.getUserId());
+        List<Integer> joinedRoomIds = memberships.stream()
+                .map(GroupMembership::getRoomId)
+                .toList();
+
+        return chatGroupRepository.findByPublicStatus("public").stream()
+                .filter(group -> !joinedRoomIds.contains(group.getRoomId()))
+                .toList();
+    }
 
     @org.springframework.transaction.annotation.Transactional
     public void leaveGroup(String email, Integer roomId) {
@@ -115,10 +142,6 @@ public class ChatGroupService {
 
         groupMembershipRepository.deleteByUserIdAndRoomId(user.getUserId(), roomId);
     }
-
-    /**
-     * Returns the user's friends who are NOT already members of the given chat group.
-     */
     public List<User> getInvitableFriends(String email, Integer roomId) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
@@ -138,10 +161,6 @@ public class ChatGroupService {
                 .toList();
     }
 
-    /**
-     * Sends a chat group invite from the inviter (identified by email) to the friend (by userId).
-     * Creates a notification of type GROUP_INVITE linked to the chat group.
-     */
     public void inviteFriendToGroup(String inviterEmail, Integer roomId, Integer friendUserId) {
         User inviter = userRepository.findByEmail(inviterEmail)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + inviterEmail));
@@ -173,5 +192,70 @@ public class ChatGroupService {
                 .notificationId(saved.getNotificationId())
                 .build();
         userNotificationRepository.save(userNotification);
+    }
+
+    public GroupInviteResponse getGroupInvite(Integer notificationId, User currentUser) {
+        Notification notification = getNotificationOwnedByUser(notificationId, currentUser);
+        ChatGroup chatGroup = notification.getChatGroup();
+
+        if (chatGroup == null) {
+            throw new ResourceNotFoundException("This notification is not linked to a chat group");
+        }
+
+        return GroupInviteResponse.builder()
+                .notificationId(notification.getNotificationId())
+                .roomId(chatGroup.getRoomId())
+                .groupName(chatGroup.getGroupName())
+                .senderUsername(notification.getSender().getUsername())
+                .createdDate(chatGroup.getCreatedDate())
+                .publicStatus(chatGroup.getPublicStatus())
+                .build();
+    }
+
+    public void acceptGroupInvite(Integer notificationId, User currentUser) {
+        Notification notification = getNotificationOwnedByUser(notificationId, currentUser);
+        ChatGroup chatGroup = notification.getChatGroup();
+
+        if (chatGroup == null) {
+            throw new ResourceNotFoundException("This notification is not linked to a chat group");
+        }
+
+        if (!groupMembershipRepository.existsByUserIdAndRoomId(currentUser.getUserId(), chatGroup.getRoomId())) {
+            GroupMembership membership = GroupMembership.builder()
+                    .userId(currentUser.getUserId())
+                    .roomId(chatGroup.getRoomId())
+                    .joinedDate(LocalDate.now().atStartOfDay())
+                    .memberStatus("active")
+                    .build();
+            groupMembershipRepository.save(membership);
+        }
+
+        deleteNotificationForUser(notification, currentUser);
+    }
+
+    public void declineGroupInvite(Integer notificationId, User currentUser) {
+        Notification notification = getNotificationOwnedByUser(notificationId, currentUser);
+        deleteNotificationForUser(notification, currentUser);
+    }
+
+    private Notification getNotificationOwnedByUser(Integer notificationId, User currentUser) {
+        Notification notification = notificationRepository.findById(notificationId)
+                .orElseThrow(() -> new ResourceNotFoundException("Notification not found with id " + notificationId));
+
+        if (!"GROUP_INVITE".equals(notification.getType())) {
+            throw new ForbiddenActionException("This notification is not a group invite");
+        }
+
+        if (!notification.getRecipient().getUserId().equals(currentUser.getUserId())) {
+            throw new ForbiddenActionException("This invite does not belong to you");
+        }
+
+        return notification;
+    }
+
+    private void deleteNotificationForUser(Notification notification, User currentUser) {
+        userNotificationRepository.findByUserIdAndNotificationId(currentUser.getUserId(), notification.getNotificationId())
+                .ifPresent(userNotificationRepository::delete);
+        notificationRepository.delete(notification);
     }
 }

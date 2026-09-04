@@ -22,7 +22,12 @@ export default function ViewActivityInviteWrapper() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    useEffect(() => {
+   useEffect(() => {
+       if (!notificationId || isNaN(Number(notificationId))) {
+           setError("Invalid invite.");
+           setLoading(false);
+           return;
+       }
         async function fetchInvite() {
             try {
                 const token = localStorage.getItem("token");
@@ -58,7 +63,10 @@ export default function ViewActivityInviteWrapper() {
             },
             body: JSON.stringify({ joinChatGroup }),
         });
-        if (!response.ok) throw new Error("Failed to accept invite");
+        if (!response.ok) {
+            const errData = await response.json().catch(() => null);
+            throw new Error(errData?.error ?? "Failed to accept invite");
+        }
     }
 
     async function handleDecline() {
@@ -67,7 +75,10 @@ export default function ViewActivityInviteWrapper() {
             method: "POST",
             headers: { Authorization: `Bearer ${token}` },
         });
-        if (!response.ok) throw new Error("Failed to decline invite");
+        if (!response.ok) {
+            const errData = await response.json().catch(() => null);
+            throw new Error(errData?.error ?? "Failed to decline invite");
+        }
     }
 
     if (loading) return <p>Loading invite...</p>;

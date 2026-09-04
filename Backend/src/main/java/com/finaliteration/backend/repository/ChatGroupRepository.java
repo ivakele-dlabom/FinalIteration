@@ -11,4 +11,5 @@ import java.util.List;
 public interface ChatGroupRepository extends JpaRepository<ChatGroup, Integer> {
 
     List<ChatGroup> findByChatAdmin(User chatAdmin);
+    List<ChatGroup> findByPublicStatus(String publicStatus);
 }

@@ -3,10 +3,8 @@ import type {FormEvent} from "react";
 import "./AddBadge.css"
 import PhotoUpload from "./PhotoUpload.tsx";
 import Navbar from "../navBar/NavBar.tsx";
+import SearchExistingBadges from "./SearchExistingBadges.tsx";
 
-type Badge={name:string;
-description:string;
-photo: File|null;}
 export default function AddBadge(){
 
         const[badgeName, setBadgeName]=useState("");
@@ -41,12 +39,14 @@ export default function AddBadge(){
                   });
 
                  if (!response.ok) {
-                     const errData = await response.json();
-                     if (errData.error) {
-                         setError(errData.error);
-                     } else {
-                         setError("Failed to save badge.");
+                     let message = "Failed to save badge.";
+                     try {
+                         const errData = await response.json();
+                         message = errData.error ?? message;
+                     } catch {
+
                      }
+                     setError(message);
                      return;
                  }
 
@@ -68,31 +68,37 @@ export default function AddBadge(){
         return(
             <>
             <Navbar/>
-            <div className="add-badge-body">
-                <form className="add-badge-page" onSubmit={handleSave}>
-
-                <div className="add-badge-heading">
-                    <h1> ADD BADGE</h1>
+            <div className="add-badge-layout">
+                <div className="add-badge-search-column">
+                    <SearchExistingBadges/>
                 </div>
 
-                <div className="add-badge-details">
-                    <label className="badge-name-label">Badge Name:</label>
-                    <input id ="name" className="add-badge-input" type = "text" value={badgeName} onChange={(e)=> setBadgeName(e.target.value)}/>
+                <div className="add-badge-body">
+                    <form className="add-badge-page" onSubmit={handleSave}>
 
-                    <label className="badge-description">Description:</label>
-                    <input id ="description" className="add-badge-input" type = "text" value={badgeDescr} onChange={(e)=> setBadgeDescr(e.target.value)}/>
-
-                   <label className="badge-photo">Photo:</label>
-                   <PhotoUpload value={badgeImg} onChange={setBadgeImg} inputId="badge-photo-input"/>
-                   {error && <p className="add-badge-error">{error}</p>}
-                         <div className="add-badge-buttons">
-                        <button className="add-badge-btn-save" type = "submit">SAVE</button>
-                        <button className="add-badge-btn-cancel" onClick={handleCancel} type = "button">CANCEL</button>
-
+                    <div className="add-badge-heading">
+                        <h1> ADD BADGE</h1>
                     </div>
-                </div>
 
-</form>
+                    <div className="add-badge-details">
+                        <label className="badge-name-label">Badge Name:</label>
+                        <input id ="name" className="add-badge-input" type = "text" value={badgeName} onChange={(e)=> setBadgeName(e.target.value)}/>
+
+                        <label className="badge-description">Description:</label>
+                        <input id ="description" className="add-badge-input" type = "text" value={badgeDescr} onChange={(e)=> setBadgeDescr(e.target.value)}/>
+
+                       <label className="badge-photo">Photo:</label>
+                       <PhotoUpload value={badgeImg} onChange={setBadgeImg} inputId="badge-photo-input"/>
+                       {error && <p className="add-badge-error">{error}</p>}
+                             <div className="add-badge-buttons">
+                            <button className="add-badge-btn-save" type = "submit">SAVE</button>
+                            <button className="add-badge-btn-cancel" onClick={handleCancel} type = "button">CANCEL</button>
+
+                        </div>
+                    </div>
+
+    </form>
+                </div>
             </div>
                 </>
 

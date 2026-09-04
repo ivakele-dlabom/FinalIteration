@@ -7,7 +7,7 @@ import { fetchData } from "@/lib/utils.ts";
 import {useUser} from "@/context/UserContext.tsx";
 import { toast } from "@/Components/ui/toast.tsx";
 import ManageChatGroupWrapper from "@/Components/manage-chat-group/ManageChatGroupWrapper.tsx";
-import {useNavigate} from "react-router-dom";
+import {useNavigate, useLocation} from "react-router-dom";
 import {SendGroupInviteModal} from "@/Components/send-group-invite/SendGroupInviteModal.tsx";
 import Navbar from "@/Components/navBar/NavBar.tsx";
 
@@ -51,6 +51,7 @@ export const ViewJoinedChatGroupWrapper = () => {
     const [isSending, setIsSending] = useState(false);
     const {user} = useUser();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const loadMessages = async (roomId: string) => {
         try {
@@ -113,6 +114,24 @@ export const ViewJoinedChatGroupWrapper = () => {
         }
     };
 
+    const handleDeleteMessage=async (messageId:string) =>{
+        try{
+            const res=await fetchData("DELETE", `/api/messages/${messageId}`,undefined);
+            if (!res.ok){
+                const errorData=await res.json();
+                throw new Error(errorData.error || "Failed to delete message");
+            }
+            await loadMessages(activeRoomId);
+        }catch (err:any){
+            console.error(err);
+            toast.add({
+                type:"error",
+                description:err.message || "Could not delete message.",
+                priority:"high",
+            });
+        }
+    };
+
     useEffect(() => {
         if (!user) return;
 
@@ -131,9 +150,14 @@ export const ViewJoinedChatGroupWrapper = () => {
                 }));
                 setRooms(mappedRooms);
 
-                if (data.length > 0) {
-                    setActiveRoomId(data[0].roomId);
-                    loadMessages(data[0].roomId);
+                const requestedRoomId = (location.state as { roomId?: string } | null)?.roomId;
+                const initialRoomId = requestedRoomId && data.some((g) => g.roomId === requestedRoomId)
+                    ? requestedRoomId
+                    : data[0]?.roomId;
+
+                if (initialRoomId) {
+                    setActiveRoomId(initialRoomId);
+                    loadMessages(initialRoomId);
                 }
             } catch (err) {
                 console.error(err);
@@ -166,6 +190,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     roomSubtitle={activeGroup?.groupInfo ?? "Group info"}
                     messages={messages}
                     onCompose={() => setComposeOpen(true)}
+                    onDeleteMessage={handleDeleteMessage}
                     isAdmin={(user?.userId == activeGroup?.chatAdmin)}
                 />
                 <ComposeMessageModal

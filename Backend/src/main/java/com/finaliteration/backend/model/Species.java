@@ -66,6 +66,10 @@ public class Species {
     @Getter @Setter
     private String habitat;
 
+    @Column(name = "generalHabits", length = 3000)
+    @Getter @Setter
+    private String generalHabits;
+
     @Column (name = "identifyingFeatures", nullable = false, length = 2000)
     @Getter @Setter
     private String identifyingFeatures;
@@ -80,8 +84,8 @@ public class Species {
 
     @Column (name = "rangeDesc", nullable = false, length = 3000)
     @Getter @Setter
-
     private String rangeDesc;
+
     @OneToMany(mappedBy = "speciesID")
     private Set<AnimalFact> animalfacts = new LinkedHashSet<>();
 

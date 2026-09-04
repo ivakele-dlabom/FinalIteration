@@ -46,12 +46,12 @@ public class SpeciesService {
     @Transactional(readOnly = true)
     public List<SpeciesSearchResponse> getAllSpeciesSearchNames()
     { List<Species> speciesList = speciesRepository.findAll();
-      List<SpeciesSearchResponse> speciesSearchResponses = new ArrayList<>();
+        List<SpeciesSearchResponse> speciesSearchResponses = new ArrayList<>();
 
         for (Species curSpecies : speciesList)
-        {speciesSearchResponses.add(new SpeciesSearchResponse(curSpecies.getSpeciesId(),curSpecies.getCommonName(), curSpecies.getScientificName()));}
+        {speciesSearchResponses.add(new SpeciesSearchResponse(curSpecies.getSpeciesId(),curSpecies.getCommonName(), curSpecies.getScientificName(), curSpecies.getAnimalType()));}
 
-      return speciesSearchResponses;
+        return speciesSearchResponses;
     }
 
     @Transactional(readOnly = true)
@@ -66,10 +66,18 @@ public class SpeciesService {
         );
         return response;
     }
-
     public SpeciesResponse createSpecies(SpeciesRequest speciesRequest) throws IOException {
         AnimalGroup animalGroup = animalGroupRepository.findById(speciesRequest.getAnimalId())
                 .orElseThrow(() -> new ResourceNotFoundException("AnimalGroup not found with id " + speciesRequest.getAnimalId()));
+
+        if (speciesRequest.getScientificName() != null
+                && speciesRepository.existsByScientificNameIgnoreCase(speciesRequest.getScientificName())) {
+            throw new IllegalArgumentException("An animal with this scientific name already exists");
+        }
+
+        if (speciesRequest.getRangeMapFile() == null || speciesRequest.getRangeMapFile().isEmpty()) {
+            throw new IllegalArgumentException("Range map is required");
+        }
 
         Species species = new Species();
         species.setAnimalGroup(animalGroup);
@@ -89,7 +97,6 @@ public class SpeciesService {
         response.setPhotoURLs(photoResponses.stream().map(SpeciesPhotoResponse::getPhotoURL).toList());
         return response;
     }
-
     public SpeciesResponse updatedSpecies(Integer speciesID, SpeciesRequest speciesRequest) throws IOException {
         Species species = getSpeciesEntityById(speciesID);
 
@@ -159,6 +166,7 @@ public class SpeciesService {
         species.setVoice(speciesRequest.getVoice());
         species.setDiet(speciesRequest.getDiet());
         species.setHabitat(speciesRequest.getHabitat());
+        species.setGeneralHabits(speciesRequest.getGeneralHabits());
         species.setBreeding(speciesRequest.getBreeding());
         species.setIdentifyingFeatures(speciesRequest.getIdentifyingFeatures());
         species.setSimilarSpecies(speciesRequest.getSimilarSpecies());
@@ -209,4 +217,5 @@ public class SpeciesService {
             throw new IllegalArgumentException("Range desc is required");
         }
     }
+
 }

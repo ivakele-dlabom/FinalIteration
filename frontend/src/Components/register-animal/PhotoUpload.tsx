@@ -11,6 +11,8 @@ type PhotoUploadProps = {
 export default function PhotoUpload({ value, onChange, inputId = "photo-upload-input" }: PhotoUploadProps) {
     const [imageSrc, setImageSrc] = useState<string | null>(null);
     const [isDragging, setIsDragging] = useState(false);
+    const [error, setError] = useState("");
+
     useEffect(() => {
         if (!value) {
             setImageSrc(null);
@@ -23,9 +25,10 @@ export default function PhotoUpload({ value, onChange, inputId = "photo-upload-i
 
     const processFile = useCallback((file: File | undefined) => {
         if (file && file.type.startsWith("image/")) {
+            setError("");
             onChange(file);
         } else if (file) {
-            alert("Invalid file type!");
+            setError("Please select an image file.");
         }
     }, [onChange]);
 
@@ -72,6 +75,7 @@ export default function PhotoUpload({ value, onChange, inputId = "photo-upload-i
                 style={{ display: "none" }}
                 onChange={handleFileSelect}
             />
+            {error && <p className="photo-upload-error">{error}</p>}
         </div>
     );
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bell } from "lucide-react";
 import { useUser } from "../../context/UserContext.tsx";
+import "./NotificationBell.css";
 
 type NotificationItem = {
     notificationId: number;
@@ -54,64 +55,119 @@ export default function NotificationBell() {
             console.error(err);
         }
     }
+    async function handleDeleteOne(notificationId: number) {
+        if (!user?.email) return;
+        try {
+            const token = localStorage.getItem("token");
+            await fetch(`http://localhost:8089/api/notifications/${user.email}/${notificationId}`, {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            setNotifications((prev) => prev.filter((n) => n.notificationId !== notificationId));
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    function handleStartQuiz() {
+        setIsOpen(false);
+        navigate("/quiz/CHALLENGE");
+    }
 
     function handleNotificationClick(n: NotificationItem) {
         setIsOpen(false);
         if (n.type === "ACTIVITY_INVITE") {
             navigate(`/activity-invite/${n.notificationId}`);
+        } else if (n.type === "GROUP_INVITE") {
+            navigate(`/group-invite/${n.notificationId}`);
         }
     }
 
+    function formatTimeAgo(dateToSend: string, timeToSend: string): string {
+        const sentAt = new Date(`${dateToSend}T${timeToSend}`);
+        const diffMs = Date.now() - sentAt.getTime();
+        const diffMins = Math.floor(diffMs / 60000);
+        if (diffMins < 60) return `${diffMins}m ago`;
+        const diffHours = Math.floor(diffMins / 60);
+        if (diffHours < 24) return `${diffHours}h ago`;
+        const diffDays = Math.floor(diffHours / 24);
+        return `${diffDays}d ago`;
+    }
+
     return (
-        <div className="relative">
+        <div className="notif-bell-container">
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
                 aria-label="Notifications"
-                className="relative hover:text-neutral-950"
+                className="notif-bell-button"
             >
-                <Bell className="h-6 w-6" fill="currentColor" />
+                <Bell className="notif-bell-icon" />
                 {notifications.length > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
-                        {notifications.length}
-                    </span>
+                    <span className="notif-bell-badge">{notifications.length}</span>
                 )}
             </button>
 
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-lg bg-green-900 text-white shadow-lg z-50">
-                    <div className="flex items-center justify-between border-b border-green-700 px-4 py-3">
-                        <span className="font-semibold">Notifications</span>
-                        {notifications.length > 0 && (
-                            <button
-                                type="button"
-                                onClick={handleClearAll}
-                                className="text-xs rounded bg-green-700 px-2 py-1 hover:bg-green-600"
-                            >
-                                Clear all
-                            </button>
-                        )}
-                    </div>
+                <div className="notif-dropdown">
+                    <h2 className="notif-dropdown-title">Notifications</h2>
 
-                    {loading && <p className="px-4 py-3 text-sm text-green-100">Loading...</p>}
+                    {loading && <p className="notif-status">Loading...</p>}
 
                     {!loading && notifications.length === 0 && (
-                        <p className="px-4 py-3 text-sm text-green-100">No notifications yet</p>
+                        <p className="notif-status">No notifications yet</p>
                     )}
 
-                    {!loading &&
-                        notifications.map((n) => (
-                            <div
-                                key={n.notificationId}
-                                onClick={() => handleNotificationClick(n)}
-                                className="cursor-pointer border-b border-green-800 px-4 py-3 last:border-0 hover:bg-green-800"
-                            >
-                                <p className="text-sm">{n.description}</p>
-                                <p className="mt-1 text-xs text-green-200">
-                                    {n.dateToSend} · {n.timeToSend}
-                                </p>
-                            </div>
-                        ))}
+                    {!loading && notifications.length > 0 && (
+                        <div className="notif-list">
+                            {notifications.map((n) => (
+                                <div
+                                    key={n.notificationId}
+                                    onClick={() => handleNotificationClick(n)}
+                                    className="notif-card"
+                                >
+                                    <div className="notif-card-header">
+                                        <span className="notif-card-desc">{n.description}</span>
+                                        <span className="notif-card-time">
+                                            {formatTimeAgo(n.dateToSend, n.timeToSend)}
+                                        </span>
+                                    </div>
+
+                                    {n.type === "QUIZ_OPENING" && (
+                                        <p className="notif-card-detail">Opens at {n.timeToSend}</p>
+                                    )}
+                                    {n.type === "QUIZ_CLOSING" && (
+                                        <p className="notif-card-detail">Closes at {n.timeToSend}</p>
+                                    )}
+
+                                    <div className="notif-card-actions" onClick={(e) => e.stopPropagation()}>
+                                        {n.type === "QUIZ_OPENING" && (
+                                            <button
+                                                type="button"
+                                                onClick={handleStartQuiz}
+                                                className="notif-btn notif-btn-start"
+                                            >
+                                                Start quiz
+                                            </button>
+                                        )}
+                                        <button
+                                            type="button"
+                                            onClick={() => handleDeleteOne(n.notificationId)}
+                                            className="notif-btn notif-btn-delete"
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {notifications.length > 0 && (
+                        <button type="button" onClick={handleClearAll} className="notif-clear-all">
+                            Clear all
+                        </button>
+                    )}
                 </div>
             )}
         </div>

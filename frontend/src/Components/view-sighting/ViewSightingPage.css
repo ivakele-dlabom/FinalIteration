@@ -11,32 +11,34 @@
 }
 
 /*Species block*/
-.species-block{
+.view-species-block{
     display: flex;
+    width:100%;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     background: #57754b;
-    width:350px;
+    max-width:400px;
     height: 550px;
-    padding: 10px;
-
+    border-radius: 5px;
 }
-.sp-img{
-    width:350px;
-    height:380px;
+.view-sp-img{
+   max-width: 100%;
+    height:320px;
     object-fit: fill;
     border: 2px solid #3c502e;
     border-radius: 10px;
     align-self: center;
 }
 
-.species-title{
+.view-species-title{
     font-weight: bold;
     color: white;
     font-size: 22px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     border-bottom: 2px #E0EFD9 solid;
-    margin-left: 7px;
-    margin-right: 7px;
+    width: 100%;
+    text-align: center;
 }
 
 .info-page-title{
@@ -45,21 +47,29 @@
     font-size: 20px;
     margin-bottom: 10px;
     border-bottom: 2px #E0EFD9 solid;
-    margin-left: 7px;
-    margin-right: 7px;
     padding-top: 10px;
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 100%;
+    text-align: center;
 }
 
-.view-button{
-    color: #E0EFD9;
+.species-page-view-button{
+    color: white;
     background-color: #7fa96c;
+    border: 3px solid #7fa96c;
     font-size: 15px;
     font-weight: bold;
     border-radius: 10px;
-    width: 200px;
-    height: 40px;
+    width: 220px;
+    height: 45px;
     margin-top: 3px;
     margin-bottom: 3px;
+    margin-left:80px;
+}
+
+.species-page-view-button:hover{
+    border-color: #E0EFD9;
 }
 
 /*Sightings list*/
@@ -120,15 +130,14 @@
 
 .buttons{
 display: flex;
-
-}
-
-.sighting-edit-button{
     font-size: 15px;
     font-weight: bold;
     font-style: normal;
-    color: #cfe1c6;
+    color: white;
     text-align: center;
+}
+
+.sighting-edit-button{
     border: 3px solid #7fa96c;
     padding: 2px;
     background-color : #7fa96c;
@@ -138,6 +147,24 @@ display: flex;
     margin-right: 15px;
 }
 
+.sighting-picture-button{
+    border: 3px solid #7fa96c;
+    padding: 2px;
+    background-color : #7fa96c;
+    border-radius: 5px;
+    width: 140px;
+    height: 35px;
+    margin-right: 15px;
+}
+
+.sighting-edit-button:hover{
+    border-color: #E0EFD9;
+}
+
+.sighting-delete-button:hover{
+    border-color: #E0EFD9;
+}
+
 .sighting-delete-button{
     width: 50px;
     border-radius: 5px;
@@ -145,12 +172,22 @@ display: flex;
     stroke-width: 2px;
     color: #E0EFD9;
     background: #3c502e;
+    border: 3px solid #3c502e;
     align-self: center;
     align-content: center;
     display: block;
 }
 
 .sighting-delete-symbol{
-    width: 50px;
+    width: 45px;
     height:30px;
+}
+
+.sighting-picture{
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid #3c502e;
+    margin-bottom: 10px;
 }

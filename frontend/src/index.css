@@ -88,8 +88,13 @@
   /*min-height: 100svh;*/
 }
 
-body {
-  margin: 0;
+/*body {*/
+/*  margin: 0;*/
+/*}*/
+html,body{
+  background-color:#628553;
+  margin:0;
+  padding:0;
 }
 
 /*:root {

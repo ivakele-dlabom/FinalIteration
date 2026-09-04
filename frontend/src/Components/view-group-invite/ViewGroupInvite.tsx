@@ -30,7 +30,7 @@ export default function ViewGroupInvite({ invite, onAccept, onDecline, onDone }:
             await onAccept();
             setShowAccept(true);
         } catch (err) {
-            setError("Could not accept the invite. Please try again.");
+            setError(err instanceof Error ? err.message :"Could not accept the invite. Please try again.");
             console.error(err);
         }
     }
@@ -45,10 +45,11 @@ export default function ViewGroupInvite({ invite, onAccept, onDecline, onDone }:
             setShowDecline(false);
             onDone();
         } catch (err) {
-            setError("Could not decline the invite. Please try again.");
+            setError(err instanceof Error ? err.message :"Could not decline the invite. Please try again.");
             console.error(err);
         }
     }
+
 
     return (
         <>

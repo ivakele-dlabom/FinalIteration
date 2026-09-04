@@ -28,6 +28,12 @@ public class SightingController {
         return ResponseEntity.ok(sightings);
     }
 
+    @GetMapping("/recent")
+    public ResponseEntity<List<SightingResponse>> getRecentSightingsByUserId(@AuthenticationPrincipal User user) {
+        List<SightingResponse> response = sightingService.getSightingByUserId(user);
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/by-list/{listId}")
     public ResponseEntity<List<SightingResponse>> getSightingsByListID(@PathVariable Integer listId) {
         if(listId == null)
@@ -71,8 +77,8 @@ public class SightingController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{sightingId}")
-    public ResponseEntity<SightingResponse> updateSighting(@PathVariable Integer sightingId, @RequestBody SightingRequest sightingRequest) throws IOException {
+    @PutMapping(value = "/{sightingId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<SightingResponse> updateSighting(@PathVariable Integer sightingId, @ModelAttribute SightingRequest sightingRequest) throws IOException {
         SightingResponse response = sightingService.updateSighting(sightingId,sightingRequest);
         return ResponseEntity.ok(response);
     }

@@ -5,35 +5,97 @@
 
 .animals-list-title {
     text-align: center;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
     color: white;
-    padding: 20px 0;
+    padding-top: 10px;
     border-bottom: 2px solid #E0EFD9;
-    margin: 0 20px;
+
 }
 
-.animals-list-buttons {
+.animals-list-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    max-width: 1100px;
+    justify-self: center;
+}
+
+/* Each animal group block */
+.animal-group-block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #57754b;
+    border-radius: 8px;
+    padding: 15px 25px;
+    min-height: 100px;
+}
+
+/* Image rows on each side */
+.animal-group-images {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.animal-group-images-left {
+    justify-content: flex-start;
+}
+
+.animal-group-images-right {
+    justify-content: flex-end;
+}
+
+.animal-group-image {
+    height: 80px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+}
+
+/* Center column: underlined title above button */
+.animal-group-center {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
-    padding: 40px 20px;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 0 20px;
+}
+
+.animal-group-title {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 2px solid #E0EFD9;
+    padding-bottom: 5px;
+    padding-left: 40px;
+    padding-right: 40px;
+    margin: 0;
+    white-space: nowrap;
 }
 
 .animal-group-button {
-    color: #E0EFD9;
+    color: white;
     background-color: #7fa96c;
-    font-size: 20px;
+    font-size: 15px;
     font-weight: bold;
     border-radius: 8px;
-    width: 300px;
-    height: 60px;
+    width: 200px;
+    height: 45px;
     cursor: pointer;
-    border: 2px solid #57754b;
-    transition: background-color 0.2s;
+    border: 2px solid #7fa96c;
+    transition: border-color 0.2s;
 }
 
 .animal-group-button:hover {
-    background-color: #57754b;
+    border-color: #E0EFD9;
 }

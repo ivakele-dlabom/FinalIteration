@@ -52,4 +52,9 @@ public class NotificationService {
                 .timeToSend(notification.getTimeToSend())
                 .build();
     }
+
+    public void deleteOneForUser(String email,Integer notificationId){
+        User user=userRepository.findByEmail(email).orElseThrow(()->new RuntimeException("User with email: " + email + "not found"));
+        userNotificationRepository.deleteByUserIdAndNotificationId(user.getUserId(),notificationId);
+    }
 }

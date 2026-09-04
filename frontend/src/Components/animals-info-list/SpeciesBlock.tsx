@@ -16,6 +16,9 @@ export default function SpeciesBlock(species: SpeciesByAnGroupResponse) {
         navigate(`/species-info/${species.speciesId}`);
     }
 
+    if(species == null)
+        return
+
     return (
         <div className={"species-block"}>
             {species.image && (
@@ -26,8 +29,8 @@ export default function SpeciesBlock(species: SpeciesByAnGroupResponse) {
                 />
             )}
             <div className={"species-block-info"}>
-                <p className={"species-name"}>{species.name}</p>
-                <p className={"species-scientific-name"}>{species.scientificName}</p>
+                <p className={"list-species-name"}>{species.name}</p>
+                <p className={"list-species-scientific-name"}>{species.scientificName}</p>
                 <button className="view-button" onClick={handleClick}>VIEW ENTRY</button>
             </div>
         </div>
