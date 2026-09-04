@@ -180,12 +180,14 @@ export default function ActivityDetailsWrapper({ className, activityId, onActivi
         <>
             <EventDetail
                 className={"h-full overflow-y-auto " + (className ?? "")}
+                activityId={activityId}
                 coverImageUrl={Cover}
                 title={activity.title}
                 date={activity.activityDate}
                 memberCount={String(members.length)}
                 timeRange={activity.activityTime?.slice(0, 5) ?? ""}
                 organiser={{
+                    userId: admin?.userId? "": String(admin?.userId),
                     name: organiserName,
                     role: activity.visibility === "public" ? "Public activity" : "Private activity",
                     avatarInitial: organiserName.charAt(0).toUpperCase(),

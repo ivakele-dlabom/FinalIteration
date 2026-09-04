@@ -1,4 +1,6 @@
 import "./ActivitiesList.css";
+import {Plus} from "lucide-react";
+import {useNavigate} from "react-router-dom";
 
 export interface Activity {
   id: string;
@@ -21,10 +23,15 @@ export default function ActivitiesList({
   onView,
     className,
 }: ActivitiesListProps) {
+    const navigate = useNavigate();
   return (
     <div className={"activities-list h-full overflow-y-auto " + className}>
-      <h1 className="activities-heading">{heading}</h1>
+      <h1 className="activities-heading font-agrandir font-bold">{heading}</h1>
       <hr className="activities-divider" />
+        <button onClick={() => navigate("/create-activity")} className={"absolute left-80 hover:cursor-pointer hover:scale-105 top-36 flex flex-row bg-[#7c9c6c] p-2 rounded-md  items-center justify-center gap-2 text-lg text-white "}>
+            <Plus className={"size-6 fill-amber-50"}/>
+            <span className={"p-1/2 font-medium"}>Create activity</span>
+        </button>
 
       <ul className="activities-items">
         {activities.map((activity) => (
@@ -38,7 +45,7 @@ export default function ActivitiesList({
             </div>
 
             <div className="activity-info">
-              <span className="activity-title">{activity.title}</span>
+              <span className="activity-title font-agrandir">{activity.title}</span>
               <span className="activity-date">Date: {activity.date}</span>
               <span className="activity-time">Time: {activity.time}</span>
             </div>
