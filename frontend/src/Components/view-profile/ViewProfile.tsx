@@ -127,7 +127,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
                             <button
                                 type="button"
                                 className="view-profile__view-btn"
-                                onClick={() => onViewBadge?.(achievement.id)}
+                                onClick={() => { navigate(`/badges`)}}
                             >
                                 View Badge
                             </button>
@@ -152,4 +152,3 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
 };
 
 export default ViewProfile;
-

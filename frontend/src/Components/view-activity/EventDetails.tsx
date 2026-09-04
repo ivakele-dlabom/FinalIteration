@@ -1,7 +1,10 @@
 import "./EventDetail.css";
 import {Calendar, Clock,  UserPlus, Users} from "lucide-react";
+import {useUser} from "@/context/UserContext.tsx";
+import {useNavigate} from "react-router-dom";
 
 export interface EventOrganiser {
+    userId: string;
     name: string;
     role: string;
     avatarUrl?: string;
@@ -23,10 +26,12 @@ export interface EventDetailProps {
     onLeaveActivity?: () => void;
     onJoinActivity?: () => void;
     className?: string
+    activityId: string
 }
 
 export default function EventDetail({
                                         coverImageUrl,
+    activityId,
                                         title,
                                         date,
                                         memberCount,
@@ -41,13 +46,15 @@ export default function EventDetail({
                                         onJoinActivity,
                                         className,
                                     }: EventDetailProps) {
+    const {user} = useUser();
+    const navigate = useNavigate();
     return (
         <article className={"event-detail " + className}>
             <div className="event-cover h-100">
                 <img src={coverImageUrl} alt={title} />
             </div>
             <div className={"p-4"}>
-                <h1 className="event-title">{title}</h1>
+                <h1 className="event-title font-agrandir">{title}</h1>
 
                 <div className="event-stats">
                     <div className="event-stat">
@@ -74,7 +81,7 @@ export default function EventDetail({
                 </div>
 
                 <section className="event-organiser-section">
-                    <h2 className="event-subheading">Organised by</h2>
+                    <h2 className="event-subheading font-agrandir">Organised by</h2>
                     <div className="event-organiser-row">
                         <div className="event-organiser-info">
                             <div className="event-avatar" aria-hidden="true">
@@ -89,7 +96,7 @@ export default function EventDetail({
                                 <span className="event-organiser-role">{organiser.role}</span>
                             </div>
                         </div>
-                        {!isFriend && (
+                        {(!isFriend && organiser.name != user?.username) && (
                             <button
                                 type="button"
                                 className="event-add-friend-btn"
@@ -102,14 +109,14 @@ export default function EventDetail({
                 </section>
 
                 <section className="event-about-section">
-                    <h2 className="event-subheading">About This Activity</h2>
+                    <h2 className="event-subheading font-agrandir-narrow">About This Activity</h2>
                     <p className="event-description">{description}</p>
                 </section>
 
                 {isMember ? (
                     <button
                         type="button"
-                        className="event-leave-btn"
+                        className="event-leave-btn font-agrandir-narrow"
                         onClick={onLeaveActivity}
                         disabled={isProcessing}
                     >
@@ -118,13 +125,23 @@ export default function EventDetail({
                 ) : (
                     <button
                         type="button"
-                        className="event-join-btn"
+                        className="event-join-btn font-agrandir-narrow"
                         onClick={onJoinActivity}
                         disabled={isProcessing}
                     >
                         {isProcessing ? "Joining..." : "Join activity"}
                     </button>
                 )}
+                {organiser.name == user?.username &&
+                    <button
+                        type="button"
+                        className="event-join-btn font-agrandir-narrow mt-2"
+                        onClick={() => navigate(`/update-activity/${activityId}`)}
+                        disabled={isProcessing}
+                    >
+                        Update activity
+                    </button>
+                }
             </div>
         </article>
     );

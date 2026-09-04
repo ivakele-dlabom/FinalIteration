@@ -9,6 +9,7 @@ import { toast } from "@/Components/ui/toast.tsx";
 import ManageChatGroupWrapper from "@/Components/manage-chat-group/ManageChatGroupWrapper.tsx";
 import {useNavigate} from "react-router-dom";
 import {SendGroupInviteModal} from "@/Components/send-group-invite/SendGroupInviteModal.tsx";
+import Navbar from "@/Components/navBar/NavBar.tsx";
 
 interface ChatGroup {
     roomId: string;
@@ -151,27 +152,30 @@ export const ViewJoinedChatGroupWrapper = () => {
     const activeGroup = chatGroups.find((g) => g.roomId === activeRoomId);
 
     return (
-        <div className={"view-joined-chat-group-wrapper_div"}>
-            <ChatGroupsList
-                rooms={rooms}
-                activeRoomId={activeRoomId}
-                onSelectRoom={handleRoomSelect}
-            />
-            <ViewChat
-                roomName={activeGroup?.groupName ?? "Select a chat"}
-                roomId={activeGroup?.roomId?? ""}
-                roomSubtitle={activeGroup?.groupInfo ?? "Group info"}
-                messages={messages}
-                onCompose={() => setComposeOpen(true)}
-                isAdmin={(user?.userId == activeGroup?.chatAdmin)}
-            />
-            <ComposeMessageModal
-                isOpen={composeOpen}
-                roomName={activeGroup?.groupName ?? "Chat"}
-                onClose={() => setComposeOpen(false)}
-                onSend={handleSendMessage}
-                isSending={isSending}
-            />
+        <div className={"view-joined-chat-group-wrapper_div flex flex-row"}>
+            <Navbar/>
+            <section className={"flex flex-row h-dvh"}>
+                <ChatGroupsList
+                    rooms={rooms}
+                    activeRoomId={activeRoomId}
+                    onSelectRoom={handleRoomSelect}
+                />
+                <ViewChat
+                    roomName={activeGroup?.groupName ?? "Select a chat"}
+                    roomId={activeGroup?.roomId?? ""}
+                    roomSubtitle={activeGroup?.groupInfo ?? "Group info"}
+                    messages={messages}
+                    onCompose={() => setComposeOpen(true)}
+                    isAdmin={(user?.userId == activeGroup?.chatAdmin)}
+                />
+                <ComposeMessageModal
+                    isOpen={composeOpen}
+                    roomName={activeGroup?.groupName ?? "Chat"}
+                    onClose={() => setComposeOpen(false)}
+                    onSend={handleSendMessage}
+                    isSending={isSending}
+                />
+            </section>
             <SendGroupInviteModal/>
             { user?.userId == activeGroup?.chatAdmin?
             <ManageChatGroupWrapper

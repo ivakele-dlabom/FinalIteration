@@ -25,7 +25,7 @@ const ChatGroupsList: React.FC<ChatGroupsListProps> = ({
                                                          onSelectRoom,
                                                      }) => {
     return (
-        <div className="chat-rooms w-[40%]">
+        <div className="chat-rooms h-dvh w-[40%]">
             <div className="chat-rooms__header">
                 <h2 className="chat-rooms__title">{title}</h2>
             </div>

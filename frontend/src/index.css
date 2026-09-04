@@ -1,5 +1,88 @@
 @import "tailwindcss";
 
+/* ---------- Agrandir font family ---------- */
+@font-face {
+  font-family: "Agrandir";
+  src: url("/fonts/Agrandir-GrandLight.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Agrandir";
+  src: url("/fonts/Agrandir-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Agrandir";
+  src: url("/fonts/Agrandir-TextBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Agrandir";
+  src: url("/fonts/Agrandir-GrandHeavy.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Agrandir";
+  src: url("/fonts/Agrandir-ThinItalic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Agrandir";
+  src: url("/fonts/Agrandir-WideBlackItalic.otf") format("opentype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Distinct display cuts registered as their own families */
+@font-face {
+  font-family: "Agrandir Narrow";
+  src: url("/fonts/Agrandir-Narrow.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Agrandir Tight";
+  src: url("/fonts/Agrandir-Tight.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Agrandir Wide";
+  src: url("/fonts/Agrandir-WideLight.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Expose the fonts as Tailwind theme tokens (Tailwind v4 CSS config).
+   Usage in components: className="font-agrandir", "font-agrandir-narrow", etc. */
+@theme {
+  --font-agrandir: "Agrandir", "Segoe UI", system-ui, sans-serif;
+  --font-agrandir-narrow: "Agrandir Narrow", "Agrandir", sans-serif;
+  --font-agrandir-tight: "Agrandir Tight", "Agrandir", sans-serif;
+  --font-agrandir-wide: "Agrandir Wide", "Agrandir", sans-serif;
+}
+
 #root {
   width: 100%;
   /*min-height: 100svh;*/
