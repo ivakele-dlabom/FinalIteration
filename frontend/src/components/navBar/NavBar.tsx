@@ -20,8 +20,8 @@ export default function Navbar() {
 
   return (
       <div className={"flex-row gap-2"}>
-        <nav className="w-full bg-[#E0EFD9]/80 px-6 sm:px-10 py-4 border-b-2 border-[#7FA96C]">
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 flex-wrap">
+        <nav className="w-full bg-[#E0EFD9] px-3 sm:px-4 py-4 border-b-2 border-[#7FA96C]">
+            <div className="flex items-center justify-between gap-4 flex-wrap w-full">
                 <button onClick={() => navigate("/home")}
                         className="hover:cursor-pointer font-serif text-2xl sm:text-3xl text-[#3C502E] shrink-0">
                     MadibazWild
