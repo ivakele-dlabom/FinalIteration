@@ -12,6 +12,32 @@ type AnimalGroupOption = {
     anName: string;
     anDescription: string;
 };
+const ANIMAL_TYPES_BY_GROUP: Record<string, string[]> = {
+    birds: [
+        "Apalis", "Prinia", "Wagtail", "Bee-eater", "Bishop", "Bushshrike",
+        "Boubou", "Bulbul", "Canary", "Cisticola", "Coot", "Cormorant",
+        "Coucal", "Crane", "Crow", "Cuckoo", "Dove", "Pigeon", "Drongo",
+        "Duck", "Goose", "Shoveller", "Teal", "Egret", "Heron", "Stork",
+        "Flycatcher", "Grassbird", "Gull", "Tern", "Hammerkop", "Hoopoe",
+        "Hornbill", "Ibis", "Kingfisher", "Buzzard", "Eagle", "Falcon",
+        "Goshawk", "Harrier", "Harrier-Hawk", "Kestrel", "Kite",
+        "Sparrowhawk", "Moorhen", "Mousebird", "Nightjar", "Oriole", "Owl",
+        "Penguin", "Plover", "Lapwing", "Thick-knee", "Robin-chat",
+        "Secretarybird", "Sparrow", "Spurfowl", "Guineafowl", "Starling",
+        "Sunbird", "Swallow", "Swift", "Martin", "Thrush", "Warbler",
+        "Waxbill", "Weaver", "White-eye", "Whydah",
+    ],
+    mammals: [
+        "Monkey", "Mongoose", "Porcupine", "Sub-Ungulate", "Small antelope",
+        "Rodent", "Ungulate",
+    ],
+    reptiles: [
+        "Chameleon", "Gecko", "Skink", "Snake", "Tortoise", "Turtle",
+    ],
+    amphibians: [
+        "Frog", "Toad",
+    ],
+};
 
 export default function RegisterAnimal(){
     const navigate = useNavigate();
@@ -20,6 +46,7 @@ export default function RegisterAnimal(){
     const[groupsLoading, setGroupsLoading] = useState(true);
 
     const[animalGroupId, setAnimalGroupId]=useState("");
+    const[animalTypeField, setAnimalTypeField] = useState("");
     const[animalComName, setComName] = useState("");
     const[animalSciName, setSciName]=useState("");
     const[animalSize, setSize] = useState("");
@@ -66,8 +93,18 @@ export default function RegisterAnimal(){
         fetchAnimalGroups();
     }, []);
 
+    useEffect(() => {
+        setAnimalTypeField("");
+    }, [animalGroupId]);
+
+    const selectedGroup = animalGroups.find(g => g.animalID === Number(animalGroupId));
+    const availableTypes = selectedGroup
+        ? ANIMAL_TYPES_BY_GROUP[selectedGroup.anName.toLowerCase()] ?? []
+        : [];
+
     function handleCancel(){
         setAnimalGroupId("");
+        setAnimalTypeField("");
         setComName("");
         setSciName("");
         setSize("");
@@ -91,6 +128,7 @@ export default function RegisterAnimal(){
 
         if (
             !animalGroupId ||
+            !animalTypeField ||
             !animalComName.trim() ||
             !animalSciName.trim() ||
             !animalIUCN ||
@@ -107,6 +145,10 @@ export default function RegisterAnimal(){
             setError("Please fill in all fields.");
             return;
         }
+        if (!availableTypes.includes(animalTypeField)) {
+            setError("Please select a valid animal type for the chosen group.");
+            return;
+        }
         if (animalPhotos.length === 0) {
             setError("Please upload at least one photo.");
             return;
@@ -118,14 +160,12 @@ export default function RegisterAnimal(){
         setError("");
         setSaving(true);
 
-        const selectedGroup = animalGroups.find(g => g.animalID === Number(animalGroupId));
-
         const formData = new FormData();
         formData.append("animalId", animalGroupId);
         formData.append("scientificName", animalSciName);
         formData.append("commonName", animalComName);
         formData.append("iucnStatus", animalIUCN);
-        formData.append("animalType", selectedGroup?.anName ?? "");
+        formData.append("animalType", animalTypeField);
         formData.append("generalInfo", animalGeneralInfo);
         formData.append("size", animalSize);
         formData.append("voice", animalVoice);
@@ -196,6 +236,21 @@ export default function RegisterAnimal(){
                                 ))}
                             </select>
 
+                            <label>Animal Type:</label>
+                            <select
+                                name="animalType"
+                                value={animalTypeField}
+                                disabled={!animalGroupId}
+                                onChange={(e) => setAnimalTypeField(e.target.value)}
+                            >
+                                <option value="">
+                                    {!animalGroupId ? "Select group first..." : "Select Type..."}
+                                </option>
+                                {availableTypes.map(type => (
+                                    <option key={type} value={type}>{type}</option>
+                                ))}
+                            </select>
+
                             <label>Common Name:</label>
                             <input id ="common-name" className="register-animal-input" type="text" value={animalComName} onChange={(e)=> setComName(e.target.value)}/>
 
@@ -239,15 +294,12 @@ export default function RegisterAnimal(){
                             <label>IUCN Status: </label>
                             <select name="IUCN" value={animalIUCN} onChange={event => setIUCN(event.target.value)}>
                                 <option value="">Select Status...</option>
-                                <option value="EX">EX</option>
-                                <option value="EW">EW</option>
-                                <option value="CR">CR</option>
-                                <option value="EN">EN</option>
-                                <option value="VU">VU</option>
-                                <option value="NT">NT</option>
-                                <option value="LC">LC</option>
-                                <option value="DD">DD</option>
-                                <option value="NE">NE</option>
+                                <option value="Extinct">Extinct</option>
+                                <option value="Critically Endangered">Critically Endangered</option>
+                                <option value="Endangered">Endangered</option>
+                                <option value="Vulnerable">Vulnerable</option>
+                                <option value="Near Threatened">Near Threatened</option>
+                                <option value ="Least Concerned">Least Concern</option>
                             </select>
                         </div>
                         <div className="register-animal-col4">

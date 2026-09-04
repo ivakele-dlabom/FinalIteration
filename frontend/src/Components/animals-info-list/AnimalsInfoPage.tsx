@@ -322,6 +322,10 @@ const [error, setError] = useState("");
                     items={speciesList.filter((item) => item.type ==="Owl")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
                 <List
+                    title={"Penguins"}
+                    items={speciesList.filter((item) => item.type ==="Penguin")}
+                    renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                <List
                     title={"Plovers and Lapwings and Thick-knees"}
                     items={speciesList.filter((item) => item.type ==="Plover" || item.type ==="Lapwing" || item.type ==="Thick-knee")}
                     renderItem = {(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
@@ -382,17 +386,19 @@ const [error, setError] = useState("");
     }
 
     function loadContent(): ReactNode{
-        if(animalId == "3")
-        {return loadReptiles()}
+        const groupName = anName?.toLowerCase();
 
-        if (animalId == "2")
-        {return loadBirds()}
+        if (groupName === "reptiles")
+            return loadReptiles();
 
-        if (animalId == "4")
-        {return loadAmphibians()}
+        if (groupName === "birds")
+            return loadBirds();
 
-        if (animalId == "1")
-        {return loadMammals()}
+        if (groupName === "amphibians")
+            return loadAmphibians();
+
+        if (groupName === "mammals")
+            return loadMammals();
     }
 
   return (

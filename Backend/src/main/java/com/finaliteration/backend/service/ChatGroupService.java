@@ -40,6 +40,7 @@ public class ChatGroupService {
         return chatGroupRepository.findByChatAdmin(user);
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public ChatGroup createChatGroup(String email, String name, String description, String visibility, MultipartFile photo) throws IOException {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
@@ -62,7 +63,17 @@ public class ChatGroupService {
                 .createdDate(LocalDate.now())
                 .build();
 
-        return chatGroupRepository.save(chatGroup);
+        ChatGroup savedGroup = chatGroupRepository.save(chatGroup);
+
+        GroupMembership adminMembership = GroupMembership.builder()
+                .userId(user.getUserId())
+                .roomId(savedGroup.getRoomId())
+                .joinedDate(LocalDate.now().atStartOfDay())
+                .memberStatus("active")
+                .build();
+        groupMembershipRepository.save(adminMembership);
+
+        return savedGroup;
     }
 
     public GroupMembership joinGroup(String email, Integer roomId) {
