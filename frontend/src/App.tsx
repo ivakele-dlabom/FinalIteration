@@ -8,6 +8,7 @@ import LoginPageWrapper from "./Components/login/LoginPageWrapper.tsx";
 import {EditProfileWrapper} from "./Components/edit-profile/EditProfileWrapper.tsx";
 import AdminLandingPage from "./Components/admin/AdminLandinPage.tsx";
 import ViewProfileWrapper from "./Components/view-profile/ViewProfileWrapper.tsx";
+import ChatGroupListPage from "@/Components/view-joined-chat-groups/ChatGroupListPage.tsx";
 import {ViewOtherUserProfileWrapper} from "@/Components/view-other-user-profile/ViewOtherUserProfileWrapper.tsx";
 import {ViewJoinedChatGroupWrapper} from "@/Components/view-joined-chat-groups/ViewJoinedChatGroupWrapper.tsx";
 import {ViewActivitiesPage} from "@/Components/view-activities-page/ViewActivitiesPage.tsx";
@@ -51,6 +52,7 @@ function App() {
             <Route path="/profile" element={<ViewProfileWrapper />} />
             <Route path="/admin" element={<AdminLandingPage />} />
             <Route path="/view/users/:email" element={<ViewOtherUserProfileWrapper />} />
+            <Route path="/chat-groups" element={<ChatGroupListPage />} />
             <Route path="/chats" element={<ViewJoinedChatGroupWrapper />} />
             <Route path="/log-sighting" element={<LogSighting />} />
             <Route path="/life-list" element={<LifeListPage />} />

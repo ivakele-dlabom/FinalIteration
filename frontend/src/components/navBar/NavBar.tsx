@@ -15,7 +15,7 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const handleMessagesClick = () => {
-      navigate("/chats");
+      navigate("/chat-groups");
   }
 
   return (

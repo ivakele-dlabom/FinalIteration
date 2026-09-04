@@ -78,6 +78,8 @@ export default function NotificationBell() {
         setIsOpen(false);
         if (n.type === "ACTIVITY_INVITE") {
             navigate(`/activity-invite/${n.notificationId}`);
+        } else if (n.type === "GROUP_INVITE") {
+            navigate(`/group-invite/${n.notificationId}`);
         }
     }
 
