@@ -112,6 +112,24 @@ export const ViewJoinedChatGroupWrapper = () => {
         }
     };
 
+    const handleDeleteMessage=async (messageId:string) =>{
+        try{
+            const res=await fetchData("DELETE", `/api/messages/${messageId}`,undefined);
+            if (!res.ok){
+                const errorData=await res.json();
+                throw new Error(errorData.error || "Failed to delete message");
+            }
+            await loadMessages(activeRoomId);
+        }catch (err:any){
+            console.error(err);
+            toast.add({
+                type:"error",
+                description:err.message || "Could not delete message.",
+                priority:"high",
+            });
+        }
+    };
+
     useEffect(() => {
         if (!user) return;
 
@@ -163,6 +181,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                 roomSubtitle={activeGroup?.groupInfo ?? "Group info"}
                 messages={messages}
                 onCompose={() => setComposeOpen(true)}
+                onDeleteMessage={handleDeleteMessage}
                 isAdmin={(user?.userId == activeGroup?.chatAdmin)}
             />
             <ComposeMessageModal
