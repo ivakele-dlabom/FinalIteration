@@ -49,7 +49,7 @@ public class SpeciesService {
         List<SpeciesSearchResponse> speciesSearchResponses = new ArrayList<>();
 
         for (Species curSpecies : speciesList)
-        {speciesSearchResponses.add(new SpeciesSearchResponse(curSpecies.getSpeciesId(),curSpecies.getCommonName(), curSpecies.getScientificName()));}
+        {speciesSearchResponses.add(new SpeciesSearchResponse(curSpecies.getSpeciesId(),curSpecies.getCommonName(), curSpecies.getScientificName(), curSpecies.getAnimalType()));}
 
         return speciesSearchResponses;
     }

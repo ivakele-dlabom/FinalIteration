@@ -6,6 +6,7 @@ type SpeciesSearchResponse ={
     speciesId: number;
     name: string;
     scientificName: string;
+    animalType: string;
 }
 
 type SelectedSpeciesProps ={
@@ -57,6 +58,8 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
  const[speciesList,setSpeciesList] = useState<SpeciesSearchResponse[] | []>([]); //Species list fetched from database
  const[loading,setLoading] = useState(true);
  const[error, setError] = useState("");
+ // Tracks the last species we auto-prefilled so we don't override the user's typing.
+ const[prefilledId, setPrefilledId] = useState(0);
 
  //Fetch speciesList
     useEffect(() => {
@@ -89,6 +92,19 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
         fetchSpeciesList()
     }, []);
 
+    // When a species is selected/preselected (via the value prop) and the list is
+    // loaded, show its common name in the search bar and narrow the list to it.
+    useEffect(() => {
+        if(value && value !== prefilledId && speciesList.length > 0) {
+            const selected = speciesList.find(item => item.speciesId === value);
+            if(selected) {
+                setInputValue(selected.name);
+                setFilteredSuggestions([selected]);
+                setPrefilledId(value);
+            }
+        }
+    }, [value, speciesList, prefilledId]);
+
     if(loading){
         return <p>Now loading species list...</p>
     }
@@ -111,15 +127,19 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
 
      setInputValue(inputValue);
 
-     //Filter on common name or scientific name
+     //Filter on common name or animal type
      const filteredSuggestions = speciesList.filter((suggestion) =>
-         suggestion.name.toLowerCase().includes(inputValue.toLowerCase()) || suggestion.scientificName.toLowerCase().includes(inputValue.toLowerCase));
+         suggestion.name.toLowerCase().includes(inputValue.toLowerCase()) || suggestion.animalType.toLowerCase().includes(inputValue.toLowerCase())
+     );
 
   setFilteredSuggestions(filteredSuggestions);
  }
 
 const handleSelect = (selected: SpeciesSearchResponse) => {
     onChange(selected.speciesId);
+    setInputValue(selected.name);
+    setFilteredSuggestions([selected]);
+    setPrefilledId(selected.speciesId);
 }
 
 const displayList = (list:SpeciesSearchResponse[]) =>{
