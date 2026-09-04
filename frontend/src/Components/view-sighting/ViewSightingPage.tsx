@@ -21,6 +21,13 @@ export default function ViewSightingPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedSighting, setSelectedSighting] = useState<SightingsSummary | null>(null);
 
+    // Tracks which sightings currently have their picture shown (by sightingId).
+    const [openPictures, setOpenPictures] = useState<Record<number, boolean>>({});
+
+    const togglePicture = (sightingId: number) => {
+        setOpenPictures(prev => ({...prev, [sightingId]: !prev[sightingId]}));
+    };
+
     useEffect(() => {
         async function fetchSightings() {
             try {
@@ -162,7 +169,11 @@ export default function ViewSightingPage() {
                                     <p className="sighting-date">{sighting.sightingDate}</p>
                                     <div className="buttons">
                                         {sighting.pictureURL && (
-                                            <button className="sighting-edit-button">YOUR PICTURE</button>
+                                            <button
+                                                className="sighting-picture-button"
+                                                onClick={() => togglePicture(sighting.sightingId)}>
+                                                {openPictures[sighting.sightingId] ? "CLOSE PICTURE" : "VIEW PICTURE"}
+                                            </button>
                                         )}
                                         <button
                                             className="sighting-edit-button"
@@ -176,6 +187,13 @@ export default function ViewSightingPage() {
                                         </button>
                                     </div>
                                 </div>
+                                {sighting.pictureURL && openPictures[sighting.sightingId] && (
+                                    <img
+                                        className="sighting-picture"
+                                        src={`data:image/png;base64,${sighting.pictureURL}`}
+                                        alt={`Sighting at ${sighting.location}`}
+                                    />
+                                )}
                             </div>
                         ))
                     )}

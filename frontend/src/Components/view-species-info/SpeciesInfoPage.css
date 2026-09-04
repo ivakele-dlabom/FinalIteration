@@ -150,8 +150,8 @@ background-color:  #57754b;;
 .similar-species-block{
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     text-align: left;
-    white-space: nowrap;
     border-bottom: 2px solid white;
     padding-top: 5px;
     padding-bottom: 5px;
@@ -163,6 +163,12 @@ background-color:  #57754b;;
     font-weight: bold;
     color: white;
     padding-right: 5px;
+    white-space: nowrap;
+}
+
+.similar-species-list{
+    font-size: 15px;
+    color: #E0EFD9;
 }
 
 .similar-species-item{
@@ -172,6 +178,16 @@ background-color:  #57754b;;
     text-align: left;
     text-decoration: underline;
     cursor: pointer;
+}
+
+.similar-species-item:hover{
+    color: white;
+}
+
+.similar-species-none{
+    font-size: 15px;
+    font-weight: normal;
+    color: #E0EFD9;
 }
 
 .species-page-log-button{

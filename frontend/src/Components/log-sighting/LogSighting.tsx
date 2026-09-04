@@ -98,8 +98,8 @@ export default function LogSighting(){
                 </div>
                 <div className = "log-components">
                     <SpeciesList value= {speciesId} onChange = {(e) => setSpeciesName((e))}/>
-                    <div className={"right-content"}>
-                        <div className ={"info-fields"}>
+                    <div className={"log-right-content"}>
+                        <div className ={"log-info-fields"}>
                             <h2 className={"location-title"}>*LOCATION</h2>
                             <Dropdown value = {location} onChange={setLocation} inputId={"dropdown-bar"}/>
                             <h2 className={"photo-title"}>HAVE A PHOTO? UPLOAD HERE</h2>
