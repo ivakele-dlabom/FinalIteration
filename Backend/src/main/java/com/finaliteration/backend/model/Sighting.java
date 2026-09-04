@@ -31,7 +31,8 @@ public class Sighting {
     @Column(name = "sightingDate", nullable = false)
     private LocalDate sightingDate;
 
-    @Column(name = "picture")
+    @Lob
+    @Column(name = "picture",columnDefinition = "LONGBLOB")
     private byte[] picture;
 
 

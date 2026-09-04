@@ -31,7 +31,7 @@
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-.right-content{
+.log-right-content{
     display: flex;
     flex-direction: column;
     justify-content: left;
@@ -40,8 +40,8 @@
 }
 
 /*Info Fields*/
-.info-fields{
-   margin-top:180px;
+.log-info-fields{
+   margin-top:100px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;

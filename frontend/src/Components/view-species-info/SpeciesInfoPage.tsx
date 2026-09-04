@@ -35,6 +35,7 @@ export default function SpeciesInfoPage() {
 
     const [species, setSpecies] = useState<SpeciesResponse | null>(null);
     const [speciesList, setSpeciesList] = useState<SpeciesListItem[]>([]);
+    const [nameToId, setNameToId] = useState<Record<string, number>>({});
     const [photoIndex, setPhotoIndex] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -75,6 +76,24 @@ export default function SpeciesInfoPage() {
                         scientificName: item.scientificName,
                     })));
                 }
+
+                // Build a lookup from common name -> speciesId so similar species
+                // (given as common names) can be linked to their species pages.
+                const searchResponse = await fetch(`http://localhost:8089/api/species/search-list`, {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
+
+                if (searchResponse.ok) {
+                    const searchData = await searchResponse.json();
+                    const lookup: Record<string, number> = {};
+                    searchData.forEach((item: any) => {
+                        lookup[item.name.trim().toLowerCase()] = item.speciesId;
+                    });
+                    setNameToId(lookup);
+                }
             } catch (err) {
                 setError("Could not connect to the server.");
                 console.error(err);
@@ -86,6 +105,21 @@ export default function SpeciesInfoPage() {
         setLoading(true);
         fetchSpecies();
     }, [speciesId]);
+
+    const getIUCNColor = (text:string) =>{
+        switch (text.toLowerCase()){
+            case "least concern":
+                return "#00bf63"
+            case "near threatened":
+                return "#7fa96c"
+            case "vulnerable":
+                return "#ffA500"
+            case "endangered":
+                return "#ff8c00"
+            case "critically endangered":
+                return"#ff0000"
+        }
+    }
 
     const currentIndex = speciesList.findIndex(s => s.speciesId === Number(speciesId));
 
@@ -111,6 +145,53 @@ export default function SpeciesInfoPage() {
         if (photoIndex > 0) {
             setPhotoIndex(photoIndex - 1);
         }
+    };
+
+    // Split the semicolon-delimited similar species string into individual names.
+    // Each non-"N.A." name is rendered as a link to its species page (matched by common name).
+    const renderSimilarSpecies = () => {
+        const raw = species?.similarSpecies?.trim();
+        if (!raw) return <span className="similar-species-none">N.A.</span>;
+
+        const names = raw
+            .split(";")
+            .map(name => name.trim())
+            .filter(name => name.length > 0);
+
+        const isNone = names.length === 0 || (names.length === 1 && names[0].toUpperCase() === "N.A.");
+        if (isNone) {
+            return <span className="similar-species-none">N.A.</span>;
+        }
+
+        return (
+            <span className="similar-species-list">
+                {names.map((name, index) => {
+                    if (name.toUpperCase() === "N.A.") return null;
+
+                    const targetId = nameToId[name.toLowerCase()];
+                    const separator = index < names.length - 1 ? ", " : "";
+
+                    if (targetId) {
+                        return (
+                            <span key={index}>
+                                <span
+                                    className="similar-species-item"
+                                    onClick={() => navigate(`/species-info/${targetId}`)}>
+                                    {name}
+                                </span>{separator}
+                            </span>
+                        );
+                    }
+
+                    // No matching species found; show the name without a link.
+                    return (
+                        <span key={index}>
+                            <span className="similar-species-none">{name}</span>{separator}
+                        </span>
+                    );
+                })}
+            </span>
+        );
     };
 
     if (loading) return <p>Loading species info...</p>;
@@ -142,12 +223,13 @@ export default function SpeciesInfoPage() {
                 )}
                 <span style={{
                     display: "inline-block",
-                    background: "#7fa96c",
+                    background: getIUCNColor(species.iucnStatus),
                     color: "white",
                     fontWeight: "bold",
                     borderRadius: "4px",
-                    padding: "2px 10px",
-                    marginBottom: "8px"
+                    padding: "3px 10px",
+                    marginBottom: "8px",
+                    marginTop: "5px"
                 }}>{species.iucnStatus}</span>
                 <h2 className="species-information-title">INFORMATION</h2>
                 <div className="species-info-block">
@@ -192,7 +274,7 @@ export default function SpeciesInfoPage() {
                 </div>
                 <div className="similar-species-block">
                     <p className="similar-species-title">Similar species: </p>
-                    <span className="similar-species-item">{species.similarSpecies}</span>
+                    {renderSimilarSpecies()}
                 </div>
             </div>
         );
