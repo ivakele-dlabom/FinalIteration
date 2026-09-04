@@ -15,7 +15,7 @@ export default function AnimalsListPage() {
     return (
         <div className="animals-list-page">
             <Navbar/>
-            <h1 className="animals-list-title">VIEW ALL ANIMALS</h1>
+            <h1 className="animals-list-title">EXPLORE BY ANIMAL TYPE</h1>
             <div className="animals-list-buttons">
                 {animalGroups.map(group => (
                     <button

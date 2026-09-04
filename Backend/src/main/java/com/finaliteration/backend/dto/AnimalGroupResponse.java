@@ -13,13 +13,11 @@ import lombok.NoArgsConstructor;
 public class AnimalGroupResponse {
     private int animalID;
     private String anName;
-    private String anDescription;
 
     public static AnimalGroupResponse from(AnimalGroup animalGroup) {
         return AnimalGroupResponse.builder()
                 .animalID(animalGroup.getAnimalID())
                 .anName(animalGroup.getAnName())
-                .anDescription(animalGroup.getAnDescription())
                 .build();
     }
 }
