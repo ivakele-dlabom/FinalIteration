@@ -46,12 +46,12 @@ public class SpeciesService {
     @Transactional(readOnly = true)
     public List<SpeciesSearchResponse> getAllSpeciesSearchNames()
     { List<Species> speciesList = speciesRepository.findAll();
-      List<SpeciesSearchResponse> speciesSearchResponses = new ArrayList<>();
+        List<SpeciesSearchResponse> speciesSearchResponses = new ArrayList<>();
 
         for (Species curSpecies : speciesList)
         {speciesSearchResponses.add(new SpeciesSearchResponse(curSpecies.getSpeciesId(),curSpecies.getCommonName(), curSpecies.getScientificName()));}
 
-      return speciesSearchResponses;
+        return speciesSearchResponses;
     }
 
     @Transactional(readOnly = true)
@@ -73,6 +73,10 @@ public class SpeciesService {
         if (speciesRequest.getScientificName() != null
                 && speciesRepository.existsByScientificNameIgnoreCase(speciesRequest.getScientificName())) {
             throw new IllegalArgumentException("An animal with this scientific name already exists");
+        }
+
+        if (speciesRequest.getRangeMapFile() == null || speciesRequest.getRangeMapFile().isEmpty()) {
+            throw new IllegalArgumentException("Range map is required");
         }
 
         Species species = new Species();

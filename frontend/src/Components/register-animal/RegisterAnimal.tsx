@@ -5,6 +5,7 @@ import "./RegisterAnimal.css"
 import PhotoUpload from "./PhotoUpload.tsx";
 import MultiPhotoUpload from "./MultiPhotoUpload.tsx";
 import Navbar from "../navBar/NavBar.tsx";
+import SearchExistingAnimals from "./SearchExistingAnimals.tsx";
 
 type AnimalGroupOption = {
     animalID: number;
@@ -175,89 +176,95 @@ export default function RegisterAnimal(){
     return(
         <>
         <Navbar/>
-        <div className = "register-animal-body">
-            <form className = "register-animal-page" onSubmit = {handleSave}>
-                <div className = "register-animal-heading">
-                <h1>REGISTER ANIMAL </h1>
-                </div>
-                <div className="register-animal">
-                    <div className="register-animal-col1">
-                        <label>Animal Group: </label>
-                        <select name="group" value={animalGroupId} onChange={event => setAnimalGroupId(event.target.value)}>
-                            <option value="">{groupsLoading ? "Loading..." : "Select Group..."}</option>
-                            {animalGroups.map(group => (
-                                <option key={group.animalID} value={group.animalID}>{group.anName}</option>
-                            ))}
-                        </select>
+        <div className="register-animal-layout">
+            <div className="register-animal-search-column">
+                <SearchExistingAnimals/>
+            </div>
 
-                        <label>Common Name:</label>
-                        <input id ="common-name" className="register-animal-input" type="text" value={animalComName} onChange={(e)=> setComName(e.target.value)}/>
-
-                        <label>Scientific Name:</label>
-                        <input id ="scientific-name" className="register-animal-input" type="text" value={animalSciName} onChange={(e)=> setSciName(e.target.value)}/>
-
-                        <label>Size:</label>
-                        <input id ="size" className="register-animal-input" type="text" value={animalSize} onChange={(e)=> setSize(e.target.value)}/>
-                        <label>Voice:</label>
-                        <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
-
-
+            <div className = "register-animal-body">
+                <form className = "register-animal-page" onSubmit = {handleSave}>
+                    <div className = "register-animal-heading">
+                    <h1>REGISTER ANIMAL </h1>
                     </div>
-                    <div className="register-animal-col2">
+                    <div className="register-animal">
+                        <div className="register-animal-col1">
+                            <label>Animal Group: </label>
+                            <select name="group" value={animalGroupId} onChange={event => setAnimalGroupId(event.target.value)}>
+                                <option value="">{groupsLoading ? "Loading..." : "Select Group..."}</option>
+                                {animalGroups.map(group => (
+                                    <option key={group.animalID} value={group.animalID}>{group.anName}</option>
+                                ))}
+                            </select>
+
+                            <label>Common Name:</label>
+                            <input id ="common-name" className="register-animal-input" type="text" value={animalComName} onChange={(e)=> setComName(e.target.value)}/>
+
+                            <label>Scientific Name:</label>
+                            <input id ="scientific-name" className="register-animal-input" type="text" value={animalSciName} onChange={(e)=> setSciName(e.target.value)}/>
+
+                            <label>Size:</label>
+                            <input id ="size" className="register-animal-input" type="text" value={animalSize} onChange={(e)=> setSize(e.target.value)}/>
+                            <label>Voice:</label>
+                            <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
 
 
-                        <label>Food:</label>
-                        <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
-                        <label>Breeding:</label>
-                        <input id ="breeding" className="register-animal-input" type="text" value={animalBreeding} onChange={(e)=> setBreeding(e.target.value)}/>
+                        </div>
+                        <div className="register-animal-col2">
 
-                        <label>Identifying Features:</label>
-                        <input id ="identifying-features" className="register-animal-input" type="text" value={animalIdFeatures} onChange={(e)=> setIdFeatures(e.target.value)}/>
 
-                        <label>Habitat:</label>
-                        <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
+                            <label>Food:</label>
+                            <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
+                            <label>Breeding:</label>
+                            <input id ="breeding" className="register-animal-input" type="text" value={animalBreeding} onChange={(e)=> setBreeding(e.target.value)}/>
 
-                        <label>General Habits:</label>
-                        <input id="general-habits" className="register-animal-input" type="text" value={animalGeneralHabits} onChange={(e)=> setGeneralHabits(e.target.value)}/>
+                            <label>Identifying Features:</label>
+                            <input id ="identifying-features" className="register-animal-input" type="text" value={animalIdFeatures} onChange={(e)=> setIdFeatures(e.target.value)}/>
 
+                            <label>Habitat:</label>
+                            <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
+
+                            <label>General Habits:</label>
+                            <input id="general-habits" className="register-animal-input" type="text" value={animalGeneralHabits} onChange={(e)=> setGeneralHabits(e.target.value)}/>
+
+                        </div>
+                        <div className="register-animal-col3">
+                            <label>General Info:</label>
+                            <input id ="general-info" className="register-animal-input" type="text" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
+
+                            <label>Similar Species:</label>
+                            <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
+
+                            <label>Range:</label>
+                            <input id ="range" className="register-animal-input" type="text" value={animalRange} onChange={(e)=> setRange(e.target.value)}/>
+                            <label>IUCN Status: </label>
+                            <select name="IUCN" value={animalIUCN} onChange={event => setIUCN(event.target.value)}>
+                                <option value="">Select Status...</option>
+                                <option value="EX">EX</option>
+                                <option value="EW">EW</option>
+                                <option value="CR">CR</option>
+                                <option value="EN">EN</option>
+                                <option value="VU">VU</option>
+                                <option value="NT">NT</option>
+                                <option value="LC">LC</option>
+                                <option value="DD">DD</option>
+                                <option value="NE">NE</option>
+                            </select>
+                        </div>
+                        <div className="register-animal-col4">
+                           <label className="animal">Photo:</label>
+                           <MultiPhotoUpload value={animalPhotos} onChange={setPhotos} inputId="animal-photos-input"/>
+                           <label className="animal">Distribution Map:</label>
+                           <PhotoUpload value={animalDistributionMap} onChange={setDistributionMap} inputId="animal-distribution-map-input"/>
+                        </div>
                     </div>
-                    <div className="register-animal-col3">
-                        <label>General Info:</label>
-                        <input id ="general-info" className="register-animal-input" type="text" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
-
-                        <label>Similar Species:</label>
-                        <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
-
-                        <label>Range:</label>
-                        <input id ="range" className="register-animal-input" type="text" value={animalRange} onChange={(e)=> setRange(e.target.value)}/>
-                        <label>IUCN Status: </label>
-                        <select name="IUCN" value={animalIUCN} onChange={event => setIUCN(event.target.value)}>
-                            <option value="">Select Status...</option>
-                            <option value="EX">EX</option>
-                            <option value="EW">EW</option>
-                            <option value="CR">CR</option>
-                            <option value="EN">EN</option>
-                            <option value="VU">VU</option>
-                            <option value="NT">NT</option>
-                            <option value="LC">LC</option>
-                            <option value="DD">DD</option>
-                            <option value="NE">NE</option>
-                        </select>
+                    {error && <p className="register-animal-error">{error}</p>}
+                    <div className="register-animal-buttons">
+                        <button className="register-animal-btn-save" type="submit" disabled={saving}>{saving ? "SAVING..." : "SAVE"}</button>
+                        <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>CANCEL</button>
                     </div>
-                    <div className="register-animal-col4">
-                       <label className="animal">Photo:</label>
-                       <MultiPhotoUpload value={animalPhotos} onChange={setPhotos} inputId="animal-photos-input"/>
-                       <label className="animal">Distribution Map:</label>
-                       <PhotoUpload value={animalDistributionMap} onChange={setDistributionMap} inputId="animal-distribution-map-input"/>
-                    </div>
-                </div>
-                {error && <p className="register-animal-error">{error}</p>}
-                <div className="register-animal-buttons">
-                    <button className="register-animal-btn-save" type="submit" disabled={saving}>{saving ? "SAVING..." : "SAVE"}</button>
-                    <button className="register-animal-btn-cancel" type="button" onClick={handleCancel}>CANCEL</button>
-                </div>
 
-            </form>
+                </form>
+            </div>
         </div>
         </>
     )
