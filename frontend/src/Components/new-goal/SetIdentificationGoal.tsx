@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
+// import Navbar from "../navBar/NavBar.tsx";
 
 import "./SetIdentificationGoal.css";
 
@@ -76,7 +77,12 @@ export default function SetIdentificationGoal() {
     }
 
     return (
+
         <div className="new-goal-page">
+            {/*<Navbar/>*/}
+            <div className="new-goal-content">
+
+
             <form onSubmit={handleSubmit}>
                 <h2 className="goal-form-title">New Goal</h2>
 
@@ -121,6 +127,7 @@ export default function SetIdentificationGoal() {
                     </button>
                 </div>
             </form>
+            </div>
         </div>
     );
 }
