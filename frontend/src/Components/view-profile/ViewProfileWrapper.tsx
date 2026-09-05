@@ -172,15 +172,15 @@ export default function ViewProfileWrapper()  {
     chatRooms: chatRooms.length
   };
 
+  const achievements = badges.map((badge) => ({
+    id: String(badge.badgeId),
+    title: badge.badgeName,
+    category: badge.badgeDescription,
+  }));
+
   return (
     <section className={"bg-[#6d9370] h-screen"}>
-      <ViewProfile stats={stats} avatarUrl={AvatarImage} bio={responseUser ? responseUser.userBio : ""} name={user.username ?? "Unknown"} coverUrl={Cover} achievements={[
-        {
-          id: "first",
-          title: "something",
-          category: "category",
-        }
-      ]} email={user.email ?? "N/A"} role={user.userRole ?? "USER"} onEditProfile={onEditProfile} onDeleteProfile={onDeleteProfile}
+      <ViewProfile stats={stats} avatarUrl={AvatarImage} bio={responseUser ? responseUser.userBio : ""} name={user.username ?? "Unknown"} coverUrl={Cover} achievements={achievements} email={user.email ?? "N/A"} role={user.userRole ?? "USER"} onEditProfile={onEditProfile} onDeleteProfile={onDeleteProfile}
       />
       <DeleteProfileModal
         isOpen={isOpen}
