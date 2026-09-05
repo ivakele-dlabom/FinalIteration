@@ -179,8 +179,9 @@ export default function ViewProfileWrapper()  {
   }));
 
   return (
-    <section className={"bg-[#6d9370] h-screen"}>
+    <section className={"bg-[#628553] min-h-screen"}>
       <ViewProfile stats={stats} avatarUrl={AvatarImage} bio={responseUser ? responseUser.userBio : ""} name={user.username ?? "Unknown"} coverUrl={Cover} achievements={achievements} email={user.email ?? "N/A"} role={user.userRole ?? "USER"} onEditProfile={onEditProfile} onDeleteProfile={onDeleteProfile}
+
       />
       <DeleteProfileModal
         isOpen={isOpen}

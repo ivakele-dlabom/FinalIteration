@@ -2,9 +2,9 @@
   width: 70%;
   margin: 4rem auto 0 auto;
   overflow: hidden;
-  background: #2b4530;
-  color: #f4f7f2;
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #4c6b52;
+  color: #ffffff;
+  font-family:"Agrandir", "Helvetica Neue", Arial, sans-serif;
   box-shadow: 0 20px 50px rgba(15, 26, 17, 0.45);
 }
 
@@ -77,7 +77,7 @@
 
 
 .view-profile__body {
-  background: #2b4530;
+  background: #4c6b52;
   padding: 56px 24px 24px;
 }
 
@@ -102,7 +102,7 @@
 .view-profile__role {
   margin: 2px 0 8px;
   font-style: italic;
-  color: rgba(244, 247, 242, 0.72);
+  color: #4c6b52;
   font-size: 0.95rem;
 }
 
@@ -110,7 +110,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #f4f7f2;
+  color: #4c6b52;
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 500;
@@ -127,7 +127,7 @@
 
 .view-profile__bio {
   margin: 8px 0 0;
-  color: rgba(244, 247, 242, 0.72);
+  color: #4c6b52;
   font-size: 0.9rem;
   line-height: 1.5;
   max-width: 60ch;
@@ -139,8 +139,8 @@
   align-items: center;
   justify-content: center;
   gap: 28px;
-  background: rgba(109, 147, 112, 0.35);
-  border: 1px solid rgba(244, 247, 242, 0.12);
+  background: #4c6b52;
+  border: 1px solid #4c6b52;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 12px;
@@ -152,7 +152,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #f4f7f2;
+  color: #4c6b52;
 }
 
 .view-profile__stat-icon {
@@ -172,7 +172,7 @@
 .view-profile__divider {
   width: 1px;
   height: 28px;
-  background: rgba(244, 247, 242, 0.2);
+  background: #4c6b52
 }
 
 
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 8px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(244, 247, 242, 0.15);
+  border-bottom: 1px solid #4c6b52;
   margin-bottom: 16px;
 }
 
@@ -201,8 +201,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  background: rgba(61, 92, 65, 0.55);
-  border: 1px solid rgba(244, 247, 242, 0.1);
+  background: #4c6b52;
+  border: 1px solid #4c6b52;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 12px;
@@ -216,7 +216,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1.5px solid rgba(244, 247, 242, 0.35);
+  border: 1.5px solid #4c6b52;
   flex-shrink: 0;
 }
 
@@ -274,7 +274,7 @@
 }
 
 .view-profile__delete-btn {
-  background: #e0453f;
+  background: #ff3131;
   color: #fff;
   border: none;
   padding: 12px 22px;

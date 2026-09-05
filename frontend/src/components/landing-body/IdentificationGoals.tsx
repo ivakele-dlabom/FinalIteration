@@ -1,7 +1,9 @@
 import React from 'react'
 import "./Quizzes.css"
+import {useNavigate} from "react-router-dom";
 
 export const IdentificationGoals = () => {
+    const navigate=useNavigate();
     const identificationGoals = [
         { label: "Birds", current: 9, total: 20 },
         { label: "Mammals", current: 3, total: 5 },
@@ -9,7 +11,12 @@ export const IdentificationGoals = () => {
     ];
     return (
         <section className="progress-section">
+            <div className="progress-heading-row">
             <h2 className="progress-heading">Identification Goals</h2>
+                <button type="button" className="progress-add-btn" onClick={()=>navigate("/new-goal")} aria-label="Set new identification goal">
+                    +
+                </button>
+            </div>
             <hr className="divider"/>
             <ul className="goal-list">
                 {identificationGoals.map((goal) => (

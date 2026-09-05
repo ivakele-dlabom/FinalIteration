@@ -8,7 +8,6 @@ export default function SubNav() {
     const {openModal: openExpertModal} = useExpertModal();
 
     const links: { label: string; onClick: () => void }[] = [
-        { label: "View All Species", onClick: () => navigate("/animals-list") },
         { label: "View All Animals", onClick: () => navigate("/animals-list") },
         { label: "Browse Activities", onClick: () => navigate("/activities") },
         { label: "Your Life List", onClick: () => navigate("/life-list") },
