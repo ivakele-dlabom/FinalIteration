@@ -404,6 +404,7 @@ const [error, setError] = useState("");
   return (
    <div className={"animal-list-content-container"}>
        <Navbar/>
+
        <h1 className = "page-heading">{anName}</h1>
        <div className={"animal-list-container"}>
            {loadContent()}

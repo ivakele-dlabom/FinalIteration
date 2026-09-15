@@ -44,6 +44,7 @@ public class ChatGroupController {
 
         try {
             ChatGroup savedGroup = chatGroupService.createChatGroup(email, name, description, visibility, photo);
+            chatGroupService.joinGroup(email, savedGroup.getRoomId());
 
             var response = new java.util.HashMap<String, Object>();
             response.put("roomId", savedGroup.getRoomId());

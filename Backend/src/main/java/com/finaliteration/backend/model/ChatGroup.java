@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ChatGroup")
+@Table(name = "chatgroup")
 public class ChatGroup {
 
     @Id
