@@ -115,6 +115,19 @@ public class ChatGroupController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/chat-group/{roomId}/info")
+    public ResponseEntity<com.finaliteration.backend.dto.PublicGroupInfoResponse> getPublicGroupInfo(@PathVariable Integer roomId) {
+        return ResponseEntity.ok(chatGroupService.getPublicGroupInfo(roomId));
+    }
+
+    @GetMapping("/chat-group/{roomId}/icon")
+    public ResponseEntity<byte[]> getGroupIcon(@PathVariable Integer roomId) {
+        byte[] icon = chatGroupService.getGroupIcon(roomId);
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_PNG)
+                .body(icon);
+    }
+
     @PostMapping("/chat-group/join")
     public ResponseEntity<Map<String, Object>> joinGroup(@RequestBody Map<String, Object> request) {
         String email = (String) request.get("email");
