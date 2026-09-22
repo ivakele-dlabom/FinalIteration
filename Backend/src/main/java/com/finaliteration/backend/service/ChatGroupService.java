@@ -1,6 +1,7 @@
 package com.finaliteration.backend.service;
 
 import com.finaliteration.backend.dto.GroupInviteResponse;
+import com.finaliteration.backend.dto.PublicGroupInfoResponse;
 import com.finaliteration.backend.exception.ForbiddenActionException;
 import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.ChatGroup;
@@ -12,6 +13,7 @@ import com.finaliteration.backend.model.UserNotification;
 import com.finaliteration.backend.repository.ChatGroupRepository;
 import com.finaliteration.backend.repository.FriendListRepository;
 import com.finaliteration.backend.repository.GroupMembershipRepository;
+import com.finaliteration.backend.repository.MessageRepository;
 import com.finaliteration.backend.repository.NotificationRepository;
 import com.finaliteration.backend.repository.UserNotificationRepository;
 import com.finaliteration.backend.repository.UserRepository;
@@ -19,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.io.IOException;
 import java.time.LocalTime;
 import java.util.List;
@@ -37,6 +40,7 @@ public class ChatGroupService {
     private final FriendListRepository friendListRepository;
     private final NotificationRepository notificationRepository;
     private final UserNotificationRepository userNotificationRepository;
+    private final MessageRepository messageRepository;
 
     public List<ChatGroup> getChatGroupsByEmail(String email) {
         User user = userRepository.findByEmail(email)
@@ -160,6 +164,54 @@ public class ChatGroupService {
         return chatGroupRepository.findByPublicStatus("public").stream()
                 .filter(group -> !joinedRoomIds.contains(group.getRoomId()))
                 .toList();
+    }
+
+    public PublicGroupInfoResponse getPublicGroupInfo(Integer roomId) {
+        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
+
+        long memberCount = groupMembershipRepository.countByRoomId(roomId);
+        long messageCount = messageRepository.countByChatGroup_RoomId(roomId);
+
+        // Average messages per day since the group was created (at least 1 day to avoid divide-by-zero).
+        long daysActive = 1;
+        if (chatGroup.getCreatedDate() != null) {
+            daysActive = Math.max(1, ChronoUnit.DAYS.between(chatGroup.getCreatedDate(), LocalDate.now()) + 1);
+        }
+        long messagesPerDay = messageCount / daysActive;
+
+        String adminName = "Unknown";
+        if (chatGroup.getChatAdmin() != null) {
+            adminName = chatGroup.getChatAdmin().getUsername();
+        }
+
+        String iconUrl = null;
+        if (chatGroup.getGroupIcon() != null && chatGroup.getGroupIcon().length > 0) {
+            iconUrl = "/api/chat-group/" + roomId + "/icon";
+        }
+
+        return PublicGroupInfoResponse.builder()
+                .roomId(chatGroup.getRoomId())
+                .groupName(chatGroup.getGroupName())
+                .publicStatus(chatGroup.getPublicStatus())
+                .adminName(adminName)
+                .descr(chatGroup.getDescr())
+                .memberCount(memberCount)
+                .messagesPerDay(messagesPerDay)
+                .createdDate(chatGroup.getCreatedDate() != null ? chatGroup.getCreatedDate().toString() : null)
+                .iconUrl(iconUrl)
+                .build();
+    }
+
+    public byte[] getGroupIcon(Integer roomId) {
+        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
+
+        if (chatGroup.getGroupIcon() == null || chatGroup.getGroupIcon().length == 0) {
+            throw new ResourceNotFoundException("Group icon is empty");
+        }
+
+        return chatGroup.getGroupIcon();
     }
 
     @org.springframework.transaction.annotation.Transactional

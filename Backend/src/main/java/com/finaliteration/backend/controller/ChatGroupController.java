@@ -44,6 +44,7 @@ public class ChatGroupController {
 
         try {
             ChatGroup savedGroup = chatGroupService.createChatGroup(email, name, description, visibility, photo);
+            chatGroupService.joinGroup(email, savedGroup.getRoomId());
 
             var response = new java.util.HashMap<String, Object>();
             response.put("roomId", savedGroup.getRoomId());
@@ -112,6 +113,19 @@ public class ChatGroupController {
                 })
                 .toList();
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/chat-group/{roomId}/info")
+    public ResponseEntity<com.finaliteration.backend.dto.PublicGroupInfoResponse> getPublicGroupInfo(@PathVariable Integer roomId) {
+        return ResponseEntity.ok(chatGroupService.getPublicGroupInfo(roomId));
+    }
+
+    @GetMapping("/chat-group/{roomId}/icon")
+    public ResponseEntity<byte[]> getGroupIcon(@PathVariable Integer roomId) {
+        byte[] icon = chatGroupService.getGroupIcon(roomId);
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_PNG)
+                .body(icon);
     }
 
     @PostMapping("/chat-group/join")

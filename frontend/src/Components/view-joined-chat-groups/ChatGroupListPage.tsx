@@ -1,10 +1,31 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { Users, MessageSquare } from "lucide-react";
 import { fetchData } from "@/lib/utils.ts";
 import { useUser } from "@/context/UserContext.tsx";
 import { toast } from "@/Components/ui/toast.tsx";
 import Navbar from "../navBar/NavBar.tsx";
+import PublicGroupInfoModal from "../view-public-group-info-modal/PublicGroupInfoModal.tsx";
 import "./ChatGroupListPage.css";
+
+interface PublicGroupInfo {
+    roomId: number;
+    groupName: string;
+    publicStatus: string;
+    adminName: string;
+    descr: string;
+    memberCount: number;
+    messagesPerDay: number;
+    createdDate: string;
+    iconUrl: string | null;
+}
+
+const formatCreatedDate = (isoDate: string): string => {
+    if (!isoDate) return "";
+    const date = new Date(isoDate);
+    if (isNaN(date.getTime())) return isoDate;
+    return date.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
+};
 
 type FilterType = "all" | "public" | "private";
 
@@ -44,6 +65,10 @@ const ChatGroupListPage: React.FC = () => {
     const [discoverableGroups, setDiscoverableGroups] = useState<DiscoverableGroup[]>([]);
     const [loading, setLoading] = useState(true);
     const [joiningRoomId, setJoiningRoomId] = useState<string | null>(null);
+
+    // Public group info modal state
+    const [selectedGroupInfo, setSelectedGroupInfo] = useState<PublicGroupInfo | null>(null);
+    const [modalOpen, setModalOpen] = useState(false);
 
     const loadGroups = useCallback(async () => {
         if (!user) return;
@@ -100,6 +125,7 @@ const ChatGroupListPage: React.FC = () => {
                 throw new Error(errorData.error || "Failed to join group");
             }
             toast.add({ type: "success", description: "Joined the group!" });
+            handleCloseModal();
             await loadGroups();
         } catch (err: any) {
             console.error(err);
@@ -107,6 +133,26 @@ const ChatGroupListPage: React.FC = () => {
         } finally {
             setJoiningRoomId(null);
         }
+    };
+
+    // Open the public group info modal for a discoverable group.
+    const handleOpenGroupInfo = async (roomId: string) => {
+        setSelectedGroupInfo(null);
+        try {
+            const res = await fetchData("GET", `/api/chat-group/${roomId}/info`, undefined);
+            if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+            const info: PublicGroupInfo = await res.json();
+            setSelectedGroupInfo(info);
+            setModalOpen(true);
+        } catch (err) {
+            console.error(err);
+            toast.add({ type: "error", description: "Could not load group info.", priority: "high" });
+        }
+    };
+
+    const handleCloseModal = () => {
+        setModalOpen(false);
+        setSelectedGroupInfo(null);
     };
 
     const filteredJoinedGroups = joinedGroups.filter((g) => {
@@ -182,7 +228,8 @@ const ChatGroupListPage: React.FC = () => {
                                 <div className="chat-group-list-page__section">
                                     <h2 className="chat-group-list-page__section-title">New Public Groups</h2>
                                     {discoverableGroups.map((group) => (
-                                        <div key={group.roomId} className="chat-group-list-page__row chat-group-list-page__row--static">
+                                        <div key={group.roomId} className="chat-group-list-page__row chat-group-list-page__row--static"
+                                             onClick={() => handleOpenGroupInfo(group.roomId)}>
                                             <div
                                                 className="chat-group-list-page__avatar"
                                                 style={{ backgroundColor: colorForName(group.groupName) }}
@@ -212,6 +259,38 @@ const ChatGroupListPage: React.FC = () => {
                     )}
                 </div>
             </div>
+
+            {modalOpen && selectedGroupInfo && (
+                <PublicGroupInfoModal
+                    isOpen={modalOpen}
+                    groupName={selectedGroupInfo.groupName}
+                    isPublic={selectedGroupInfo.publicStatus?.toLowerCase() === "public"}
+                    iconUrl={selectedGroupInfo.iconUrl ?? undefined}
+                    adminName={selectedGroupInfo.adminName}
+                    description={selectedGroupInfo.descr || ""}
+                    memberCount={String(selectedGroupInfo.memberCount)}
+                    messagesPerDay={String(selectedGroupInfo.messagesPerDay)}
+                    createdOn={formatCreatedDate(selectedGroupInfo.createdDate)}
+                    joining={joiningRoomId === String(selectedGroupInfo.roomId)}
+                    features={[
+                        {
+                            id: "join",
+                            icon: <Users />,
+                            title: "Anyone can join and participate",
+                            description: "This is a public chat room. No approval needed",
+                        },
+                        {
+                            id: "share",
+                            icon: <MessageSquare />,
+                            title: "Share info, find friends and have fun.",
+                            description: "Find friends to go on hikes with, learn about nature and connect",
+                        },
+                    ]}
+                    onJoin={() => handleJoinGroup(String(selectedGroupInfo.roomId))}
+                    onCancel={handleCloseModal}
+                    onClose={handleCloseModal}
+                />
+            )}
         </>
     );
 };

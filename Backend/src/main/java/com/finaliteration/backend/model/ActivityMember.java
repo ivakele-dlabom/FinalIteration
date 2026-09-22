@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ActivityMember")
+@Table(name = "activitymember")
 @IdClass(ActivityMemberId.class)
 public class ActivityMember {
 

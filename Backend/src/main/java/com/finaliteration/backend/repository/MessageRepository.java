@@ -10,4 +10,6 @@ import java.util.List;
 public interface MessageRepository extends JpaRepository<Message, Integer> {
 
     List<Message> findByChatGroup_RoomIdOrderByMessageDateAscMessageTimeAsc(Integer roomId);
+
+    long countByChatGroup_RoomId(Integer roomId);
 }

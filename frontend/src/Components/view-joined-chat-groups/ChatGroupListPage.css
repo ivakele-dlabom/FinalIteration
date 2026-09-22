@@ -102,6 +102,7 @@
 
 .chat-group-list-page__row:hover {
     background: #3C502E;
+    cursor: pointer;
 }
 
 .chat-group-list-page__row--static {
