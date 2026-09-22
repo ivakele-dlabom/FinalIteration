@@ -46,7 +46,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
     return (
         <>
             <Navbar/>
-    <div className="view-profile w-3/4 mx-auto rounded-md">
+    <div className="view-profile w-3/4 mx-auto rounded-md font-agrandir">
         <div
             className="view-profile__cover"
             style={{ backgroundImage: `url(${coverUrl})` }}
@@ -63,9 +63,9 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
             <div className="view-profile__avatar-wrap">
                 <img src={avatarUrl} alt={`${name}'s avatar`} className="view-profile__avatar" />
                 <div className={"flex-col w-fit ml-4"}>
-                    <h2 className="view-profile__name w-fit">{name}</h2>
+                    <h2 className="view-profile__name w-fit font-agrandir-narrow">{name}</h2>
                     <p className="view-profile__role w-fit">{role}</p>
-                    <a href={`mailto:${email}`} className="view-profile__email">
+                    <a href={`mailto:${email}`} className="view-profile__email font-agrandir-narrow">
                         <Mail size={16} className="view-profile__email-icon" />
                         {email}
                     </a>
@@ -76,7 +76,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
         <div className="view-profile__body">
             <div className="view-profile__header">
 
-                <p className="view-profile__bio">{bio}</p>
+                <p className="view-profile__bio font-agrandir-narrow">{bio}</p>
             </div>
 
             <div className="view-profile__stats">
@@ -104,7 +104,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
             </div>
 
             <div className="view-profile__achievements">
-                <div className="view-profile__section-title">
+                <div className="view-profile__section-title font-agrandir-narrow">
                     <h3>Achievements</h3>
                     <Trophy size={18} />
                 </div>
@@ -127,7 +127,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
                             <button
                                 type="button"
                                 className="view-profile__view-btn"
-                                onClick={() => onViewBadge?.(achievement.id)}
+                                onClick={() => { navigate(`/badges`)}}
                             >
                                 View Badge
                             </button>
@@ -152,4 +152,3 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
 };
 
 export default ViewProfile;
-

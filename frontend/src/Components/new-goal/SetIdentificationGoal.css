@@ -1,15 +1,17 @@
 .new-goal-page {
     min-height: 100vh;
-    background-color: #a8c98a;
-    display: flex;
+    font-family: "Agrandir", sans-serif;
+}
+.new-goal-content{
+    background-color: #628553;
+    display:flex;
     justify-content: center;
     align-items: flex-start;
     padding-top: 60px;
-    font-family: "Agrandir", sans-serif;
 }
 
 .new-goal-page form {
-    background-color: #3c502e;
+    background-color: #57744B;
     border-radius: 16px;
     width: 100%;
     max-width: 420px;
@@ -47,7 +49,7 @@
     border-radius: 12px;
     padding: 10px 12px;
     font-family: "Agrandir", sans-serif;
-    color: #3c502e;
+    color: #57744B;
     font-size: 1rem;
 }
 .goal-field textarea {
@@ -56,7 +58,7 @@
     border-radius: 12px;
     padding: 10px 12px;
     font-family: "Agrandir", sans-serif;
-    color: #3c502e;
+    color: #57744B;
     font-size: 1rem;
     resize: vertical;
     min-height: 100px;

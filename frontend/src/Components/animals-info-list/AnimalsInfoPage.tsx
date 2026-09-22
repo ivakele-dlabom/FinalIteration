@@ -139,7 +139,7 @@ const [searchQuery, setSearchQuery] = useState("");
        </div>
        <div className={"animal-list-container"}>
            {loadContent()}
-    </div>
+       </div>
    </div>
   )
 }

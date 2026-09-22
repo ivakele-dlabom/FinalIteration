@@ -18,7 +18,7 @@ const SignupPageWrapper: React.FC = () => {
     <SignUpPage
       backgroundUrl={BgImage}
       onSignup={(data) => console.log("signup", data)}
-      onLoginClick={() => console.log("go to login")}
+      onLoginClick={() =>{navigate("/login")}}
     />
   );
 };

@@ -2,3 +2,8 @@
 /designs
 /Backend/.idea
 .idea
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example

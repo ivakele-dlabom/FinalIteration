@@ -264,7 +264,7 @@
 
 .view-joined-chat-group-wrapper_div {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     height: 100dvh;
 }
 .view-chat__delete-btn{

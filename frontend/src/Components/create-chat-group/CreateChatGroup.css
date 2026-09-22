@@ -6,6 +6,7 @@
     display:flex;
     flex-direction:column;
     min-height: 100vh;
+    font-family:"Agrandir", "Helvetica Neue", Arial, sans-serif;
 }
 .new-chat-group-heading {
     color: #FFFFFF;
@@ -35,30 +36,31 @@
 .new-chat-group-label {
     font-weight: 700;
     font-size: 15px;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;
 }
-.new-chat-group-input{
+.new-chat-group-input {
     background-color: #FFFFFF;
     color: #000000;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 10px 12px;
     box-sizing: border-box;
     width: 100%;
     font-size: 14px;
-    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;
 }
 .new-chat-group-textArea {
     background-color: #FFFFFF;
     color: #000000;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 10px 12px;
     box-sizing: border-box;
     width: 100%;
     min-height: 140px;
     resize: vertical;
     font-size: 14px;
-    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;
 }
 .new-chat-group-visibility-row {
     display: flex;
@@ -70,18 +72,22 @@
     display:flex;
     align-items: center;
     gap:20px;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;
 }
 .new-chat-group-inviteBtn{
     background-color: #7FA96C;
     color: #FFFFFF;
     padding: 10px 16px;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
     width: fit-content;
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
+    text-align: center;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;
+    cursor:pointer;
 }
 .new-chat-group-buttons {
     display: flex;
@@ -95,21 +101,26 @@
     background-color: #3C502E;
     color: #FFFFFF;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 10px 24px;
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.5px;
+    text-align: center;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;
+    cursor:pointer;
 }
 .new-chat-group-btn-cancel {
     background-color: #7FA96C;
     color: #FFFFFF;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 10px 24px;
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.5px;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;cursor:pointer;
+    cursir:pointer;
 }
 .new-chat-group-error {
     color: #FF3131;
@@ -160,8 +171,11 @@
 }
 .group-photo-upload-text {
     font-weight: bold;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;cursor:pointer;
 }
 .group-photo-upload-subtext {
     font-size: 12px;
     color: #E0EFD9;
+    font-family: "Agrandir", "Helvetica Neue", Arial, sans-serif;cursor:pointer;
+
 }

@@ -30,6 +30,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ChatGroupService {
 
+    private static final int MAX_GROUP_NAME_LENGTH=50;
+    private static final int MAX_GROUP_DESCRIPTION_LENGTH=1000;
+    private static final long MAX_PHOTO_SIZE_BYTES=10L*1024*1024;
+
     private final ChatGroupRepository chatGroupRepository;
     private final GroupMembershipRepository groupMembershipRepository;
     private final UserRepository userRepository;
@@ -44,13 +48,41 @@ public class ChatGroupService {
         return chatGroupRepository.findByChatAdmin(user);
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public ChatGroup createChatGroup(String email, String name, String description, String visibility, MultipartFile photo) throws IOException {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
 
+        if (name==null || name.isBlank()){
+            throw new RuntimeException("Group name is required");
+        }
+
+        String trimmedName=name.trim();
+        if (trimmedName.length()>MAX_GROUP_NAME_LENGTH){
+            throw new RuntimeException("Group name exceeds the limit of " + MAX_GROUP_NAME_LENGTH);
+        }
+
+        if (description==null || description.isBlank()){
+            throw new RuntimeException("Description is required");
+        }
+
+        String trimmedDesc=name.trim();
+        if (trimmedDesc.length()>MAX_GROUP_DESCRIPTION_LENGTH){
+            throw new RuntimeException("Group description exceeds the limit of " + MAX_GROUP_NAME_LENGTH);
+        }
         if (!"public".equalsIgnoreCase(visibility) && !"private".equalsIgnoreCase(visibility)) {
             throw new RuntimeException("Visibility must be either 'public' or 'private'");
         }
+
+        if (photo==null|| photo.isEmpty()){
+            throw new RuntimeException("Group photo is required");
+        }
+
+        if (photo.getSize()>MAX_PHOTO_SIZE_BYTES){
+            throw new RuntimeException("Photo exceeds limid of 10MB");
+
+        }
+
 
         byte[] groupIcon = null;
         if (photo != null && !photo.isEmpty()) {
@@ -66,7 +98,17 @@ public class ChatGroupService {
                 .createdDate(LocalDate.now())
                 .build();
 
-        return chatGroupRepository.save(chatGroup);
+        ChatGroup savedGroup = chatGroupRepository.save(chatGroup);
+
+        GroupMembership adminMembership = GroupMembership.builder()
+                .userId(user.getUserId())
+                .roomId(savedGroup.getRoomId())
+                .joinedDate(LocalDate.now().atStartOfDay())
+                .memberStatus("active")
+                .build();
+        groupMembershipRepository.save(adminMembership);
+
+        return savedGroup;
     }
 
     public GroupMembership joinGroup(String email, Integer roomId) {
