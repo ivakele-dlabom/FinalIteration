@@ -16,4 +16,6 @@ public interface GroupMembershipRepository extends JpaRepository<GroupMembership
     boolean existsByUserIdAndRoomId(Integer userId, Integer roomId);
 
     void deleteByUserIdAndRoomId(Integer userId, Integer roomId);
+
+    long countByRoomId(Integer roomId);
 }

@@ -28,7 +28,7 @@ export default function ActivitiesList({
     <div className={"activities-list h-full overflow-y-auto " + className}>
       <h1 className="activities-heading font-agrandir font-bold">{heading}</h1>
       <hr className="activities-divider" />
-        <button onClick={() => navigate("/create-activity")} className={"absolute left-80 hover:cursor-pointer hover:scale-105 top-36 flex flex-row bg-[#7c9c6c] p-2 rounded-md  items-center justify-center gap-2 text-lg text-white "}>
+        <button onClick={() => navigate("/create-activity")} className={"absolute left-68 hover:cursor-pointer hover:scale-105 top-36 flex flex-row bg-[#7c9c6c] p-2 rounded-md  items-center justify-center gap-2 text-sm text-white "}>
             <Plus className={"size-6 fill-amber-50"}/>
             <span className={"p-1/2 font-medium"}>Create activity</span>
         </button>

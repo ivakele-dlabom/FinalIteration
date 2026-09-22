@@ -154,6 +154,17 @@ public class SpeciesService {
                 .orElseThrow(() -> new ResourceNotFoundException("Species not found with id " + speciesID));
     }
 
+    //Get distinct list by animalID
+    public List<String> getDistinctAnimalTypes(int animalID){
+        return speciesRepository.findDistinctAnimalTypeByAnimalGroupAnimalID(animalID);
+    }
+
+    //Get all distinct types excluding N.A.
+    @Transactional(readOnly = true)
+    public List<AnimalTypeResponse> getAllDistinctAnimalTypes(){
+        return speciesRepository.findDistinctAnimalTypes();
+    }
+
     private void applySpeciesRequest(Species species, SpeciesRequest speciesRequest) {
         checkIfValidUpdate(speciesRequest);
 
