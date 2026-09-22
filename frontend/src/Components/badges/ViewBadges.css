@@ -19,6 +19,10 @@
     color: #3c502e;
     font-family: "Agrandir", sans-serif;
 }
+.badge-locked {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
 
 .badge-error {
     text-align: center;
