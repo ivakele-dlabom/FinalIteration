@@ -193,6 +193,17 @@
     margin-bottom: 10px;
 }
 
+
+.log-sighting-button:hover{
+    border-color:#E0EFD9;
+    cursor: pointer;
+}
+
+.log-cancel-button:hover{
+    border-color:#E0EFD9;
+    cursor: pointer;
+}
+
 .log-sighting-button{
     font-size: 15px;
     font-weight: bold;
