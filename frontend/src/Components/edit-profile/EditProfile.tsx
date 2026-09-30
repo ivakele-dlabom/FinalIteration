@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Camera, Pencil } from "lucide-react";
 import { z } from "zod";
 import "./EditProfile.css";
@@ -13,9 +13,8 @@ export interface EditProfileProps {
     initialData: EditProfileFormData;
     avatarUrl: string;
     coverUrl: string;
-    onSave?: (data: EditProfileFormData) => void;
+    onSave?: (data: EditProfileFormData, icon: File | null) => void;
     onCancel?: () => void;
-    onChangeAvatar?: () => void;
     onChangeCover?: () => void;
 }
 
@@ -36,11 +35,29 @@ const EditProfile: React.FC<EditProfileProps> = ({
                                                      coverUrl,
                                                      onSave,
                                                      onCancel,
-                                                     onChangeAvatar,
                                                      onChangeCover,
                                                  }) => {
     const [formData, setFormData] = useState<EditProfileFormData>(initialData);
     const [errors, setErrors] = useState<FieldErrors>({});
+    const [iconFile, setIconFile] = useState<File | null>(null);
+    const [iconPreview, setIconPreview] = useState<string | null>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const handleAvatarClick = () => {
+        fileInputRef.current?.click();
+    };
+
+    const handleIconChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file || !file.type.startsWith("image/")) return;
+
+        setIconFile(file);
+        // Revoke the previous preview URL before creating a new one
+        setIconPreview((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return URL.createObjectURL(file);
+        });
+    };
 
     const handleChange = (field: keyof EditProfileFormData) => (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -73,7 +90,7 @@ const EditProfile: React.FC<EditProfileProps> = ({
         }
 
         setErrors({});
-        onSave?.(formData);
+        onSave?.(formData, iconFile);
     };
 
     return (
@@ -94,15 +111,22 @@ const EditProfile: React.FC<EditProfileProps> = ({
                 </button>
 
                 <div className="edit-profile__avatar-wrap">
-                    <img src={avatarUrl} alt="Avatar" className="edit-profile__avatar" />
+                    <img src={iconPreview ?? avatarUrl} alt="Avatar" className="edit-profile__avatar" />
                     <button
                         type="button"
                         className="edit-profile__avatar-camera"
-                        onClick={onChangeAvatar}
+                        onClick={handleAvatarClick}
                         aria-label="Change avatar photo"
                     >
                         <Camera size={14} />
                     </button>
+                    <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        className="edit-profile__file-input"
+                        onChange={handleIconChange}
+                    />
                 </div>
             </div>
 

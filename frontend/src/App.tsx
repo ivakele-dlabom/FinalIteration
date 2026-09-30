@@ -22,7 +22,6 @@ import UpdateSighting from "@/Components/update-sighting/UpdateSighting.tsx";
 import AddBadge from "./Components/add-badge/AddBadge.tsx";
 import CreateActivity from "./Components/create-activity/CreateActivity.tsx";
 import UpdateActivityWrapper from "./Components/update-activity/UpdateActivityWrapper.tsx";
-import DeleteActivity from "./Components/delete-activity/DeleteActivity.tsx";
 import SetIdentificationGoal from "@/Components/new-goal/SetIdentificationGoal.tsx";
 import CreateQuiz from "./Components/create-quiz/CreateQuiz.tsx";
 import RegisterAnimal from "./Components/register-animal/RegisterAnimal.tsx";

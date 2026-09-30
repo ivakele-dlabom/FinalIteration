@@ -10,7 +10,7 @@ export const IdentificationGoals = () => {
         { label: "Reptiles", current: 0, total: 5 },
     ];
     return (
-        <section className="progress-section">
+        <section className="progress-section shimmer">
             <div className="progress-heading-row">
             <h2 className="progress-heading">Identification Goals</h2>
                 <button type="button" className="progress-add-btn" onClick={()=>navigate("/new-goal")} aria-label="Set new identification goal">

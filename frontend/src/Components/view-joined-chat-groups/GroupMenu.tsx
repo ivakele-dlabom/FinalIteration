@@ -1,5 +1,5 @@
 import  { useEffect, useRef } from "react";
-import {  UserPlus, Settings } from "lucide-react";
+import {  UserPlus, Settings, LogOut } from "lucide-react";
 import {useModal} from "@/context/ModalContext.tsx";
 import {toast} from "@/Components/ui/toast.tsx"
 import {useUser} from "@/context/UserContext.tsx";
@@ -49,18 +49,7 @@ export default function GroupMenu({roomId, isAdmin, openGroupMenu, setOpenGroupM
                     role="menu"
                     className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
                 >
-                    {/*<button*/}
-                    {/*    type="button"*/}
-                    {/*    role="menuitem"*/}
-                    {/*    onClick={() => {*/}
-                    {/*        setOpenChatGroupInfo(true)*/}
-                    {/*        setOpenGroupMenu(false);*/}
-                    {/*    }}*/}
-                    {/*    className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"*/}
-                    {/*>*/}
-                    {/*    <Info size={16} className="text-gray-500" />*/}
-                    {/*    {"View group info"}*/}
-                    {/*</button>*/}
+
                     <button
                         type="button"
                         role="menuitem"
@@ -78,19 +67,40 @@ export default function GroupMenu({roomId, isAdmin, openGroupMenu, setOpenGroupM
                         <UserPlus size={16} className="text-gray-500" />
                         {"Invite friends"}
                     </button>
-                    <button
-                        type="button"
-                        role="menuitem"
-                        disabled={!isAdmin}
-                        onClick={() => {
-                            setManageChatGroup(true)
-                            setOpenGroupMenu(false);
-                        }}
-                        className="hover:cursor-pointer flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:bg-gray-300 disabled:text-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                        <Settings size={16} className="text-gray-500" />
-                        {"Manage Group Info"}
-                    </button>
+                    {
+                        !isAdmin && (
+                            <button
+                                type="button"
+                                role="menuitem"
+                                disabled={isAdmin}
+                                onClick={() => {
+                                    console.log("called");
+                                    setOpenGroupMenu(false);
+                                }}
+                                className="hover:cursor-pointer flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:bg-gray-300 disabled:text-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                <LogOut size={16} className="text-gray-500" />
+                                {"Leave chat group"}
+                            </button>
+                        )
+                    }
+                    {
+                        isAdmin && (
+                            <button
+                                type="button"
+                                role="menuitem"
+                                onClick={() => {
+                                    console.log("called");
+                                    setOpenGroupMenu(false);
+                                    setManageChatGroup(true);
+                                }}
+                                className="hover:cursor-pointer flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:bg-gray-300 disabled:text-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                <Settings size={16} className="text-gray-500" />
+                                {"Manage Group Info"}
+                            </button>
+                        )
+                    }
                 </ul>
             )}
         </div>

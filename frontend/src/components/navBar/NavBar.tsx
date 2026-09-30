@@ -3,6 +3,8 @@ import SubNav from "./SubNav.tsx";
 import SearchBar from "../search-bar/SearchBar.tsx";
 import { useNavigate } from "react-router-dom";
 import NotificationBell from "@/Components/notification/NotificationBell.tsx";
+import {useState} from "react";
+import {ProfileMenu} from "@/Components/navBar/ProfileMenu.tsx";
 
 
 const tempList = [
@@ -13,6 +15,7 @@ const tempList = [
 
 export default function Navbar() {
   const navigate = useNavigate();
+    const [profileMenu, setProfileMenu] = useState(false);
 
   const handleMessagesClick = () => {
       navigate("/chat-groups");
@@ -44,10 +47,13 @@ export default function Navbar() {
 
                         <NotificationBell/>
 
-                        <button onClick={() => navigate("/profile")} aria-label="Profile"
+                        <button onClick={() => {
+                            setProfileMenu((value) => !value);
+                        }} aria-label="Profile"
                                 className="hover:cursor-pointer hover:text-neutral-950">
                             <UserCircle className="h-7 w-7"/>
                         </button>
+                        <ProfileMenu profileMenu={profileMenu} setProfileMenu={setProfileMenu} />
                     </div>
                 </div>
 

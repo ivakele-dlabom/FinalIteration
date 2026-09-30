@@ -2,6 +2,7 @@ import React from "react";
 import { Mail, Users, Award, MessageSquare, Trophy, Star } from "lucide-react";
 import "./ViewProfile.css";
 import Navbar from "../navBar/NavBar.tsx";
+import {useNavigate} from "react-router-dom";
 
 export interface ProfileStats {
     friends: number;
@@ -43,6 +44,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
                                                      onDeleteProfile,
                                                      onViewBadge,
                                                  }) => {
+    const navigate = useNavigate();
     return (
         <>
             <Navbar/>

@@ -1,15 +1,16 @@
 //create css file then import it
 import "./MiddleLandingTop.css"
+import ConfettiText from "@/Components/ConfettiText.tsx";
 import {useEffect, useState} from "react";
 
 type Sighting = {
-sightingID: number;
-speciesId: number;
-species: string;
-listID: number;
-location: string;
-sightingDate: string;
-pictureURL: string;
+    sightingID: number;
+    speciesId: number;
+    species: string;
+    listID: number;
+    location: string;
+    sightingDate: string;
+    pictureURL: string;
 };
 
 type Username={
@@ -22,9 +23,9 @@ function formatDate(dateStr: string) {
 }
 
 export default function MiddleLandingTop({username="username"}:Username){
-const[sightings,setSightings] = useState<Sighting[]>([]);
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState<string | null>(null);
+    const[sightings,setSightings] = useState<Sighting[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     useEffect(() => {
         async function fetchRecentSightings(){
             const token = localStorage.getItem("token");
@@ -50,8 +51,8 @@ const [error, setError] = useState<string | null>(null);
                 setSightings(sorted.slice(0,3))
             }
             catch(err){
-            console.error("Could not load recent sightings: " + err);
-            setError("Could not load your recent sightings");
+                console.error("Could not load recent sightings: " + err);
+                setError("Could not load your recent sightings");
             }
             finally {
                 setLoading(false);
@@ -63,33 +64,34 @@ const [error, setError] = useState<string | null>(null);
 
     return(
         <div className="middle-landing-top">
-            <h1 className="message">
-                Welcome back, {username}!</h1>
-                <section className="recent-sightings-container">
-                    <h2 className="title">
-                        Recent Sightings
-                    </h2>
+            <h1 className="  text-3xl">
+                Welcome back, <span className={"font-bold"}><ConfettiText className="text-organic-green">{username}!</ConfettiText></span>
+            </h1>
+            <section className="recent-sightings-container">
+                <h2 className="title">
+                    Recent Sightings
+                </h2>
 
-                    {loading && <p className="sightings-status">Loading recent sightings...</p>}
-                    {!loading && error && <p className="sightings-status">{error}</p>}
-                    {!loading && !error && sightings.length === 0 && (
-                        <p className="sightings-status">No sightings made yet.</p>
-                    )}
+                {loading && <p className="sightings-status">Loading recent sightings...</p>}
+                {!loading && error && <p className="sightings-status">{error}</p>}
+                {!loading && !error && sightings.length === 0 && (
+                    <p className="sightings-status">No sightings made yet.</p>
+                )}
 
-                    {!loading && !error && sightings.length > 0 && (
+                {!loading && !error && sightings.length > 0 && (
 
                     <ul className="sighting-list">
                         {sightings.map((sighting)=>(
-                        <li key={sighting.sightingID} className="sihting-row">
-                            <p className="sighting-row__animal">{sighting.species}</p>
-                            <p className="sighting-row__details">
-                                {formatDate(sighting.sightingDate)} · {sighting.location}
-                            </p>
-                        </li>
+                            <li key={sighting.sightingID} className="sihting-row">
+                                <p className="sighting-row__animal">{sighting.species}</p>
+                                <p className="sighting-row__details">
+                                    {formatDate(sighting.sightingDate)} · {sighting.location}
+                                </p>
+                            </li>
                         ))}
                     </ul>
-                    )}
-                </section>
+                )}
+            </section>
 
 
         </div>

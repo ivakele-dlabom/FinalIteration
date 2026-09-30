@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { useNavigate } from "react-router-dom";
+import {toast} from "@/Components/ui/toast.tsx";
 
 interface User {
   userId: string;
@@ -69,6 +70,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
       fetchUser(token);
     } else {
       setLoading(false);
+      toast.add({ title: "Error", description: "User unidentified", type: "error" });
+      localStorage.setItem("rememberMe", String(false));
+      localStorage.setItem("token", "");
       navigate("/login");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

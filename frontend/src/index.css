@@ -82,7 +82,19 @@
   --font-agrandir-tight: "Agrandir Tight", "Agrandir", sans-serif;
   --font-agrandir-wide: "Agrandir Wide", "Agrandir", sans-serif;
 }
+@theme {
+  --animate-shimmer: shimmer 5s infinite;
+}
 
+@keyframes shimmer {
+  0% { transform: translateX(-250%); }
+  25% { transform: translateX(250%); }   /* sweep finishes at 25% of the cycle */
+  100% { transform: translateX(250%); }  /* holds still for the remaining 75% */
+}
+
+button {
+  cursor: pointer;
+}
 #root {
   width: 100%;
   /*min-height: 100svh;*/
