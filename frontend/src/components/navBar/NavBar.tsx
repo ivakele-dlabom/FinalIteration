@@ -6,13 +6,6 @@ import NotificationBell from "@/Components/notification/NotificationBell.tsx";
 import {useState} from "react";
 import {ProfileMenu} from "@/Components/navBar/ProfileMenu.tsx";
 
-
-const tempList = [
-    { name: "Cape Weaver",scientificName:  "Ploceus capensis"},
-    {name: "Southern Masked Weaver", scientificName: "Ploceus velatus"},
-    {name: "Spectacled Weaver", scientificName: "Ploceus ocularis"},
-    {name: "test", scientificName: "test"}]
-
 export default function Navbar() {
   const navigate = useNavigate();
     const [profileMenu, setProfileMenu] = useState(false);
@@ -26,19 +19,18 @@ export default function Navbar() {
         <nav className="w-full bg-[#E0EFD9] px-3 sm:px-4 py-4 border-b-2 border-[#7FA96C]">
             <div className="flex items-center justify-between gap-4 flex-wrap w-full">
                 <button onClick={() => navigate("/home")}
-                        className="hover:cursor-pointer font-serif text-2xl sm:text-3xl text-[#3C502E] shrink-0">
+                        className="hover:cursor-pointer font-serif text-2xl sm:text-4xl text-[#3C502E] shrink-0">
                     MadibazWild
                 </button>
                 {/* Logo */}
                 <div className="flex items-center gap-5 sflex-wrap justify-end">
                     {/* Search */}
                     <div className="w-40 sm:w-56 md:w-64 min-w-0">
-                        <SearchBar suggestions={tempList}/>
+                        <SearchBar/>
                     </div>
 
                     {/* Icons */}
                     <div className="flex items-center gap-5 shrink-0 text-neutral-800">
-
 
                         <button onClick={handleMessagesClick} aria-label="Messages"
                                 className="hover:cursor-pointer hover:text-neutral-950">

@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Data
 @Builder
@@ -35,8 +37,6 @@ public class Activity {
     @Column(name = "location", nullable = false, length = 100)
     private String location;
 
-
-
     @Column(name = "activityDate", nullable = false)
     private LocalDate activityDate;
 
@@ -45,4 +45,8 @@ public class Activity {
 
     @Column(name = "visibility", nullable = false, length = 7)
     private String visibility;
+
+    @OneToMany
+    @JoinColumn(name = "activityID")
+    private Set<ActivityMember> members = new LinkedHashSet<>();
 }

@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import "./CreateActivity.css"
 import Navbar from "../navBar/NavBar.tsx";
 import InviteFriendsToActivityWrapper from "./invite-friends/InviteFriendsToActivityWrapper.tsx";
+import {useNavigate} from "react-router-dom";
 
 type Activity = {
     name: string, date: string, time: string, location: string, description: string, visibility: "public" | "private", createGroup: boolean
@@ -19,6 +20,7 @@ export default function CreateActivity(){
     const [error, setError] = useState("");
     const [showInviteFriends, setShowInviteFriends] = useState(false);
     const [selectedFriendIds, setSelectedFriendIds] = useState<Set<string>>(new Set());
+    const navigate = useNavigate();
 
     function handleToggleFriend(friendId: string) {
         setSelectedFriendIds((prev) => {
@@ -114,7 +116,7 @@ function handleInviteFriends(){
         setVisibility("private");
         setCreateChatGroup(false);
         setSelectedFriendIds(new Set());
-        console.log("Cancelled");
+        navigate("/activities")
     }
     return(
         <>
@@ -173,8 +175,8 @@ function handleInviteFriends(){
             </div>
             {error && <p className="new-activity-error">{error}</p>}
             <div className="new-activity-buttons">
-                <button className="new-activity-btn-save" type = "submit">SAVE</button>
-                <button className="new-activity-btn-cancel" onClick={handleCancel} type = "button">CANCEL</button>
+                <button className="new-activity-btn-save hover:cursor-pointer" type = "submit">SAVE</button>
+                <button className="new-activity-btn-cancel hover:cursor-pointer" onClick={handleCancel} type = "button">CANCEL</button>
 
             </div>
 

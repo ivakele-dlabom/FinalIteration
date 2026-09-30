@@ -5,16 +5,28 @@ import "./ViewBadges.css";
 
 const API_BASE = "http://localhost:8089";
 
-type Badge = {
+type EarnedBadge = {
     badgeId: number;
     badgeName: string;
     badgeDescription: string;
     dateEarned: string;
 };
 
+type AllBadge={
+    badgeId:number;
+    badgeName:string;
+    badgeDescription:string;
+    badgeImgURL:string;
+};
+
+type DisplayBadge= AllBadge&{
+    earned:boolean;
+    dateEarned?:string;
+};
+
 export default function ViewBadges() {
     const { user } = useUser();
-    const [badges, setBadges] = useState<Badge[]>([]);
+    const [badges, setBadges] = useState<DisplayBadge[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
 
@@ -22,7 +34,7 @@ export default function ViewBadges() {
         if (user) {
             getBadges();
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+
     }, [user]);
 
     async function getBadges() {
@@ -30,15 +42,30 @@ export default function ViewBadges() {
         setError("");
         try {
             const token = localStorage.getItem("token");
-            const fetched = await fetch(
-                `${API_BASE}/api/badges-earned/${encodeURIComponent(user!.email)}`,
-                { headers: { Authorization: `Bearer ${token}` } }
-            );
-            if (!fetched.ok) {
+            const [allRes, earnedRes] = await Promise.all([
+                fetch(`${API_BASE}/api/badges`,{
+                    headers: {Authorization:`Bearer ${token}`},
+                }),
+                fetch(
+                    `${API_BASE}/api/badges-earned/${encodeURIComponent(user!.email)}`,
+                    {
+                        headers: {Authorization: `Bearer ${token}`},
+                    }),
+            ]);
+
+            if (!allRes.ok || !earnedRes.ok) {
                 throw new Error("Error");
             }
-            const data: Badge[] = await fetched.json();
-            setBadges(data);
+            const allBadges:AllBadge[]=await allRes.json();
+            const earnedBadges:EarnedBadge[]=await earnedRes.json();
+            const earnedMap=new Map(earnedBadges.map((b)=>[b.badgeId,b.dateEarned]));
+            const combined:DisplayBadge[] =allBadges.map((badge)=>({
+                ...badge,
+                earned:earnedMap.has(badge.badgeId),
+                dateEarned:earnedMap.get(badge.badgeId),
+            }));
+            setBadges(combined);
+
         } catch (e) {
             setError("Error. Try again later");
         } finally {
@@ -62,13 +89,13 @@ export default function ViewBadges() {
             {!loading && error && <p className="badge-error">{error}</p>}
 
             {!loading && !error && badges.length === 0 && (
-                <p className="badge-status">No badges have been earned</p>
+                <p className="badge-status">No Badges Exist</p>
             )}
 
             {!loading && !error && badges.length > 0 && (
                 <div className="view-badges-body">
                     {badges.map((badge) => (
-                        <div key={badge.badgeId} className="badge-section">
+                        <div key={badge.badgeId} className={`badge-section" ${!badge.earned ? "badge-locked" : ""}`}>
                             <img
                                 src={`${API_BASE}/api/badges/${badge.badgeId}/image`}
                                 alt={badge.badgeName}
@@ -76,9 +103,13 @@ export default function ViewBadges() {
                             />
                             <h3 className="badge-name">{badge.badgeName}</h3>
                             <p className="badge-description">{badge.badgeDescription}</p>
+                            {badge.earned ?(
                             <span className="badge-date">
-                                Earned {formatDate(badge.dateEarned)}
+                                Earned {formatDate(badge.dateEarned!)}
                             </span>
+                            ) :(
+                                <span className="badge-date badge-date-locked">Locked</span>
+                                )}
                         </div>
                     ))}
                 </div>

@@ -1,0 +1,238 @@
+.public-group-modal-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.public-group-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(60, 80, 46, 0.55);
+}
+
+.public-group-info-modal {
+    position: relative;
+    background: #ffffff;
+    border-radius: 14px;
+    width: 460px;
+    max-width: 92vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 26px 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.group-info-modal-title {
+    text-align: center;
+    color: #3c502e;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #3c502e;
+    padding-bottom: 8px;
+    margin: 0 0 16px;
+}
+
+/* Header */
+.group-info-header {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.group-info-image-wrapper {
+    flex-shrink: 0;
+}
+
+.group-info-image {
+    width: 88px;
+    height: 88px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #e0efd9;
+}
+
+.group-info-image--placeholder {
+    background: #e0efd9;
+}
+
+.group-info-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.group-info-name {
+    margin: 0;
+    color: #3c502e;
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.group-info-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: #3c502e;
+    font-size: 1rem;
+}
+
+.group-info-status-icon {
+    width: 18px;
+    height: 18px;
+    color: #57754b;
+}
+
+.group-info-admin {
+    margin: 0;
+    color: #3c502e;
+    font-size: 0.95rem;
+}
+
+/* Description */
+.group-info-description {
+    text-align: center;
+    color: #3c502e;
+    font-size: 0.95rem;
+    margin: 16px 0;
+}
+
+/* Stats */
+.group-info-stats {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid #e0efd9;
+    border-bottom: 1px solid #e0efd9;
+    padding: 14px 0;
+}
+
+.group-info-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    text-align: center;
+}
+
+.group-info-stat-icon {
+    width: 26px;
+    height: 26px;
+    color: #57754b;
+    margin-bottom: 4px;
+}
+
+.group-info-stat-value {
+    color: #3c502e;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.group-info-stat-label {
+    color: #8aa17c;
+    font-size: 0.8rem;
+}
+
+/* Features */
+.group-info-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.group-info-feature {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: flex-start;
+    background: #f0f6ec;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.group-info-feature-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e0efd9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #57754b;
+}
+
+.group-info-feature-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.group-info-feature-title {
+    margin: 0;
+    color: #3c502e;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.group-info-feature-desc {
+    margin: 2px 0 0;
+    color: #8aa17c;
+    font-size: 0.85rem;
+}
+
+/* Buttons */
+.group-info-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.group-info-join-button {
+    background: #3c502e;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.group-info-join-button:hover:not(:disabled) {
+    background: #2d3d23;
+}
+
+.group-info-join-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.group-info-cancel-button {
+    background: #7fa96c;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.group-info-cancel-button:hover {
+    background: #6b9459;
+}

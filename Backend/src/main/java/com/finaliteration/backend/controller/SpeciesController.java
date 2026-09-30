@@ -1,9 +1,6 @@
 package com.finaliteration.backend.controller;
 
-import com.finaliteration.backend.dto.SpeciesByAnGroupResponse;
-import com.finaliteration.backend.dto.SpeciesRequest;
-import com.finaliteration.backend.dto.SpeciesResponse;
-import com.finaliteration.backend.dto.SpeciesSearchResponse;
+import com.finaliteration.backend.dto.*;
 import com.finaliteration.backend.service.SpeciesService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -68,6 +65,20 @@ public class SpeciesController {
     public ResponseEntity<List<SpeciesSearchResponse>> getSpeciesSearchList()
     {List<SpeciesSearchResponse> response = speciesService.getAllSpeciesSearchNames();
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{animalId}/distinct")
+    public ResponseEntity<List<String>> getDistinctAnimalTypes(@PathVariable Integer animalId)
+    {List<String> types = speciesService.getDistinctAnimalTypes(animalId);
+        return ResponseEntity.ok(types);
+    }
+
+    //Get all distinct types and their associated animalID
+    @GetMapping("/all-distinct-groups")
+    public ResponseEntity<List<AnimalTypeResponse>> getAllDistinctAnimalTypes(){
+     List<AnimalTypeResponse> types = speciesService.getAllDistinctAnimalTypes();
+
+     return ResponseEntity.ok(types);
     }
 
     @PreAuthorize("hasRole('ADMIN')")
