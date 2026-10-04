@@ -203,16 +203,16 @@ public class ChatGroupService {
                 .build();
     }
 
-    public byte[] getGroupIcon(Integer roomId) {
-        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
-                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
-
-        if (chatGroup.getGroupIcon() == null || chatGroup.getGroupIcon().length == 0) {
-            throw new ResourceNotFoundException("Group icon is empty");
-        }
-
-        return chatGroup.getGroupIcon();
-    }
+//    public byte[] getGroupIcon(Integer roomId) {
+//        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
+//                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
+//
+//        if (chatGroup.getGroupIcon() == null || chatGroup.getGroupIcon().length == 0) {
+//            throw new ResourceNotFoundException("Group icon is empty");
+//        }
+//
+//        return chatGroup.getGroupIcon();
+//    }
 
     @org.springframework.transaction.annotation.Transactional
     public void leaveGroup(String email, Integer roomId) {
@@ -279,6 +279,7 @@ public class ChatGroupService {
                 .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
         return chatGroup.getGroupIcon();
     }
+
     public List<User> getInvitableFriends(String email, Integer roomId) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));

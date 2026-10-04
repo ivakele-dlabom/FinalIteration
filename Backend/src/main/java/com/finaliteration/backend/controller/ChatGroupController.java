@@ -119,13 +119,13 @@ public class ChatGroupController {
         return ResponseEntity.ok(chatGroupService.getPublicGroupInfo(roomId));
     }
 
-    @GetMapping("/chat-group/{roomId}/icon")
-    public ResponseEntity<byte[]> getGroupIcon(@PathVariable Integer roomId) {
-        byte[] icon = chatGroupService.getGroupIcon(roomId);
-        return ResponseEntity.ok()
-                .contentType(MediaType.IMAGE_PNG)
-                .body(icon);
-    }
+//    @GetMapping("/chat-group/{roomId}/icon")
+//    public ResponseEntity<byte[]> getGroupIcon(@PathVariable Integer roomId) {
+//        byte[] icon = chatGroupService.getGroupIcon(roomId);
+//        return ResponseEntity.ok()
+//                .contentType(MediaType.IMAGE_PNG)
+//                .body(icon);
+//    }
 
     @PostMapping("/chat-group/join")
     public ResponseEntity<Map<String, Object>> joinGroup(@RequestBody Map<String, Object> request) {

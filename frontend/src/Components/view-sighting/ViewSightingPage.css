@@ -21,6 +21,9 @@
     max-width:400px;
     height: 550px;
     border-radius: 5px;
+    margin-left: 25px;
+    padding-left: 5px;
+    padding-right: 5px;
 }
 .view-sp-img{
    max-width: 100%;
