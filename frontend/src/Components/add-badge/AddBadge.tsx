@@ -1,4 +1,4 @@
-import { useState} from "react";
+import { useState, useEffect } from "react";
 import type {FormEvent} from "react";
 import "./AddBadge.css"
 import PhotoUpload from "./PhotoUpload.tsx";
@@ -11,6 +11,7 @@ export default function AddBadge(){
         const[badgeDescr, setBadgeDescr] = useState("");
         const[badgeImg, setBadgeImg] = useState<File|null>(null);
         const[error, setError] = useState("");
+        const [showSuccessModal, setShowSuccessModal] = useState(false);
 
    async function handleSave(e: FormEvent){
        e.preventDefault();
@@ -52,12 +53,24 @@ export default function AddBadge(){
 
                   const savedBadge = await response.json();
                   console.log("Badge saved:", savedBadge);
-                  handleCancel();
+                  setShowSuccessModal(true);
               } catch (err) {
                   setError("Could not connect to the server.");
                   console.error(err);
               }
    }
+
+    useEffect(() => {
+        if (showSuccessModal) {
+            const timer = setTimeout(() => {
+                handleCancel();
+                setShowSuccessModal(false);
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [showSuccessModal]);
+
     function handleCancel(){
         setBadgeName("");
         setBadgeDescr("");
@@ -100,6 +113,18 @@ export default function AddBadge(){
     </form>
                 </div>
             </div>
+            {showSuccessModal && (
+                <div className="toast-success">
+                    <span>Badge successfully added!</span>
+                    <button
+                        className="toast-close"
+                        onClick={() => setShowSuccessModal(false)}
+                        aria-label="Close"
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
                 </>
 
         )

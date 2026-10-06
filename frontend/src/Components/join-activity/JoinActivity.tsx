@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./JoinActivity.css"
 import Navbar from "../navBar/NavBar.tsx";
 
@@ -29,6 +29,7 @@ export default function JoinActivity({
     const [joinGroup, setJoinGroup] = useState(false);
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
 
     async function handleAccept() {
         setError("");
@@ -54,13 +55,23 @@ export default function JoinActivity({
                 console.log("Invoking C101 - joining chat group");
             }
 
-            onJoined();
+            setShowSuccessModal(true);
         } catch (err) {
             setError("Could not connect to the server.");
             console.error(err);
             setSubmitting(false);
         }
     }
+
+    useEffect(() => {
+        if (showSuccessModal) {
+            const timer = setTimeout(() => {
+                onJoined();
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [showSuccessModal]);
 
     function handleDecline() {
         onCancel();
@@ -122,6 +133,18 @@ export default function JoinActivity({
                     </div>
                     </div>
             </div>
+            {showSuccessModal && (
+                <div className="toast-success">
+                    <span>Successfully joined activity!</span>
+                    <button
+                        className="toast-close"
+                        onClick={() => setShowSuccessModal(false)}
+                        aria-label="Close"
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
         </>
     )
 }

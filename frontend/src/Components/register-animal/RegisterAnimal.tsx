@@ -63,6 +63,7 @@ export default function RegisterAnimal(){
     const[animalDistributionMap, setDistributionMap] = useState<File|null>(null);
     const[error, setError] = useState("");
     const[saving, setSaving] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
 
     const[animalGeneralHabits, setGeneralHabits] = useState("");
 
@@ -96,6 +97,16 @@ export default function RegisterAnimal(){
     useEffect(() => {
         setAnimalTypeField("");
     }, [animalGroupId]);
+
+    useEffect(() => {
+        if (showSuccessModal) {
+            const timer = setTimeout(() => {
+                navigate("/admin");
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [showSuccessModal]);
 
     const selectedGroup = animalGroups.find(g => g.animalID === Number(animalGroupId));
     const availableTypes = selectedGroup
@@ -204,7 +215,7 @@ export default function RegisterAnimal(){
 
             const savedSpecies = await response.json();
             console.log("Animal saved:", savedSpecies);
-            navigate("/admin");
+            setShowSuccessModal(true);
         } catch (err) {
             setError("Could not connect to the server.");
             console.error(err);
@@ -273,7 +284,7 @@ export default function RegisterAnimal(){
                             <input id ="breeding" className="register-animal-input" type="text" value={animalBreeding} onChange={(e)=> setBreeding(e.target.value)}/>
 
                             <label>Identifying Features:</label>
-                            <input id ="identifying-features" className="register-animal-input" type="text" value={animalIdFeatures} onChange={(e)=> setIdFeatures(e.target.value)}/>
+                            <textarea id="identifying-features" className="register-animal-input" value={animalIdFeatures} onChange={(e)=> setIdFeatures(e.target.value)}/>
 
                             <label>Habitat:</label>
                             <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
@@ -284,11 +295,10 @@ export default function RegisterAnimal(){
                         </div>
                         <div className="register-animal-col3">
                             <label>General Info:</label>
-                            <input id ="general-info" className="register-animal-input" type="text" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
+                            <textarea id="general-info" className="register-animal-input" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
 
                             <label>Similar Species:</label>
-                            <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
-
+                                                        <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
                             <label>Range:</label>
                             <input id ="range" className="register-animal-input" type="text" value={animalRange} onChange={(e)=> setRange(e.target.value)}/>
                             <label>IUCN Status: </label>
@@ -318,6 +328,18 @@ export default function RegisterAnimal(){
                 </form>
             </div>
         </div>
+        {showSuccessModal && (
+            <div className="toast-success">
+                <span>Animal successfully registered!</span>
+                <button
+                    className="toast-close"
+                    onClick={() => setShowSuccessModal(false)}
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+            </div>
+        )}
         </>
     )
 }

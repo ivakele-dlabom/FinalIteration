@@ -93,3 +93,42 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
+
+.toast-success {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background-color: #3FA34D;
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: toast-slide-in 0.25s ease-out;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+@keyframes toast-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

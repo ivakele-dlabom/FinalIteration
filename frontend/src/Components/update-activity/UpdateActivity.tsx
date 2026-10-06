@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import "./UpdateActivity.css"
 import Navbar from "../navBar/NavBar.tsx";
@@ -35,6 +35,7 @@ export default function UpdateActivity({
     const [visibility, setVisibility] = useState<"public" | "private">(initialVisibility);
     const [deleteConfirm, setDeleteConfirm] = useState(false);
     const [error, setError] = useState("");
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
 
     async function handleSave(e: FormEvent) {
         e.preventDefault();
@@ -77,12 +78,22 @@ export default function UpdateActivity({
             }
 
             console.log("Activity updated");
-            onUpdated();
+            setShowSuccessModal(true);
         } catch (err) {
             setError("Could not connect to the server.");
             console.error(err);
         }
     }
+
+    useEffect(() => {
+        if (showSuccessModal) {
+            const timer = setTimeout(() => {
+                onUpdated();
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [showSuccessModal]);
 
     function handleCancel() {
         setName(initialTitle);
@@ -192,6 +203,18 @@ export default function UpdateActivity({
                 </div>
             </form>
             {deletePopup}
+            {showSuccessModal && (
+                <div className="toast-success">
+                    <span>Activity successfully updated!</span>
+                    <button
+                        className="toast-close"
+                        onClick={() => setShowSuccessModal(false)}
+                        aria-label="Close"
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
         </>
     );
 }
