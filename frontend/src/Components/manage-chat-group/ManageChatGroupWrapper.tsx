@@ -6,6 +6,7 @@ import { fetchData } from "@/lib/utils.ts";
 import { toast } from "@/Components/ui/toast.tsx";
 import { useAuthImage } from "@/lib/useAuthImage.ts";
 import { BASE_URL } from "@/lib/constants.ts";
+import {ViewGroupInfo} from "@/Components/manage-chat-group/ViewGroupInfo.tsx";
 
 interface ManageChatGroupWrapperProps {
     roomId?: string;
@@ -36,6 +37,7 @@ const ManageChatGroupWrapper: React.FC<ManageChatGroupWrapperProps> = ({
     const [isLeaving, setIsLeaving] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [details, setDetails] = useState<GroupDetails | null>(null);
+    const {manageChatGroup, viewChatGroupInfo} = useModal();
 
     // Icon is only fetched (and re-fetched) when the group actually has one
     const iconPath = roomId && details?.hasIcon ? `/api/chat-group/${roomId}/icon` : null;
@@ -135,7 +137,8 @@ const ManageChatGroupWrapper: React.FC<ManageChatGroupWrapperProps> = ({
         }
     };
 
-    return (
+    return (<>
+            { manageChatGroup &&
         <ManageChatGroup
             groupName={details?.groupName ?? "Chat Group"}
             memberCount={details?.memberCount ?? 0}
@@ -148,10 +151,21 @@ const ManageChatGroupWrapper: React.FC<ManageChatGroupWrapperProps> = ({
             isSaving={isSaving}
             onClose={() => setManageChatGroup(false)}
             onSave={handleSave}
-            onCopyLink={() => console.log("link copied")}
             onLeaveGroup={handleLeaveGroup}
             isLeaving={isLeaving}
-        />
+        />}
+        { viewChatGroupInfo &&
+            <ViewGroupInfo    groupName={details?.groupName ?? "Chat Group"}
+            memberCount={details?.memberCount ?? 0}
+            avatarUrl={iconUrl ?? undefined}
+            aboutText={details?.descr ?? details?.groupInfo ?? ""}
+            createdBy={details?.adminUsername ?? "Unknown"}
+            createdOn={details?.createdDate ?? ""}
+            groupLink={roomId ? `madibazwild/chat/group/${roomId}/invite` : ""}
+            onLeaveGroup={handleLeaveGroup}
+            isLeaving={isLeaving}/>
+        }
+        </>
     );
 };
 

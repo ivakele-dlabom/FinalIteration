@@ -1,5 +1,5 @@
 import  { useEffect, useRef } from "react";
-import {  UserPlus, Settings, LogOut } from "lucide-react";
+import {UserPlus, Settings, Info} from "lucide-react";
 import {useModal} from "@/context/ModalContext.tsx";
 import {toast} from "@/Components/ui/toast.tsx"
 import {useUser} from "@/context/UserContext.tsx";
@@ -13,7 +13,7 @@ interface GroupMenuProps {
 
 export default function GroupMenu({roomId, isAdmin, openGroupMenu, setOpenGroupMenu}: GroupMenuProps) {
     const containerRef = useRef<HTMLDivElement>(null);
-    const { setManageChatGroup, setInviteFriends, setGroupChatInviteData} = useModal();
+    const { setManageChatGroup, setInviteFriends, setGroupChatInviteData, setViewChatGroupInfo} = useModal();
     const {user} = useUser();
 
     useEffect(() => {
@@ -74,13 +74,13 @@ export default function GroupMenu({roomId, isAdmin, openGroupMenu, setOpenGroupM
                                 role="menuitem"
                                 disabled={isAdmin}
                                 onClick={() => {
-                                    console.log("called");
                                     setOpenGroupMenu(false);
+                                    setViewChatGroupInfo(true)
                                 }}
                                 className="hover:cursor-pointer flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:bg-gray-300 disabled:text-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                <LogOut size={16} className="text-gray-500" />
-                                {"Leave chat group"}
+                                <Info size={16} className="text-gray-500" />
+                                {"Group info"}
                             </button>
                         )
                     }
