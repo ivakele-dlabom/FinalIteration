@@ -135,8 +135,10 @@
 .animal-search-container{
     display: flex;
     justify-content: center;
+    align-items:center;
     background-color: #628553;
-    padding: 15px 10px;
+    padding: 20px 10px;
+    --shadow-sm: 0 2px 8px 0 rgba(0, 0, 0, 0.2);
 }
 
 .animal-search-input{
@@ -144,15 +146,15 @@
     max-width: 500px;
     height: 40px;
     padding: 0 15px;
-    font-size: 15px;
-    border: 2px solid #57754b;
+    font-size: 14px;
     border-radius: 20px;
     background-color: white;
-    color: #3c502e;
+    color: var(--color-neutral-700);
+    --text-sm: inherit;
     outline: none;
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .animal-search-input::placeholder{
-    color: #7fa96c;
+    color: var(--color-neutral-500);
 }

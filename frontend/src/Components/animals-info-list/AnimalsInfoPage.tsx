@@ -4,13 +4,14 @@ import Navbar from "../navBar/NavBar.tsx";
 import {useParams} from "react-router-dom";
 import React, {type ReactNode, useEffect, useState} from "react";
 import SpeciesBlock from "@/Components/animals-info-list/SpeciesBlock.tsx";
+import {Search} from "lucide-react";
 
 type SpeciesByAnGroupResponse ={
     speciesId: number;
     name: string;
     scientificName: string;
     type: string;
-    image: string;
+    hasImage: boolean;
 }
 
 type ListProps<T> ={
@@ -103,21 +104,40 @@ const [searchQuery, setSearchQuery] = useState("");
 
         const query = searchQuery.trim().toLowerCase();
 
+        // Build the flattened, ordered list of species exactly as they appear on the page
+        // (type lists alphabetical, species alphabetical within each) so the species page
+        // can offer prev/next navigation that matches this order. When searching, this
+        // only includes the visible (matching) species.
+        const orderedSpeciesIds: number[] = [];
+        for(const type of sortedTypes){
+            const typeItems = groupedByType.get(type) ?? [];
+            for(const item of typeItems){
+                if(query === "" || item.name.toLowerCase().includes(query))
+                    orderedSpeciesIds.push(item.speciesId);
+            }
+        }
+
         return(
             <div className={"lists-container"}>
                 {sortedTypes.map((type) => {
                     const items = groupedByType.get(type) ?? [];
 
-                    // When searching, only show a list if one of its entries' names matches the query.
-                    if(query !== "" && !items.some((item) => item.name.toLowerCase().includes(query)))
+                    // When searching, only show entries whose name matches the query.
+                    const visibleItems = query === ""
+                        ? items
+                        : items.filter((item) => item.name.toLowerCase().includes(query));
+
+                    // Hide the whole list when none of its entries match the query.
+                    if(visibleItems.length === 0)
                         return null;
 
                     return (
                         <List
                             key={type}
                             title={type}
-                            items={items}
-                            renderItem={(item: SpeciesByAnGroupResponse) => SpeciesBlock(item)}/>
+                            items={visibleItems}
+                            renderItem={(item: SpeciesByAnGroupResponse) =>
+                                <SpeciesBlock key={item.speciesId} {...item} orderedSpeciesIds={orderedSpeciesIds}/>}/>
                     );
                 })}
             </div>
@@ -129,14 +149,22 @@ const [searchQuery, setSearchQuery] = useState("");
        <Navbar/>
 
        <h1 className = "animals-page-heading">{anName}</h1>
-       <div className={"animal-search-container"}>
+
+       <span className={"animal-search-container"}>
            <input
                className={"animal-search-input"}
                type={"text"}
                value={searchQuery}
-               placeholder={"Search for animals..."}
+               placeholder={"Search animals list..."}
                onChange={(e) => setSearchQuery(e.target.value)}/>
-       </div>
+           <button
+               type="submit"
+               aria-label="Search"
+               className="shrink-0 text-neutral-700 hover:text-neutral-900"
+           >
+               <Search className="h-5 w-5" />
+           </button>
+       </span>
        <div className={"animal-list-container"}>
            {loadContent()}
        </div>
