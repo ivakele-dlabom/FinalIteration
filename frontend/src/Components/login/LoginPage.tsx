@@ -46,7 +46,12 @@ const LoginPage: React.FC<LoginPageProps> = ({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const {user, setUser} = useUser();
+  const { setUser} = useUser();
+  const rememberMe = localStorage.getItem("rememberMe") === "true";
+
+  if (rememberMe) {
+    navigate("/home");
+  }
 
   // Clear a field's error as soon as the user focuses it to correct it
   const handleFocus = (field: keyof FieldErrors) => () => {
@@ -89,20 +94,21 @@ const LoginPage: React.FC<LoginPageProps> = ({
       });
 
       if (!response.ok) {
-        toast.add({ title: "Error", description: "Invalid email or password.", type: "error" });
+        toast.add({ title: "error", description: "Invalid email or password.", type: "error" });
         return;
       }
 
       // sign in successful
       const data: LoginResponseData = await response.json();
       const loggedInUser = {
-        userId:data.userId,
+        userId: String(data.userId),
         email: data.email,
         username: data.username,
         userRole: data.userRole
       }
      setUser(loggedInUser);
      localStorage.setItem('token', data.token);
+     localStorage.setItem('rememberMe', String(formData.rememberMe));
 
      if (data.userRole === "ADMIN") {
        navigate("/admin");

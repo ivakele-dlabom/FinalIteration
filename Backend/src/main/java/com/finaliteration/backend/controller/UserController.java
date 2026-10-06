@@ -6,9 +6,12 @@ import com.finaliteration.backend.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.Map;
 
 @RestController
@@ -74,5 +77,40 @@ public class UserController {
     @GetMapping("/{email}/stats")
     public ResponseEntity<Map<String, Integer>> getProfileStats(@PathVariable String email) {
         return ResponseEntity.ok(userService.getProfileStats(email));
+    }
+
+    @PutMapping(value = "/{email}/profile", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Map<String, String>> updateProfile(
+            @PathVariable String email,
+            @RequestParam(value = "username", required = false) String username,
+            @RequestParam(value = "email", required = false) String newEmail,
+            @RequestParam(value = "userBio", required = false) String userBio,
+            @RequestParam(value = "icon", required = false) MultipartFile icon
+    ) {
+        try {
+            User updated = userService.updateUserWithIcon(email, username, newEmail, userBio, icon);
+            return ResponseEntity.ok(Map.of(
+                    "userId", updated.getUserId().toString(),
+                    "username", updated.getUsername(),
+                    "email", updated.getEmail(),
+                    "userRole", updated.getUserRole(),
+                    "userBio", updated.getUserBio() != null ? updated.getUserBio() : ""
+            ));
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Could not process the uploaded image"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @GetMapping("/{email}/icon")
+    public ResponseEntity<byte[]> getUserIcon(@PathVariable String email) {
+        byte[] icon = userService.getUserIcon(email);
+        if (icon == null || icon.length == 0) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_PNG)
+                .body(icon);
     }
 }

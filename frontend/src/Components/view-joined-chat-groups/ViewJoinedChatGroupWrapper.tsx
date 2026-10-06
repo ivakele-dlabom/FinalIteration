@@ -10,6 +10,7 @@ import ManageChatGroupWrapper from "@/Components/manage-chat-group/ManageChatGro
 import {useNavigate, useLocation} from "react-router-dom";
 import {SendGroupInviteModal} from "@/Components/send-group-invite/SendGroupInviteModal.tsx";
 import Navbar from "@/Components/navBar/NavBar.tsx";
+import {useModal} from "@/context/ModalContext.tsx";
 
 interface ChatGroup {
     roomId: string;
@@ -18,7 +19,9 @@ interface ChatGroup {
     groupInfo: string;
     descr: string;
     createdDate: Date | string;
-    chatAdmin: string
+    chatAdmin: {
+        userId: string;
+    }
 }
 
 export interface ChatMessage {
@@ -50,6 +53,7 @@ export const ViewJoinedChatGroupWrapper = () => {
     const [composeOpen, setComposeOpen] = useState(false);
     const [isSending, setIsSending] = useState(false);
     const {user} = useUser();
+    const {manageChatGroup} = useModal();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -174,9 +178,8 @@ export const ViewJoinedChatGroupWrapper = () => {
     }, [user]);
 
     const activeGroup = chatGroups.find((g) => g.roomId === activeRoomId);
-
     return (
-        <div className={"view-joined-chat-group-wrapper_div flex flex-row"}>
+        <div className={"view-joined-chat-group-wrapper_div relative flex flex-row"}>
             <Navbar/>
             <section className={"flex flex-row h-dvh"}>
                 <ChatGroupsList
@@ -191,7 +194,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     messages={messages}
                     onCompose={() => setComposeOpen(true)}
                     onDeleteMessage={handleDeleteMessage}
-                    isAdmin={(user?.userId == activeGroup?.chatAdmin)}
+                    isAdmin={(Number(user?.userId) === Number(activeGroup?.chatAdmin.userId))}
                 />
                 <ComposeMessageModal
                     isOpen={composeOpen}
@@ -202,11 +205,26 @@ export const ViewJoinedChatGroupWrapper = () => {
                 />
             </section>
             <SendGroupInviteModal/>
-            { user?.userId == activeGroup?.chatAdmin?
+            { manageChatGroup &&
             <ManageChatGroupWrapper
                 roomId={activeRoomId}
-                groupName={activeGroup?.groupName}
-                groupInfo={activeGroup?.groupInfo}
+                onGroupUpdated={() => {
+                    // Refresh the chat group list so name changes reflect in the sidebar
+                    if (user) {
+                        fetchData("GET", `/api/chats/${user.email}`, undefined)
+                            .then(res => res.json())
+                            .then(data => {
+                                setChatGroups(data);
+                                const mappedRooms: ChatRoom[] = data.map((room: any) => ({
+                                    id: room.roomId,
+                                    name: room.groupName,
+                                    time: room.createdDate?.toString() ?? "",
+                                }));
+                                setRooms(mappedRooms);
+                            })
+                            .catch(console.error);
+                    }
+                }}
                 onGroupLeft={() => {
                     // Reload chat groups after leaving
                     if (user) {
@@ -231,7 +249,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                             .catch(console.error);
                     }
                 }}
-            />: <></>}
+            />}
         </div>
     )
 }

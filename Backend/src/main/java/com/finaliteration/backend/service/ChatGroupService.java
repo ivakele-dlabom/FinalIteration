@@ -203,16 +203,16 @@ public class ChatGroupService {
                 .build();
     }
 
-    public byte[] getGroupIcon(Integer roomId) {
-        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
-                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
-
-        if (chatGroup.getGroupIcon() == null || chatGroup.getGroupIcon().length == 0) {
-            throw new ResourceNotFoundException("Group icon is empty");
-        }
-
-        return chatGroup.getGroupIcon();
-    }
+//    public byte[] getGroupIcon(Integer roomId) {
+//        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
+//                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
+//
+//        if (chatGroup.getGroupIcon() == null || chatGroup.getGroupIcon().length == 0) {
+//            throw new ResourceNotFoundException("Group icon is empty");
+//        }
+//
+//        return chatGroup.getGroupIcon();
+//    }
 
     @org.springframework.transaction.annotation.Transactional
     public void leaveGroup(String email, Integer roomId) {
@@ -225,6 +225,61 @@ public class ChatGroupService {
 
         groupMembershipRepository.deleteByUserIdAndRoomId(user.getUserId(), roomId);
     }
+
+    public ChatGroup getGroupById(Integer roomId) {
+        return chatGroupRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
+    }
+
+    public int getMemberCount(Integer roomId) {
+        return groupMembershipRepository.findByRoomId(roomId).size();
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public ChatGroup updateChatGroup(String email, Integer roomId, String name, String description, MultipartFile photo) throws IOException {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
+
+        // Only the group admin may edit the group
+        if (chatGroup.getChatAdmin() == null
+                || !chatGroup.getChatAdmin().getUserId().equals(user.getUserId())) {
+            throw new ForbiddenActionException("Only the group admin can edit this group");
+        }
+
+        if (name != null && !name.isBlank()) {
+            String trimmedName = name.trim();
+            if (trimmedName.length() > MAX_GROUP_NAME_LENGTH) {
+                throw new RuntimeException("Group name exceeds the limit of " + MAX_GROUP_NAME_LENGTH);
+            }
+            chatGroup.setGroupName(trimmedName);
+        }
+
+        if (description != null) {
+            if (description.length() > MAX_GROUP_DESCRIPTION_LENGTH) {
+                throw new RuntimeException("Group description exceeds the limit of " + MAX_GROUP_DESCRIPTION_LENGTH);
+            }
+            chatGroup.setDescr(description);
+        }
+
+        if (photo != null && !photo.isEmpty()) {
+            if (photo.getSize() > MAX_PHOTO_SIZE_BYTES) {
+                throw new RuntimeException("Photo exceeds limit of 10MB");
+            }
+            chatGroup.setGroupIcon(photo.getBytes());
+        }
+
+        return chatGroupRepository.save(chatGroup);
+    }
+
+    public byte[] getGroupIcon(Integer roomId) {
+        ChatGroup chatGroup = chatGroupRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Chat group not found with id: " + roomId));
+        return chatGroup.getGroupIcon();
+    }
+
     public List<User> getInvitableFriends(String email, Integer roomId) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));

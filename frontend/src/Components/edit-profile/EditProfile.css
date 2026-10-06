@@ -94,6 +94,10 @@
     transform: translateY(-1px);
 }
 
+.edit-profile__file-input {
+    display: none;
+}
+
 
 .edit-profile__body {
     background: #2b4530;

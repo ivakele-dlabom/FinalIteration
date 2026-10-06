@@ -9,7 +9,9 @@ import com.finaliteration.backend.repository.UserRepository;
 import com.finaliteration.backend.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.Map;
 
 @Service
@@ -42,6 +44,32 @@ public class UserService {
         }
 
         return userRepository.save(user);
+    }
+
+    public User updateUserWithIcon(String email, String username, String newEmail, String userBio, MultipartFile icon) throws IOException {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+
+        if (username != null && !username.isBlank()) {
+            user.setUsername(username);
+        }
+        if (newEmail != null && !newEmail.isBlank()) {
+            user.setEmail(newEmail);
+        }
+        if (userBio != null) {
+            user.setUserBio(userBio);
+        }
+        if (icon != null && !icon.isEmpty()) {
+            user.setUserIcon(icon.getBytes());
+        }
+
+        return userRepository.save(user);
+    }
+
+    public byte[] getUserIcon(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+        return user.getUserIcon();
     }
 
     public String getUserEmailByUserId(Integer userId) {

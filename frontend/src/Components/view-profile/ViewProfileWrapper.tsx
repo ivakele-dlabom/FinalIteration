@@ -6,6 +6,7 @@ import DeleteProfileModal from "../delete-profile/DeleteProfileModal.tsx";
 import {useUser} from "../../context/UserContext.tsx";
 import {useNavigate} from "react-router-dom";
 import { toast } from '@/Components/ui/toast.tsx'
+import {useAuthImage} from "@/lib/useAuthImage.ts";
 
 interface Friend {
   userId1: number;
@@ -32,7 +33,8 @@ type ResponseUser  = {
     username: string,
     email: string,
     userRole: string,
-    userBio: string
+    userBio: string,
+  userIcon: string,
 }
 
 export default function ViewProfileWrapper()  {
@@ -43,6 +45,8 @@ export default function ViewProfileWrapper()  {
   const { user, setUser } = useUser();
   const [responseUser, setResponseUser] = useState<ResponseUser | undefined>();
   const navigate = useNavigate();
+
+  const currentIcon = useAuthImage(user ? `/api/users/${encodeURIComponent(user.email)}/icon` : null);
 
   useEffect(() => {
     if (!user) return;
@@ -180,7 +184,7 @@ export default function ViewProfileWrapper()  {
 
   return (
     <section className={"bg-[#628553] min-h-screen"}>
-      <ViewProfile stats={stats} avatarUrl={AvatarImage} bio={responseUser ? responseUser.userBio : ""} name={user.username ?? "Unknown"} coverUrl={Cover} achievements={achievements} email={user.email ?? "N/A"} role={user.userRole ?? "USER"} onEditProfile={onEditProfile} onDeleteProfile={onDeleteProfile}
+      <ViewProfile stats={stats} avatarUrl={currentIcon ?? AvatarImage} bio={responseUser ? responseUser.userBio : ""} name={user.username ?? "Unknown"} coverUrl={Cover} achievements={achievements} email={user.email ?? "N/A"} role={user.userRole ?? "USER"} onEditProfile={onEditProfile} onDeleteProfile={onDeleteProfile}
 
       />
       <DeleteProfileModal

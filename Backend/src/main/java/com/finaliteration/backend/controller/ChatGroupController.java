@@ -119,13 +119,13 @@ public class ChatGroupController {
         return ResponseEntity.ok(chatGroupService.getPublicGroupInfo(roomId));
     }
 
-    @GetMapping("/chat-group/{roomId}/icon")
-    public ResponseEntity<byte[]> getGroupIcon(@PathVariable Integer roomId) {
-        byte[] icon = chatGroupService.getGroupIcon(roomId);
-        return ResponseEntity.ok()
-                .contentType(MediaType.IMAGE_PNG)
-                .body(icon);
-    }
+//    @GetMapping("/chat-group/{roomId}/icon")
+//    public ResponseEntity<byte[]> getGroupIcon(@PathVariable Integer roomId) {
+//        byte[] icon = chatGroupService.getGroupIcon(roomId);
+//        return ResponseEntity.ok()
+//                .contentType(MediaType.IMAGE_PNG)
+//                .body(icon);
+//    }
 
     @PostMapping("/chat-group/join")
     public ResponseEntity<Map<String, Object>> joinGroup(@RequestBody Map<String, Object> request) {
@@ -165,6 +165,65 @@ public class ChatGroupController {
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
+    }
+
+    @GetMapping("/chat-group/{roomId}/details")
+    public ResponseEntity<Map<String, Object>> getGroupDetails(@PathVariable Integer roomId) {
+        try {
+            ChatGroup cg = chatGroupService.getGroupById(roomId);
+            int memberCount = chatGroupService.getMemberCount(roomId);
+            var map = new java.util.HashMap<String, Object>();
+            map.put("roomId", cg.getRoomId());
+            map.put("groupName", cg.getGroupName());
+            map.put("publicStatus", cg.getPublicStatus());
+            map.put("groupInfo", cg.getGroupInfo());
+            map.put("descr", cg.getDescr());
+            map.put("memberCount", memberCount);
+            map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
+            map.put("adminUsername", cg.getChatAdmin() != null ? cg.getChatAdmin().getUsername() : null);
+            map.put("adminUserId", cg.getChatAdmin() != null ? cg.getChatAdmin().getUserId() : null);
+            map.put("hasIcon", cg.getGroupIcon() != null && cg.getGroupIcon().length > 0);
+            return ResponseEntity.ok(map);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @PutMapping(value = "/chat-group/{roomId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Map<String, Object>> updateChatGroup(
+            @PathVariable Integer roomId,
+            @RequestParam(value = "name", required = false) String name,
+            @RequestParam(value = "description", required = false) String description,
+            @RequestParam(value = "photo", required = false) MultipartFile photo,
+            Authentication authentication) {
+
+        User principal = (User) authentication.getPrincipal();
+        try {
+            ChatGroup updated = chatGroupService.updateChatGroup(principal.getEmail(), roomId, name, description, photo);
+            var response = new java.util.HashMap<String, Object>();
+            response.put("roomId", updated.getRoomId());
+            response.put("groupName", updated.getGroupName());
+            response.put("publicStatus", updated.getPublicStatus());
+            response.put("groupInfo", updated.getGroupInfo());
+            response.put("descr", updated.getDescr());
+            response.put("createdDate", updated.getCreatedDate() != null ? updated.getCreatedDate().toString() : null);
+            return ResponseEntity.ok(response);
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Could not process the uploaded photo"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @GetMapping("/chat-group/{roomId}/icon")
+    public ResponseEntity<byte[]> getGroupIcon(@PathVariable Integer roomId) {
+        byte[] icon = chatGroupService.getGroupIcon(roomId);
+        if (icon == null || icon.length == 0) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_PNG)
+                .body(icon);
     }
 
     @GetMapping("/chat-group/{roomId}/invitable-friends/{email}")

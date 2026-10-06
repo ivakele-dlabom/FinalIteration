@@ -98,6 +98,38 @@
     font-weight: 700;
 }
 
+.group-info__name-input {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: inherit;
+    outline: none;
+    width: 100%;
+}
+
+.group-info__about-input {
+    width: 100%;
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: inherit;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.group-info__file-input {
+    display: none;
+}
+
 .group-info__edit-icon-btn {
     background: transparent;
     border: none;
