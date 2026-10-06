@@ -1,7 +1,7 @@
 import Navbar from "../navBar/NavBar.tsx";
 import "./SpeciesInfoPage.css";
 import {useEffect, useState} from "react";
-import {useNavigate, useParams} from "react-router-dom";
+import {useLocation, useNavigate, useParams} from "react-router-dom";
 import AuthImage from "@/Components/common/AuthImage.tsx";
 
 type SpeciesResponse = {
@@ -32,6 +32,12 @@ type SpeciesListItem = {
 export default function SpeciesInfoPage() {
     const {speciesId} = useParams<{ speciesId: string }>();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Ordered species ids coming from the animal info list (matches its display order).
+    // Falls back to the fetched animal-group order when the page is opened directly
+    // (e.g. via the search bar or a similar-species link).
+    const orderedSpeciesIds = (location.state as { orderedSpeciesIds?: number[] } | null)?.orderedSpeciesIds;
 
     const [species, setSpecies] = useState<SpeciesResponse | null>(null);
     const [speciesList, setSpeciesList] = useState<SpeciesListItem[]>([]);
@@ -70,11 +76,15 @@ export default function SpeciesInfoPage() {
 
                 if (groupResponse.ok) {
                     const groupData = await groupResponse.json();
-                    setSpeciesList(groupData.map((item: any) => ({
-                        speciesId: item.speciesId,
-                        name: item.name,
-                        scientificName: item.scientificName,
-                    })));
+                    const mapped: SpeciesListItem[] = groupData
+                        .map((item: any) => ({
+                            speciesId: item.speciesId,
+                            name: item.name,
+                            scientificName: item.scientificName,
+                        }))
+                        // Match the alphabetical ordering used by the animal info list.
+                        .sort((a: SpeciesListItem, b: SpeciesListItem) => a.name.localeCompare(b.name));
+                    setSpeciesList(mapped);
                 }
 
                 // Build a lookup from common name -> speciesId so similar species
@@ -121,17 +131,28 @@ export default function SpeciesInfoPage() {
         }
     }
 
-    const currentIndex = speciesList.findIndex(s => s.speciesId === Number(speciesId));
+    // Prefer the order passed from the animal info list; otherwise use the fetched order.
+    const navOrder: number[] = (orderedSpeciesIds && orderedSpeciesIds.length > 0)
+        ? orderedSpeciesIds
+        : speciesList.map(s => s.speciesId);
+
+    const currentIndex = navOrder.findIndex(id => id === Number(speciesId));
+    const hasPrev = currentIndex > 0;
+    const hasNext = currentIndex >= 0 && currentIndex < navOrder.length - 1;
 
     const handlePrevSpecies = () => {
-        if (currentIndex > 0) {
-            navigate(`/species-info/${speciesList[currentIndex - 1].speciesId}`);
+        if (hasPrev) {
+            navigate(`/species-info/${navOrder[currentIndex - 1]}`, {
+                state: {orderedSpeciesIds: navOrder},
+            });
         }
     };
 
     const handleNextSpecies = () => {
-        if (currentIndex < speciesList.length - 1) {
-            navigate(`/species-info/${speciesList[currentIndex + 1].speciesId}`);
+        if (hasNext) {
+            navigate(`/species-info/${navOrder[currentIndex + 1]}`, {
+                state: {orderedSpeciesIds: navOrder},
+            });
         }
     };
 
@@ -307,22 +328,24 @@ export default function SpeciesInfoPage() {
                 {rightSpeciesPage()}
             </div>
             <span className={"species-view-buttons"}>
-                   <button
-                       className="previous-species-button"
-                       onClick={handlePrevSpecies}
-                       disabled={currentIndex <= 0}
-                       style={{marginTop: "10px"}}
-                   >
-                    PREVIOUS SPECIES
-                </button>
-                <button
-                    className="next-species-button"
-                    onClick={handleNextSpecies}
-                    disabled={currentIndex >= speciesList.length - 1}
-                    style={{marginTop: "10px"}}
-                >
-                    NEXT SPECIES
-                </button>
+                {hasPrev && (
+                    <button
+                        className="previous-species-button"
+                        onClick={handlePrevSpecies}
+                        style={{marginTop: "10px"}}
+                    >
+                        <span className="species-nav-arrow">&#8592;</span> PREVIOUS SPECIES
+                    </button>
+                )}
+                {hasNext && (
+                    <button
+                        className="next-species-button"
+                        onClick={handleNextSpecies}
+                        style={{marginTop: "10px"}}
+                    >
+                        NEXT SPECIES <span className="species-nav-arrow">&#8594;</span>
+                    </button>
+                )}
                 </span>
         </div>
     );

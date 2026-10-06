@@ -1,5 +1,6 @@
 import {useModal} from "./ExpertModalContext";
 import "./ExpertInfoModal.css";
+import {X} from "lucide-react";
 
 type Expert ={
     title: string;
@@ -22,7 +23,13 @@ const ExpertInfoModal: React.FC = () => {
         <div className={"expert-info-modal-container"}>
             <div className={"expert-modal-overlay"} onClick={closeModal}></div>
             <div className={"expert-info-modal"} onClick={(e) => e.stopPropagation()}>
-                <h2 className={"expert-info-title"}>EXPERT CONTACT INFORMATION</h2>
+               <span>
+                    <h2 className={"expert-info-title"}>EXPERT CONTACT INFORMATION</h2>
+                    <button className={"expert-info-return"} type={"button"} onClick={closeModal} aria-label="Close">
+                        <X size = {26}/>
+                    </button>
+               </span>
+
                 <div className={"expert-list"}>
                     {expertNames.map((item: Expert, index) => (
                         <div className={"expert-list-container"} key={index}>
@@ -33,7 +40,6 @@ const ExpertInfoModal: React.FC = () => {
                         </div>
                     ))}
                 </div>
-                <button className={"expert-info-return"} type={"button"} onClick={closeModal}>RETURN</button>
             </div>
         </div>
     )

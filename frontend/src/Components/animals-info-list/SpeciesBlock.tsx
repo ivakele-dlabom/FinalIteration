@@ -1,30 +1,33 @@
 //Displays species block for animal info list
 import {useNavigate} from "react-router-dom";
+import AuthImage from "@/Components/common/AuthImage.tsx";
 
-type SpeciesByAnGroupResponse = {
+type SpeciesBlockProps = {
     speciesId: number;
     name: string;
     scientificName: string;
     type: string;
-    image: string;
+    hasImage: boolean;
+    // The full ordered list of species ids on the animal info page, used by the
+    // species info page to offer prev/next navigation that matches the list order.
+    orderedSpeciesIds?: number[];
 }
 
-export default function SpeciesBlock(species: SpeciesByAnGroupResponse) {
+export default function SpeciesBlock(species: SpeciesBlockProps) {
     const navigate = useNavigate();
 
     function handleClick() {
-        navigate(`/species-info/${species.speciesId}`);
+        navigate(`/species-info/${species.speciesId}`, {
+            state: {orderedSpeciesIds: species.orderedSpeciesIds},
+        });
     }
-
-    if(species == null)
-        return
 
     return (
         <div className={"species-block"}>
-            {species.image && (
-                <img
+            {species.hasImage && (
+                <AuthImage
                     className={"species-block-img"}
-                    src={`data:image/png;base64,${species.image}`}
+                    path={`/api/species/${species.speciesId}/photos/first`}
                     alt={species.name}
                 />
             )}
