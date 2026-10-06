@@ -15,6 +15,6 @@ public interface ActivityRepository extends JpaRepository<Activity, Integer> {
     List<Activity> findByVisibility(String visibility);
 
     @Query("SELECT a FROM Activity a WHERE a.activityDate = :today")
-    List<Activity> findByActivityDate(@Param("activityDate") LocalDate today);
+    List<Activity> findByActivityDate(@Param("today") LocalDate today);
 
 }
