@@ -16,7 +16,6 @@ export interface ManageChatGroupProps {
     isSaving?: boolean;
     onClose?: () => void;
     onSave?: (changes: { name: string; about: string; photo: File | null }) => void;
-    onCopyLink?: () => void;
     onLeaveGroup?: () => void;
     isLeaving?: boolean;
 }
@@ -33,7 +32,6 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
                                                  isSaving = false,
                                                  onClose,
                                                  onSave,
-                                                 onCopyLink,
                                                  onLeaveGroup,
                                                  isLeaving = false,
                                              }) => {
@@ -75,7 +73,6 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
         } catch {
             toast.add({type: "warning", description: "Copy no working, please copy the link manually"})
         }
-        onCopyLink?.();
     };
 
     const handlePhotoClick = () => {
@@ -107,7 +104,7 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
 
     return (
         <div className={`group-info 
-        absolute top-33 right-0 h-182 w-75 bg-gray-800
+        absolute top-[128px] right-0 h-184 w-80 bg-gray-800
           transition-transform duration-300 ease-in-out
           z-100
           ${manageChatGroup? 'translate-x-0' : 'translate-x-full'}
@@ -126,7 +123,7 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
             </div>
 
             <div className="group-info__avatar-section">
-                <div className="group-info__avatar-wrap">
+                <div className="group-info__avatar-wrap size-25">
                     <div
                         className="group-info__avatar"
                         style={displayAvatar ? { backgroundImage: `url(${displayAvatar})` } : undefined}
@@ -198,7 +195,7 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
                 </div>
                 {editingAbout ? (
                     <textarea
-                        className="group-info__about-input"
+                        className="group-info__about-input max-h-15"
                         value={about}
                         maxLength={1000}
                         rows={4}
@@ -240,7 +237,7 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
                 {canEdit && (
                     <button
                         type="button"
-                        className={"mt-4 flex items-center justify-center text-white bg-green-600 disabled:opacity-50 py-3 font-bold w-full rounded-sm"}
+                        className={"mt-4 flex items-center border-2 justify-center text-black bg-white disabled:opacity-50 py-3 font-bold w-full rounded-md"}
                         onClick={handleSave}
                         disabled={isSaving || !hasChanges}
                     >
@@ -249,7 +246,7 @@ const ManageChatGroup: React.FC<ManageChatGroupProps> = ({
                 )}
 
                 <button
-                    className={"mt-6 flex items-center justify-center text-white bg-red-500 py-4 font-xl font-bold text-bold w-full rounded-sm"}
+                    className={"mt-6 flex items-center justify-center text-white bg-red-500 py-4 font-xl font-bold text-bold w-full rounded-md"}
                     onClick={onLeaveGroup}
                     disabled={isLeaving}
                 >

@@ -13,6 +13,8 @@ export interface ModalContextType {
   setDeleteProfile: (value: boolean) => void
   manageChatGroup: boolean,
   setManageChatGroup: (value: boolean) => void,
+  viewChatGroupInfo: boolean,
+  setViewChatGroupInfo: (value: boolean) => void,
 
   groupChatInviteData: {
     roomId: string,
@@ -36,6 +38,7 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const [deleteProfile, setDeleteProfile] = useState(false);
   const [manageChatGroup, setManageChatGroup] = useState(false);
   const [inviteFriends, setInviteFriends] = useState(false);
+  const [viewChatGroupInfo, setViewChatGroupInfo] = useState(false);
   const [groupChatInviteData, setGroupChatInviteData] = useState<{
     roomId: string,
     userId: string,
@@ -59,7 +62,9 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
     groupChatInviteData,
     setGroupChatInviteData,
     inviteFriends,
-    setInviteFriends
+    setInviteFriends,
+    viewChatGroupInfo,
+    setViewChatGroupInfo
   };
 
   return (

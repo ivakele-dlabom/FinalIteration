@@ -10,7 +10,6 @@ import ManageChatGroupWrapper from "@/Components/manage-chat-group/ManageChatGro
 import {useNavigate, useLocation} from "react-router-dom";
 import {SendGroupInviteModal} from "@/Components/send-group-invite/SendGroupInviteModal.tsx";
 import Navbar from "@/Components/navBar/NavBar.tsx";
-import {useModal} from "@/context/ModalContext.tsx";
 
 interface ChatGroup {
     roomId: string;
@@ -53,7 +52,6 @@ export const ViewJoinedChatGroupWrapper = () => {
     const [composeOpen, setComposeOpen] = useState(false);
     const [isSending, setIsSending] = useState(false);
     const {user} = useUser();
-    const {manageChatGroup} = useModal();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -205,7 +203,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                 />
             </section>
             <SendGroupInviteModal/>
-            { manageChatGroup &&
+            {
             <ManageChatGroupWrapper
                 roomId={activeRoomId}
                 onGroupUpdated={() => {
