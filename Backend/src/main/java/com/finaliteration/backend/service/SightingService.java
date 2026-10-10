@@ -26,6 +26,7 @@ public class SightingService {
     private final SightingRepository sightingRepository;
     private final SpeciesRepository speciesRepository;
     private final LifeListRepository lifeListRepository;
+    private final BadgeCriteriaService badgeCriteriaService;
 
     //Get all sightings
     @Transactional(readOnly = true)
@@ -114,6 +115,7 @@ public class SightingService {
         sighting.setListId(lifeListRepository.findByUserID(curUser));
 
         Sighting savedSighting = sightingRepository.save(sighting);
+        badgeCriteriaService.checkSightingBadges(curUser, savedSighting.getSpeciesId().getAnimalGroup());
         return SightingResponse.from(savedSighting);
     }
 

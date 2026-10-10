@@ -29,18 +29,18 @@ public class BadgeEarnedService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
         return badgeEarnedRepository.findByUserId(user.getUserId());
     }
+
     @Transactional
     public BadgeEarnedResponse awardBadge(User user, Integer badgeId) {
-        BadgeEarnedId id = new BadgeEarnedId(badgeId, user.getUserId());
-
-        if (badgeEarnedRepository.existsById(id)) {
-            return badgeEarnedRepository.findById(id)
-                    .map(BadgeEarnedResponse::from)
-                    .orElseThrow();
-        }
-
         Badge badge = badgeRepository.findById(badgeId)
                 .orElseThrow(() -> new ResourceNotFoundException("Badge not found with id " + badgeId));
+
+        BadgeEarnedId id = new BadgeEarnedId(badgeId, user.getUserId());
+
+        BadgeEarned existing = badgeEarnedRepository.findById(id).orElse(null);
+        if (existing != null) {
+            return buildResponse(badge, existing.getDateEarned());
+        }
 
         BadgeEarned badgeEarned = BadgeEarned.builder()
                 .badgeId(badge.getBadgeId())
@@ -49,14 +49,16 @@ public class BadgeEarnedService {
                 .build();
 
         BadgeEarned saved = badgeEarnedRepository.save(badgeEarned);
-        return BadgeEarnedResponse.from(saved);
+        return buildResponse(badge, saved.getDateEarned());
     }
 
-    // Convenience overload for callers that only know the badge by name (e.g. D400's "Quiz Champion")
-    @Transactional
-    public BadgeEarnedResponse awardBadge(User user, String badgeName) {
-        Badge badge = badgeRepository.findByBadgeName(badgeName)
-                .orElseThrow(() -> new ResourceNotFoundException("Badge not found with name " + badgeName));
-        return awardBadge(user, badge.getBadgeId());
+    private BadgeEarnedResponse buildResponse(Badge badge, LocalDate dateEarned) {
+        return BadgeEarnedResponse.builder()
+                .badgeId(badge.getBadgeId())
+                .badgeName(badge.getBadgeName())
+                .badgeDescription(badge.getBadgeDescription())
+                .badgeImgURL("/api/badges/" + badge.getBadgeId() + "/image")
+                .dateEarned(dateEarned)
+                .build();
     }
 }

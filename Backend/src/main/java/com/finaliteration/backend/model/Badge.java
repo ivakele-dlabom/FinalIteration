@@ -32,4 +32,17 @@ public class Badge {
     @Basic(fetch = FetchType.LAZY)
     @Column(name = "badgeImg", columnDefinition = "LONGBLOB")
     private byte[] badgeImg;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "criteriaType", nullable = false, length = 30)
+    private BadgeCriteriaType criteriaType;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "animalID")
+    private AnimalGroup animalGroup;
+
+    @Column(name = "requiredCount")
+    private Integer requiredCount;
+    @Column(name = "earnedMessage", nullable = false, length = 255)
+    private String earnedMessage;
 }

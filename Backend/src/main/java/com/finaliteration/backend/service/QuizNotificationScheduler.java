@@ -19,6 +19,8 @@ public class QuizNotificationScheduler {
     private final NotificationRepository notificationRepository;
     private final UserNotificationRepository userNotificationRepository;
     private final UserRepository userRepository;
+    private final BadgeCriteriaService badgeCriteriaService;
+
 
     @Scheduled(cron = "0 0 0 * * *") // runs once daily at midnight
     public void checkQuizNotifications() {
@@ -50,7 +52,14 @@ public class QuizNotificationScheduler {
             broadcastNotification(quiz.getCreatedBy(), description, "QUIZ_CLOSING");
         }
     }
-
+    private void awardChallengeQuizWinners(LocalDateTime start, LocalDateTime end) {
+        List<Quiz> closingToday = quizRepository.findQuizzesClosingBetween(start, end);
+        for (Quiz quiz : closingToday) {
+            if (quiz.getType() == QuizType.CHALLENGE) {
+                badgeCriteriaService.checkQuizWinnerBadges(quiz);
+            }
+        }
+    }
     private void broadcastNotification(User systemSender, String description, String type) {
         Notification notification = Notification.builder()
                 .sender(systemSender)

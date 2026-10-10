@@ -3,8 +3,10 @@ package com.finaliteration.backend.service;
 import com.finaliteration.backend.dto.AuthResponse;
 import com.finaliteration.backend.dto.LoginRequest;
 import com.finaliteration.backend.dto.RegisterRequest;
+import com.finaliteration.backend.model.LifeList;
 import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.repository.UserRepository;
+import com.finaliteration.backend.repository.LifeListRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +21,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final LifeListRepository lifeListRepository;
 
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByUsername(request.getUsername())) {
@@ -37,6 +40,9 @@ public class AuthService {
                 .build();
 
         userRepository.save(user);
+        LifeList lifeList = new LifeList();
+        lifeList.setUserID(user);
+        lifeListRepository.save(lifeList);
 
         String token = jwtService.generateTokenWithEmail(user.getEmail());
 

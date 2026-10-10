@@ -24,7 +24,8 @@ public class BadgeEarnedController {
                         "badgeId", be.getBadgeId(),
                         "badgeName", be.getBadge().getBadgeName(),
                         "badgeDescription", be.getBadge().getBadgeDescription(),
-                        "dateEarned", be.getDateEarned().toString()
+                        "dateEarned", be.getDateEarned().toString(),
+                        "earnedMessage", be.getBadge().getEarnedMessage()
                 ))
                 .toList();
         return ResponseEntity.ok(response);

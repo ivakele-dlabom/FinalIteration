@@ -1,0 +1,86 @@
+.obtain-badge-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(60, 80, 46, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: obtain-badge-fade-in 0.2s ease-out;
+}
+
+.obtain-badge-card {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 36px 40px 32px;
+    width: 90%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    animation: obtain-badge-pop-in 0.25s ease-out;
+}
+
+.obtain-badge-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    color: #000000;
+    cursor: pointer;
+    padding: 0;
+}
+
+.obtain-badge-title {
+    font-family: "Georgia", serif;
+    color: #57754B;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 4px 0 8px;
+}
+
+.obtain-badge-date {
+    color: #000000;
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+.obtain-badge-image {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.obtain-badge-message {
+    color: #000000;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 320px;
+}
+
+@keyframes obtain-badge-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes obtain-badge-pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
