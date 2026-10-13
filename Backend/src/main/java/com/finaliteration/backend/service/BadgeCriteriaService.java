@@ -92,4 +92,19 @@ public class BadgeCriteriaService {
                 .limit(limit)
                 .toList();
     }
+    @Transactional
+    public void syncSightingBadgesByEmail(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+
+        for (Badge badge : badgeRepository.findByCriteriaType(BadgeCriteriaType.SIGHTING_COUNT)) {
+            if (badge.getAnimalGroup() == null || badge.getRequiredCount() == null) {
+                continue;
+            }
+            long count = sightingRepository.countByUserAndAnimalGroup(user, badge.getAnimalGroup());
+            if (count >= badge.getRequiredCount()) {
+                badgeEarnedService.awardBadge(user, badge.getBadgeId()); // safe to repeat: returns the existing row if already earned
+            }
+        }
+    }
 }

@@ -20,6 +20,7 @@ public class BadgeEarnedController {
     private final BadgeCriteriaService badgeCriteriaService;
     @GetMapping("/{email}")
     public ResponseEntity<List<Map<String, Object>>> getBadgesEarned(@PathVariable String email) {
+        badgeCriteriaService.syncSightingBadgesByEmail(email);
         List<BadgeEarned> badges = badgeEarnedService.getBadgesEarnedByEmail(email);
         List<Map<String, Object>> response = badges.stream()
                 .map(be -> Map.<String, Object>of(
@@ -34,6 +35,7 @@ public class BadgeEarnedController {
     }
     @GetMapping("/{email}/progress")
     public ResponseEntity<List<BadgeProgressResponse>> getBadgeProgress(@PathVariable String email) {
+        badgeCriteriaService.syncSightingBadgesByEmail(email);
         return ResponseEntity.ok(badgeCriteriaService.getClosestBadgeProgress(email, 2));
     }
 }
