@@ -104,6 +104,7 @@
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.5px;
+    cursor: pointer;
 }
 
 .new-activity-btn-cancel {
@@ -115,6 +116,7 @@
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.5px;
+    cursor: pointer;
 }
 .new-activity-error {
     color: #FF3131;
