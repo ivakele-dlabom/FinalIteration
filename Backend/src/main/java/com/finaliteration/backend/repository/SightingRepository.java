@@ -45,5 +45,8 @@ public interface SightingRepository extends JpaRepository<Sighting,Integer> {
     "WHERE s.listId.userID.userId = :userId " +
     "ORDER BY s.sightingDate DESC")
     List<Sighting> getRecentSightingsForUser(@Param("userId") Integer userId);
+    //query done by cardin for identification goal progress to show number of sightings per user
+    @Query("SELECT COUNT (DISTINCT s.speciesId.speciesId) FROM Sighting s WHERE s.listId.userID.userId= :userId")
+    long countDistinctSpeciesByUserId(@Param("userId") Integer userId);
 
 }
