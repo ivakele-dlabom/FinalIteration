@@ -50,7 +50,7 @@ export const Quizzes = () => {
             <div className={"challenge-quiz-actions"}>
                 <div className={"quizzes-link-left-section"}>
                     <span className={"challenge-quiz-span"}>Challenge quiz</span>
-                    <span className={"challenge-quiz-span"}>Complete for badges</span>
+                    <span className={"challenge-quiz-span"}>Compete for badges</span>
                 </div>
                 <button
                     className={"attempt-btn"}

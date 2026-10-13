@@ -1,7 +1,4 @@
-.new-goal-page {
-    min-height: 100vh;
-    font-family: "Agrandir", sans-serif;
-}
+
 .new-goal-content{
     background-color: #628553;
     display:flex;
@@ -18,15 +15,16 @@
     padding: 32px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
 }
 .goal-form-title {
     text-align: center;
     color: #ffffff;
-    font-family: "Agrandir", sans-serif;
+    font-family: "Georgia", serif;
     font-weight: bold;
     letter-spacing: 1px;
     margin: 0 0 8px 0;
+    font-size: 1.3rem;
 }
 
 .goal-field {
@@ -37,9 +35,9 @@
 
 .goal-field-label {
     color: #e0efd9;
-    font-family: "Agrandir", sans-serif;
+    font-family: "Helvetica Neue", Arial, sans-serif;
     font-weight: bold;
-    font-size: 0.85rem;
+    font-size: 14px;
 }
 
 .goal-field input[type="text"],
@@ -48,7 +46,7 @@
     border: none;
     border-radius: 12px;
     padding: 10px 12px;
-    font-family: "Agrandir", sans-serif;
+    font-family: "Helvetica Neue", Arial, sans-serif;
     color: #57744B;
     font-size: 1rem;
 }
@@ -57,7 +55,7 @@
     border: none;
     border-radius: 12px;
     padding: 10px 12px;
-    font-family: "Agrandir", sans-serif;
+    font-family: "Helvetica Neue", Arial, sans-serif;
     color: #57744B;
     font-size: 1rem;
     resize: vertical;
@@ -84,7 +82,7 @@
     border: none;
     border-radius: 12px;
     padding: 10px 12px;
-    font-family: "Agrandir", sans-serif;
+    font-family: "Helvetica Neue", Arial, sans-serif;
     font-size: 1rem;
     color: #3c502e;
     cursor: pointer;
@@ -112,7 +110,7 @@
 
 .custom-dropdown-item {
     padding: 8px 12px;
-    font-family: "Agrandir", sans-serif;
+    font-family: "Helvetica Neue", Arial, sans-serif;
     color: #3c502e;
     cursor: pointer;
 }
@@ -121,15 +119,12 @@
     background: #e0efd9;
 }
 
-/* ===== Error text ===== */
 .goal-error {
     color: #ff3131;
-    font-family: "Agrandir", sans-serif;
+    font-family: "Helvetica Neue", Arial, sans-serif;
     font-size: 0.85rem;
     margin: 0;
 }
-
-/* ===== Buttons ===== */
 .button-section {
     display: flex;
     justify-content: flex-end;
@@ -140,18 +135,17 @@
 .set-goal-button,
 .cancel-button {
     border: none;
-    border-radius: 12px;
-    padding: 10px 20px;
-    font-family: "Agrandir", sans-serif;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
     font-weight: bold;
     text-align: center;
     cursor: pointer;
 }
 
 .set-goal-button {
-    background-color: #3c502e;
-    color: #e0efd9;
-    border: 1px solid #7fa96c;
+    background-color: #3C502E;
+    color: #FFFFFF;
 }
 
 .set-goal-button:hover {
@@ -159,8 +153,8 @@
 }
 
 .cancel-button {
-    background-color: #7fa96c;
-    color: #ffffff;
+    background-color: #7FA96C;
+    color: #FFFFFF;
 }
 
 .cancel-button:hover {
