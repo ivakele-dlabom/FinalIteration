@@ -7,13 +7,17 @@ type BadgeResponse = {
     badgeName: string;
     badgeDescription: string;
     badgeImgURL: string;
+    animalGroupName: string | null;
 };
 
-export default function SearchExistingBadges() {
+type Props = {
+    refreshKey?: number;
+};
+
+export default function SearchExistingBadges({ refreshKey = 0 }: Props) {
     const [badgeList, setBadgeList] = useState<BadgeResponse[]>([]);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState("");
-    const [filteredSuggestions, setFilteredSuggestions] = useState<BadgeResponse[]>([]);
     const [inputValue, setInputValue] = useState("");
 
     useEffect(() => {
@@ -34,42 +38,39 @@ export default function SearchExistingBadges() {
 
                 const data: BadgeResponse[] = await response.json();
                 setBadgeList(data);
+                setLoadError("");
             } catch (err) {
-                setLoadError("Could not connect to the server" + err + "\n");
+                setLoadError("Could not connect to the server.");
                 console.error(err);
             } finally {
                 setLoading(false);
             }
         };
         fetchBadgeList();
-    }, []);
-
+    }, [refreshKey]);
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        const value = event.target.value;
-        setInputValue(value);
-
-        if (value.trim() === "") {
-            setFilteredSuggestions([]);
-            return;
-        }
-
-        const matches = badgeList.filter((badge) =>
-            badge.badgeName.toLowerCase().includes(value.toLowerCase())
-        );
-        setFilteredSuggestions(matches);
+        setInputValue(event.target.value);
     };
 
-    const hasQuery = inputValue.trim() !== "";
+    const query = inputValue.trim().toLowerCase();
+    const hasQuery = query !== "";
+    const filteredSuggestions = hasQuery
+        ? badgeList.filter(
+            (badge) =>
+                badge.badgeName.toLowerCase().includes(query) ||
+                (badge.animalGroupName ?? "").toLowerCase().includes(query)
+        )
+        : [];
     const isDuplicateName = badgeList.some(
-        (badge) => badge.badgeName.toLowerCase() === inputValue.trim().toLowerCase()
+        (badge) => badge.badgeName.toLowerCase() === query
     );
 
     return (
         <div className="search-existing-badges-container">
             <h2 className="search-existing-badges-title">Check Existing Badges</h2>
             <p className="search-existing-badges-subtitle">
-                Search before creating a new badge to avoid duplicates.
+                Search by badge name or animal group before creating a new badge to avoid duplicates.
             </p>
 
             <input
@@ -77,7 +78,7 @@ export default function SearchExistingBadges() {
                 type="text"
                 value={inputValue}
                 onChange={handleChange}
-                placeholder="Search badge name..."
+                placeholder="Search badge or animal group..."
                 disabled={loading || !!loadError}
             />
 
@@ -96,13 +97,18 @@ export default function SearchExistingBadges() {
                             filteredSuggestions.map((badge) => (
                                 <li key={badge.badgeId} className="search-existing-badges-item">
                                     <img
-                                        src={`http://localhost:8089${badge.badgeImgURL}`}
+                                        src={`http://localhost:8089/api/badges/${badge.badgeId}/image`}
                                         alt={badge.badgeName}
                                         className="search-existing-badges-thumb"
                                     />
                                     <div className="search-existing-badges-text">
                                         <p className="search-existing-badges-name">{badge.badgeName}</p>
                                         <p className="search-existing-badges-desc">{badge.badgeDescription}</p>
+                                        {badge.animalGroupName && (
+                                            <p className="search-existing-badges-desc">
+                                                Group: {badge.animalGroupName}
+                                            </p>
+                                        )}
                                     </div>
                                 </li>
                             ))

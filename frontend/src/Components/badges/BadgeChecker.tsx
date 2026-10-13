@@ -11,7 +11,7 @@ export type EarnedBadge = {
 };
 
 export function useBadgeCheck(email: string | undefined) {
-    const [pendingBadge, setPendingBadge] = useState<EarnedBadge | null>(null);
+    const [queue, setQueue] = useState<EarnedBadge[]>([]);
 
     const checkForNewBadges = useCallback(async (): Promise<EarnedBadge | null> => {
         if (!email) return null;
@@ -25,16 +25,26 @@ export function useBadgeCheck(email: string | undefined) {
             if (!res.ok) return null;
 
             const earned: EarnedBadge[] = await res.json();
-            const seenIds: number[] = JSON.parse(localStorage.getItem("seenBadgeIds") || "[]");
-            const newBadge = earned.find(b => !seenIds.includes(b.badgeId));
+            const storageKey = `seenBadgeIds:${email}`;
+            const seenIds: number[] = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            const unseen = earned.filter(b => !seenIds.includes(b.badgeId));
 
-            if (newBadge) {
-                setPendingBadge(newBadge);
-                localStorage.setItem("seenBadgeIds", JSON.stringify([...seenIds, newBadge.badgeId]));
-                return newBadge;
-            }
+            if (unseen.length === 0) return null;
 
-            return null;
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify([...seenIds, ...unseen.map(b => b.badgeId)])
+            );
+
+            const today = new Date().toLocaleDateString("en-CA");
+            const toShow = unseen
+                .filter(b => b.dateEarned === today)
+                .sort((a, b) => b.badgeId - a.badgeId);
+
+            if (toShow.length === 0) return null;
+
+            setQueue(prev => [...prev, ...toShow]);
+            return toShow[0];
         } catch (err) {
             console.error("Could not check for new badges:", err);
             return null;
@@ -42,8 +52,8 @@ export function useBadgeCheck(email: string | undefined) {
     }, [email]);
 
     const clearPendingBadge = useCallback(() => {
-        setPendingBadge(null);
+        setQueue(prev => prev.slice(1));
     }, []);
 
-    return { pendingBadge, checkForNewBadges, clearPendingBadge };
+    return { pendingBadge: queue[0] ?? null, checkForNewBadges, clearPendingBadge };
 }

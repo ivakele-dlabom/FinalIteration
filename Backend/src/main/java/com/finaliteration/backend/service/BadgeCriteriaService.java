@@ -1,15 +1,21 @@
 package com.finaliteration.backend.service;
 
+import com.finaliteration.backend.dto.BadgeProgressResponse;
+import com.finaliteration.backend.exception.ResourceNotFoundException;
 import com.finaliteration.backend.model.*;
 import com.finaliteration.backend.repository.BadgeRepository;
 import com.finaliteration.backend.repository.QuizAttemptRepository;
 import com.finaliteration.backend.repository.SightingRepository;
+import com.finaliteration.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +24,7 @@ public class BadgeCriteriaService {
     private final SightingRepository sightingRepository;
     private final QuizAttemptRepository quizAttemptRepository;
     private final BadgeEarnedService badgeEarnedService;
+    private final UserRepository userRepository;
 
     @Transactional
     public void checkSightingBadges(User user, AnimalGroup animalGroup) {
@@ -34,6 +41,7 @@ public class BadgeCriteriaService {
             }
         }
     }
+
     @Transactional
     public void checkQuizWinnerBadges(Quiz quiz) {
         List<Badge> candidates = badgeRepository.findByCriteriaType(BadgeCriteriaType.QUIZ_CHALLENGE_WIN);
@@ -51,5 +59,37 @@ public class BadgeCriteriaService {
         for (Badge badge : candidates) {
             badgeEarnedService.awardBadge(winner, badge.getBadgeId());
         }
+    }
+
+    @Transactional(readOnly = true)
+    public List<BadgeProgressResponse> getClosestBadgeProgress(String email, int limit) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+
+        Set<Integer> earnedIds = badgeEarnedService.getBadgesEarnedByEmail(email).stream()
+                .map(BadgeEarned::getBadgeId)
+                .collect(Collectors.toSet());
+
+        return badgeRepository.findByCriteriaType(BadgeCriteriaType.SIGHTING_COUNT).stream()
+                .filter(badge -> !earnedIds.contains(badge.getBadgeId()))
+                .filter(badge -> badge.getAnimalGroup() != null
+                        && badge.getRequiredCount() != null
+                        && badge.getRequiredCount() > 0)
+                .map(badge -> {
+                    long count = sightingRepository.countByUserAndAnimalGroup(user, badge.getAnimalGroup());
+                    return BadgeProgressResponse.builder()
+                            .badgeId(badge.getBadgeId())
+                            .badgeName(badge.getBadgeName())
+                            .animalGroupName(badge.getAnimalGroup().getAnName())
+                            .current(Math.min(count, badge.getRequiredCount()))
+                            .required(badge.getRequiredCount())
+                            .build();
+                })
+                .sorted(Comparator
+                        .comparingDouble((BadgeProgressResponse p) -> (double) p.getCurrent() / p.getRequired())
+                        .reversed()
+                        .thenComparingLong(p -> p.getRequired() - p.getCurrent()))
+                .limit(limit)
+                .toList();
     }
 }

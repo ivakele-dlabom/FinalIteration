@@ -1,6 +1,8 @@
 package com.finaliteration.backend.controller;
 
+import com.finaliteration.backend.dto.BadgeProgressResponse;
 import com.finaliteration.backend.model.BadgeEarned;
+import com.finaliteration.backend.service.BadgeCriteriaService;
 import com.finaliteration.backend.service.BadgeEarnedService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +17,7 @@ import java.util.Map;
 public class BadgeEarnedController {
 
     private final BadgeEarnedService badgeEarnedService;
-
+    private final BadgeCriteriaService badgeCriteriaService;
     @GetMapping("/{email}")
     public ResponseEntity<List<Map<String, Object>>> getBadgesEarned(@PathVariable String email) {
         List<BadgeEarned> badges = badgeEarnedService.getBadgesEarnedByEmail(email);
@@ -29,5 +31,9 @@ public class BadgeEarnedController {
                 ))
                 .toList();
         return ResponseEntity.ok(response);
+    }
+    @GetMapping("/{email}/progress")
+    public ResponseEntity<List<BadgeProgressResponse>> getBadgeProgress(@PathVariable String email) {
+        return ResponseEntity.ok(badgeCriteriaService.getClosestBadgeProgress(email, 2));
     }
 }

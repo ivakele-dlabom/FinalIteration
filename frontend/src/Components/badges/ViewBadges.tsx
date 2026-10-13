@@ -95,7 +95,7 @@ export default function ViewBadges() {
             {!loading && !error && badges.length > 0 && (
                 <div className="view-badges-body">
                     {badges.map((badge) => (
-                        <div key={badge.badgeId} className={`badge-section" ${!badge.earned ? "badge-locked" : ""}`}>
+                        <div key={badge.badgeId} className={`badge-section ${!badge.earned ? "badge-locked" : ""}`}>
                             <img
                                 src={`${API_BASE}/api/badges/${badge.badgeId}/image`}
                                 alt={badge.badgeName}

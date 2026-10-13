@@ -11,14 +11,15 @@ type PhotoUploadProps = {
 export default function PhotoUpload({ value, onChange, inputId = "photo-upload-input" }: PhotoUploadProps) {
     const [imageSrc, setImageSrc] = useState<string | null>(null);
     const [isDragging, setIsDragging] = useState(false);
+
     useEffect(() => {
         if (!value) {
             setImageSrc(null);
             return;
         }
-        const reader = new FileReader();
-        reader.onload = () => setImageSrc(reader.result as string);
-        reader.readAsDataURL(value);
+        const url = URL.createObjectURL(value);
+        setImageSrc(url);
+        return () => URL.revokeObjectURL(url);
     }, [value]);
 
     const processFile = useCallback((file: File | undefined) => {
@@ -46,6 +47,7 @@ export default function PhotoUpload({ value, onChange, inputId = "photo-upload-i
 
     const handleFileSelect = useCallback((e: ChangeEvent<HTMLInputElement>) => {
         processFile(e.target.files?.[0]);
+        e.target.value = "";
     }, [processFile]);
 
     return (
