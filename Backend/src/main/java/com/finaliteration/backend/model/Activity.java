@@ -47,6 +47,6 @@ public class Activity {
     private String visibility;
 
     @OneToMany
-    @JoinColumn(name = "activityID")
+    @JoinColumn(name = "activityID", insertable = false, updatable = false)
     private Set<ActivityMember> members = new LinkedHashSet<>();
 }
