@@ -5,8 +5,8 @@ export const ViewActivitiesPage = () => {
     return (
         <div className={"flex flex-col h-screen"}>
             <Navbar/>
-            <section className={"flex flex-1 min-h-0 overflow-hidden"}>
-                <ActivityListWrapper className={"flex-1 h-full"}/>
+            <section className={"flex min-h-0 overflow-hidden"}>
+                <ActivityListWrapper className={"h-full"}/>
             </section>
         </div>
     )

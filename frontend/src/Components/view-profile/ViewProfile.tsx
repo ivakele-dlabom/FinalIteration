@@ -28,7 +28,6 @@ export interface ViewProfileProps {
     achievements: Achievement[];
     onEditProfile?: () => void;
     onDeleteProfile?: () => void;
-    onViewBadge?: (achievementId: string) => void;
 }
 
 const ViewProfile: React.FC<ViewProfileProps> = ({
@@ -42,7 +41,6 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
                                                      achievements,
                                                      onEditProfile,
                                                      onDeleteProfile,
-                                                     onViewBadge,
                                                  }) => {
     const navigate = useNavigate();
     return (
@@ -56,7 +54,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
             <div className="view-profile__cover-overlay" />
             <button
                 type="button"
-                className="view-profile__edit-btn"
+                className="view-profile__edit-btn font-agrandir"
                 onClick={onEditProfile}
             >
                 Edit Profile
@@ -141,7 +139,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
             <div className="view-profile__footer">
                 <button
                     type="button"
-                    className="view-profile__delete-btn"
+                    className="view-profile__delete-btn font-agrandir"
                     onClick={onDeleteProfile}
                 >
                     Delete Profile

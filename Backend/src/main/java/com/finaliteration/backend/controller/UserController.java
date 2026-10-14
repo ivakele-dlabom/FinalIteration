@@ -27,7 +27,7 @@ public class UserController {
                 String token = authHeader.startsWith("Bearer ") ? authHeader.substring(7) : authHeader;
         logger.info("Received token: {}", token);
         User user = userService.getCurrentUser(token);
-        logger.info("User: {}", user);
+//        logger.info("User: {}", user);
         return ResponseEntity.ok(Map.of(
                 "userId", user.getUserId().toString(),
                 "username", user.getUsername(),

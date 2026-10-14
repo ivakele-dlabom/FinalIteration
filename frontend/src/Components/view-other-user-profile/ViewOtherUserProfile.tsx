@@ -45,7 +45,7 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                                                  }) => {
     return (
         <>
-            <div className="view-profile rounded-2xl">
+            <div className="view-profile rounded-2xl font-agrandir">
                 <div
                     className="view-profile__cover"
                     style={{ backgroundImage: `url(${coverUrl})` }}
@@ -67,7 +67,7 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                             <h2 className="view-profile__name w-fit">{name}</h2>
                             <p className="view-profile__role w-fit">{role}</p>
                             <a href={`mailto:${email}`} className="view-profile__email">
-                                <Mail size={16} className="view-profile__email-icon" />
+                                <Mail size={16} className="view-profile__email-icon font-agrandir-narrow" />
                                 {email}
                             </a>
                         </div>
@@ -77,7 +77,7 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                 <div className="view-profile__body">
                     <div className="view-profile__header">
 
-                        <p className="view-profile__bio">{bio}</p>
+                        <p className="view-profile__bio font-agrandir-narrow">{bio}</p>
                     </div>
 
                     <div className="view-profile__stats">

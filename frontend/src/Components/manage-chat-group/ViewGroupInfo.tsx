@@ -41,8 +41,8 @@ export const ViewGroupInfo = ({    groupName,
 
 
     return (
-        <div className={`group-info 
-        absolute top-[128px] right-0 h-184 w-80 bg-gray-800
+        <div className={`group-info overflow-y-auto
+        absolute top-[128px] right-0 h-141 w-80 bg-gray-800
           transition-transform duration-300 ease-in-out
           z-100
           ${viewChatGroupInfo? 'translate-x-0' : 'translate-x-full'}

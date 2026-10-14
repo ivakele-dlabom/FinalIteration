@@ -63,10 +63,11 @@ const GroupInviteModalWrapper: React.FC = () => {
       setIsJoining(false);
     }
   };
+  console.log(user)
 
   return (
-    <GroupInviteModal
-      isOpen={joinChatGroup}
+       joinChatGroup &&
+      <GroupInviteModal
       groupName="Bird Watchers"
       isPublic
       description="A welcoming space for bird experts of all levels to share knowledge inspiration, get guidance and help you ace your weekly quizzes"
