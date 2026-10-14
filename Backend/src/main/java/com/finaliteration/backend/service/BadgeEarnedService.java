@@ -30,26 +30,33 @@ public class BadgeEarnedService {
         return badgeEarnedRepository.findByUserId(user.getUserId());
     }
 
-    @Transactional
+    // badges the user has earned but not yet been shown the popup for
+    public List<BadgeEarned> getUnseenBadges(User user) {
+        return badgeEarnedRepository.findByUserIdAndSeenFalse(user.getUserId());
+    }
+
+   @Transactional
+    public void markSeen(User user, Integer badgeId) {
+        BadgeEarned earned = badgeEarnedRepository.findById(new BadgeEarnedId(badgeId, user.getUserId()))
+                .orElseThrow(() -> new ResourceNotFoundException("Badge " + badgeId + " has not been earned by this user"));
+        if (!earned.isSeen()) {
+            earned.setSeen(true);
+            badgeEarnedRepository.save(earned);
+        }
+    }
+ @Transactional
     public BadgeEarnedResponse awardBadge(User user, Integer badgeId) {
         Badge badge = badgeRepository.findById(badgeId)
                 .orElseThrow(() -> new ResourceNotFoundException("Badge not found with id " + badgeId));
 
-        BadgeEarnedId id = new BadgeEarnedId(badgeId, user.getUserId());
+        LocalDate today = LocalDate.now();
+        badgeEarnedRepository.insertIfAbsent(badgeId, user.getUserId(), today);
+        LocalDate dateEarned = badgeEarnedRepository
+                .findById(new BadgeEarnedId(badgeId, user.getUserId()))
+                .map(BadgeEarned::getDateEarned)
+                .orElse(today);
 
-        BadgeEarned existing = badgeEarnedRepository.findById(id).orElse(null);
-        if (existing != null) {
-            return buildResponse(badge, existing.getDateEarned());
-        }
-
-        BadgeEarned badgeEarned = BadgeEarned.builder()
-                .badgeId(badge.getBadgeId())
-                .userId(user.getUserId())
-                .dateEarned(LocalDate.now())
-                .build();
-
-        BadgeEarned saved = badgeEarnedRepository.save(badgeEarned);
-        return buildResponse(badge, saved.getDateEarned());
+        return buildResponse(badge, dateEarned);
     }
 
     private BadgeEarnedResponse buildResponse(Badge badge, LocalDate dateEarned) {

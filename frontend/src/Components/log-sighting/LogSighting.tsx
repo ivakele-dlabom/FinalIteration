@@ -5,9 +5,7 @@ import Dropdown from "./Dropdown.tsx";
 import SpeciesList from "./SpeciesList.tsx";
 import "./LogSighting.css"
 import {useLocation, useNavigate} from "react-router-dom";
-import {useUser} from "../../context/UserContext";
 import {useBadgeCheck} from "../badges/BadgeChecker.tsx";
-import ObtainBadge from "../badges/ObtainBadge.tsx";
 
 export interface LogSightingProps {
     speciesId: number;
@@ -25,8 +23,7 @@ export default function LogSighting(){
     const [sightingImg, setSightingImg] = useState<File|null>(null);
     const [error, setError] = useState("");
     const navigate = useNavigate();
-    const { user } = useUser();
-    const { pendingBadge, checkForNewBadges, clearPendingBadge } = useBadgeCheck(user?.email);
+    const { checkForNewBadges } = useBadgeCheck();
 
     async function handleSave(e: FormEvent){
         e.preventDefault();
@@ -71,12 +68,8 @@ export default function LogSighting(){
             const savedSighting = await response.json();
             console.log("Saved sighting:",savedSighting);
 
-            const newBadge = await checkForNewBadges();
-
-            if (!newBadge) {
-            navigate("/home");
+            await checkForNewBadges();
             handleCancel();
-            }
         }
         catch (e){
             setError("Could not connect to the server. ")
@@ -89,11 +82,6 @@ export default function LogSighting(){
         setSightingImg(null);
         navigate("/home")
         console.log("Cancelled log sighting");
-    }
-
-    function handleBadgeModalClose(){
-        clearPendingBadge();
-        navigate("/home");
     }
 
     const buttons =
@@ -124,15 +112,6 @@ export default function LogSighting(){
                         {buttons}</div>
                 </div>
             </div>
-            {pendingBadge && (
-                <ObtainBadge
-                    badgeId={pendingBadge.badgeId}
-                    badgeName={pendingBadge.badgeName}
-                    earnedMessage={pendingBadge.earnedMessage}
-                    dateEarned={pendingBadge.dateEarned}
-                    onClose={handleBadgeModalClose}
-                />
-            )}
         </div>
     )
 }
