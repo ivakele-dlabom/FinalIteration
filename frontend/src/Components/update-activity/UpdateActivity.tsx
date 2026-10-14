@@ -14,6 +14,7 @@ type UpdateActivityProps = {
     initialVisibility: "public" | "private";
     onUpdated: () => void;
     onDeleted: () => void;
+    onCancel: () => void;
 };
 
 export default function UpdateActivity({
@@ -26,6 +27,7 @@ export default function UpdateActivity({
     initialVisibility,
     onUpdated,
     onDeleted,
+    onCancel,
 }: UpdateActivityProps) {
     const [name, setName] = useState(initialTitle);
     const [date, setDate] = useState(initialDate);
@@ -96,12 +98,7 @@ export default function UpdateActivity({
     }, [showSuccessModal]);
 
     function handleCancel() {
-        setName(initialTitle);
-        setDate(initialDate);
-        setTime(initialTime);
-        setLocation(initialLocation);
-        setDescription(initialDescription);
-        setVisibility(initialVisibility);
+        onCancel();
     }
 
     function handleDelete() {

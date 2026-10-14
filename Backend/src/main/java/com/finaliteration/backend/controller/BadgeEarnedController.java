@@ -62,4 +62,9 @@ public class BadgeEarnedController {
         m.put("badgeImgURL", "/api/badges/" + be.getBadgeId() + "/image");
         return m;
     }
+    @GetMapping("/my-progress")
+    public ResponseEntity<List<BadgeProgressResponse>> getMyBadgeProgress(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(badgeCriteriaService.getAllBadgeProgress(user));
+    }
+
 }

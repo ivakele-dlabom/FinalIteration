@@ -92,6 +92,25 @@ public class BadgeCriteriaService {
                 .limit(limit)
                 .toList();
     }
+    @Transactional(readOnly = true)
+    public List<BadgeProgressResponse> getAllBadgeProgress(User user) {
+        return badgeRepository.findByCriteriaType(BadgeCriteriaType.SIGHTING_COUNT).stream()
+                .filter(badge -> badge.getAnimalGroup() != null
+                        && badge.getRequiredCount() != null
+                        && badge.getRequiredCount() > 0)
+                .map(badge -> {
+                    long count = sightingRepository.countByUserAndAnimalGroup(user, badge.getAnimalGroup());
+                    return BadgeProgressResponse.builder()
+                            .badgeId(badge.getBadgeId())
+                            .badgeName(badge.getBadgeName())
+                            .animalGroupName(badge.getAnimalGroup().getAnName())
+                            .current(Math.min(count, badge.getRequiredCount()))
+                            .required(badge.getRequiredCount())
+                            .build();
+                })
+                .toList();
+    }
+
     @Transactional
     public void syncSightingBadgesByEmail(String email) {
         User user = userRepository.findByEmail(email)
