@@ -11,6 +11,7 @@ import com.finaliteration.backend.repository.SightingRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -39,16 +40,27 @@ public class IdentificationGoalService {
                 .goalName(request.getGoalName())
                 .goalDescription(request.getGoalDescription())
                 .goalNum(request.getGoalNum())
+                .createdDate(LocalDate.now())
                 .build();
 
         return goalRepository.save(goal);
     }
-    //identification goals
+
     public List<GoalProgressResponse>getGoalsForUser(String token){
         User user=userService.getCurrentUser(token);
-        int count= (int) sightingRepository.countDistinctSpeciesByUserId(user.getUserId());
-        return goalRepository.findByUser_UserId(user.getUserId()).stream()
-                .map(goal->GoalProgressResponse.from(goal,Math.min(count,goal.getGoalNum())))
+        Integer userId=user.getUserId();
+
+        return goalRepository.findByUser_UserId(userId).stream()
+                .map(goal->{
+                    LocalDate since=goal.getCreatedDate()!=null ? goal.getCreatedDate() : LocalDate.of(2000,1,1);
+                    long count = goal.getAnimalGroup() != null
+                            ? sightingRepository.countDistinctSpeciesInGroupSince(userId, goal.getAnimalGroup(), since)
+                            : sightingRepository.countDistinctSpeciesSince(userId, since);
+
+
+                     return GoalProgressResponse.from(goal,(int) Math.min(count,goal.getGoalNum()));
+                })
                 .toList();
+
     }
 }

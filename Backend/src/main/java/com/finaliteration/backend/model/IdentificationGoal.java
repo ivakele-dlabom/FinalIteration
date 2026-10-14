@@ -3,6 +3,8 @@ package com.finaliteration.backend.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -32,4 +34,7 @@ public class IdentificationGoal {
 
     @Column(name = "goalNum", nullable = false)
     private Integer goalNum;
+
+    @Column(name = "createdDate")
+    private LocalDate createdDate;
 }
