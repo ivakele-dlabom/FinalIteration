@@ -132,25 +132,37 @@
 
 
 /*Search bar*/
-.animal-search-container{
+.animals-search-form{
     display: flex;
+    flex-direction: row;
+    align-self: center;
+    flex: 1;
+    width: 650px;
+    max-width: 800px;
+    min-width:0;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.animal-search-container{
+    width: 100%;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    align-items:center;
-    background-color: #628553;
-    padding: 20px 10px;
+    gap: 12px;
+    border-radius: 20px;
+    background-color: white;
+    padding-inline: 20px;
+    padding-block: 10px;
     --shadow-sm: 0 2px 8px 0 rgba(0, 0, 0, 0.2);
 }
 
 .animal-search-input{
     width: 100%;
-    max-width: 500px;
-    height: 40px;
-    padding: 0 15px;
-    font-size: 14px;
-    border-radius: 20px;
-    background-color: white;
+    background-color: transparent;
     color: var(--color-neutral-700);
     --text-sm: inherit;
+    font-size: 14px;
     outline: none;
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }

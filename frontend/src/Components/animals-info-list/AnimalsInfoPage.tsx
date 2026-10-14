@@ -150,21 +150,24 @@ const [searchQuery, setSearchQuery] = useState("");
 
        <h1 className = "animals-page-heading">{anName}</h1>
 
-       <span className={"animal-search-container"}>
-           <input
-               className={"animal-search-input"}
-               type={"text"}
-               value={searchQuery}
-               placeholder={"Search animals list..."}
-               onChange={(e) => setSearchQuery(e.target.value)}/>
-           <button
-               type="submit"
-               aria-label="Search"
-               className="shrink-0 text-neutral-700 hover:text-neutral-900"
-           >
-               <Search className="h-5 w-5" />
-           </button>
-       </span>
+       <form
+           className="animals-search-form">
+
+           <div className = "animal-search-container">
+               <input
+                   className = "animal-search-input"
+                   type="text"
+                   value={searchQuery}
+                   onChange={(e) => setSearchQuery(e.target.value)}
+                   placeholder = "Search for animals..."/>
+               <button
+                   type="submit"
+                   aria-label="Search"
+                   className="shrink-0 text-neutral-700 hover:text-neutral-900">
+                   <Search className="h-5 w-5" />
+               </button>
+           </div>
+       </form>
        <div className={"animal-list-container"}>
            {loadContent()}
        </div>
