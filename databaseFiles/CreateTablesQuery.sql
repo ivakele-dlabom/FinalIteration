@@ -155,7 +155,12 @@ badgeID INT auto_increment primary key,
 badgeName VARCHAR(50) NOT NULL,
 badgeDescription VARCHAR(100) NOT NULL,
 badgeImg longblob,
-badgeImgType VARCHAR(50)
+badgeImgType VARCHAR(50),
+criteriaType VARCHAR(30) NOT NULL,
+animalID INT NULL,
+requiredCount INT NULL,
+earnedMessage VARCHAR(255) NOT NULL,
+FOREIGN KEY (animalID) REFERENCES AnimalGroup(animalID)
 );
 
 CREATE TABLE BadgeEarned(

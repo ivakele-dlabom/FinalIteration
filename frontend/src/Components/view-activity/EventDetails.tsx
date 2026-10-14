@@ -50,7 +50,7 @@ export default function EventDetail({
     const navigate = useNavigate();
     return (
         <article className={"event-detail " + className}>
-            <div className="event-cover h-100">
+            <div className="event-cover h-100 p-2 rounded-md">
                 <img src={coverImageUrl} alt={title} />
             </div>
             <div className={"p-4"}>

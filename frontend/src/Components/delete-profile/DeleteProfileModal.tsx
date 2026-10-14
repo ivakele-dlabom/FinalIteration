@@ -39,9 +39,7 @@ const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
                     <div className="delete-profile-modal__icon-circle">
                         <Trash2 size={40} strokeWidth={1.75} />
                     </div>
-                    <div className="delete-profile-modal__icon-badge">
-                        <AlertTriangle size={14} strokeWidth={2.5} fill="currentColor" />
-                    </div>
+                    <AlertTriangle className={"delete-profile-modal__icon-badge"} size={14} strokeWidth={1} />
                 </div>
 
                 <h2 id="delete-profile-title" className="delete-profile-modal__title">

@@ -10,7 +10,6 @@ export interface GroupFeature {
 }
 
 export interface GroupInviteModalProps {
-  isOpen: boolean;
   groupName: string;
   isPublic: boolean;
   iconUrl?: string;
@@ -25,7 +24,6 @@ export interface GroupInviteModalProps {
 }
 
 const GroupInviteModal: React.FC<GroupInviteModalProps> = ({
-  isOpen,
   groupName,
   isPublic,
   iconUrl,
@@ -38,7 +36,6 @@ const GroupInviteModal: React.FC<GroupInviteModalProps> = ({
   onJoin,
   onCancel,
 }) => {
-  if (!isOpen) return null;
 
   return (
     <div className="group-invite-modal__overlay" role="presentation" onClick={onClose}>
