@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useUser } from "../../context/UserContext";
 
 import "./ViewBadges.css";
+import Navbar from "../navBar/NavBar.tsx";
 
 const API_BASE = "http://localhost:8089";
 
@@ -83,7 +84,11 @@ export default function ViewBadges() {
     }
 
     return (
+<div>
+
+    <Navbar/>
         <div className="view-badges-page">
+
             <h1 className="your-badges">Your Badges</h1>
 
             {!loading && error && <p className="badge-error">{error}</p>}
@@ -115,5 +120,6 @@ export default function ViewBadges() {
                 </div>
             )}
         </div>
+</div>
     );
 }
