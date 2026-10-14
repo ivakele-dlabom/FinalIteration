@@ -92,8 +92,7 @@ type SpeciesSearchResponse ={
            <form
            className="search-form">
 
-            <div className = "searchbar-container"
-            >
+            <div className = "searchbar-container">
                 <input
                     className = "searchbar-input"
                     type="text"
@@ -103,8 +102,7 @@ type SpeciesSearchResponse ={
                 <button
                     type="submit"
                     aria-label="Search"
-                    className="shrink-0 text-neutral-700 hover:text-neutral-900"
-                >
+                    className="shrink-0 text-neutral-700 hover:text-neutral-900">
                     <Search className="h-5 w-5" />
                 </button>
                 <ul className = "suggestions-list">
