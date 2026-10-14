@@ -51,7 +51,7 @@ public class BadgeEarnedController {
         badgeCriteriaService.syncSightingBadgesByEmail(email);
         return ResponseEntity.ok(badgeCriteriaService.getClosestBadgeProgress(email, 2));
     }
-  private Map<String, Object> toMap(BadgeEarned be) {
+    private Map<String, Object> toMap(BadgeEarned be) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("badgeId", be.getBadgeId());
         m.put("badgeName", be.getBadge().getBadgeName());
@@ -59,6 +59,7 @@ public class BadgeEarnedController {
         m.put("dateEarned", be.getDateEarned().toString());
         m.put("earnedMessage", be.getBadge().getEarnedMessage());
         m.put("requiredCount", be.getBadge().getRequiredCount());
+        m.put("badgeImgURL", "/api/badges/" + be.getBadgeId() + "/image");
         return m;
     }
 }

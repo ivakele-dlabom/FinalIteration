@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import "./AddBadge.css"
 import PhotoUpload from "./PhotoUpload.tsx";
-import Navbar from "../navBar/NavBar.tsx";
 import SearchExistingBadges from "./SearchExistingBadges.tsx";
 
 type AnimalGroupOption = {
@@ -14,7 +14,7 @@ type AnimalGroupOption = {
 type CriteriaType = "" | "SIGHTING_COUNT" | "QUIZ_CHALLENGE_WIN";
 
 export default function AddBadge() {
-
+const navigate = useNavigate();
     const [badgeName, setBadgeName] = useState("");
     const [badgeDescr, setBadgeDescr] = useState("");
     const [earnedMessage, setEarnedMessage] = useState("");
@@ -147,8 +147,10 @@ export default function AddBadge() {
 
     return (
         <>
-            <Navbar />
+
+<div className="add-badge-page-wrapper">
             <div className="add-badge-layout">
+             <button className="back-button" onClick={() => navigate("/admin")}>←</button>
                 <div className="add-badge-search-column">
                     <SearchExistingBadges refreshKey={refreshKey} />
                 </div>
@@ -210,6 +212,7 @@ export default function AddBadge() {
                         </div>
 
                     </form>
+                    </div>
                 </div>
             </div>
             {showSuccessModal && (

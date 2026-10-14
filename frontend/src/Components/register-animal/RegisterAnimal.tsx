@@ -4,7 +4,6 @@ import {useNavigate} from "react-router-dom";
 import "./RegisterAnimal.css"
 import PhotoUpload from "./PhotoUpload.tsx";
 import MultiPhotoUpload from "./MultiPhotoUpload.tsx";
-import Navbar from "../navBar/NavBar.tsx";
 import SearchExistingAnimals from "./SearchExistingAnimals.tsx";
 
 type AnimalGroupOption = {
@@ -226,8 +225,10 @@ export default function RegisterAnimal(){
 
     return(
         <>
-        <Navbar/>
+ <div className="register-animal-page-wrapper">
         <div className="register-animal-layout">
+         <button className="back-button" onClick={() => navigate("/admin")}>←</button>
+
             <div className="register-animal-search-column">
                 <SearchExistingAnimals/>
             </div>
@@ -270,14 +271,14 @@ export default function RegisterAnimal(){
 
                             <label>Size:</label>
                             <input id ="size" className="register-animal-input" type="text" value={animalSize} onChange={(e)=> setSize(e.target.value)}/>
-                            <label>Voice:</label>
-                            <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
+
 
 
                         </div>
                         <div className="register-animal-col2">
 
-
+<label>Voice:</label>
+                            <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
                             <label>Food:</label>
                             <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
                             <label>Breeding:</label>
@@ -289,11 +290,12 @@ export default function RegisterAnimal(){
                             <label>Habitat:</label>
                             <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
 
-                            <label>General Habits:</label>
-                            <input id="general-habits" className="register-animal-input" type="text" value={animalGeneralHabits} onChange={(e)=> setGeneralHabits(e.target.value)}/>
+
 
                         </div>
                         <div className="register-animal-col3">
+                        <label>General Habits:</label>
+                <input id="general-habits" className="register-animal-input" type="text" value={animalGeneralHabits} onChange={(e)=> setGeneralHabits(e.target.value)}/>
                             <label>General Info:</label>
                             <textarea id="general-info" className="register-animal-input" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
 
@@ -326,6 +328,7 @@ export default function RegisterAnimal(){
                     </div>
 
                 </form>
+                </div>
             </div>
         </div>
         {showSuccessModal && (

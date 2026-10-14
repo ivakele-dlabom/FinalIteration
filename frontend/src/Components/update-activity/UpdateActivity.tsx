@@ -150,6 +150,7 @@ export default function UpdateActivity({
     return (
         <>
             <Navbar/>
+             <div className="update-activity-page-wrapper">
             <form className="update-activity" onSubmit={handleSave}>
                 <h2 className="update-activity-heading"> Update Activity</h2>
                 <div className="update-activity-form">
@@ -202,6 +203,7 @@ export default function UpdateActivity({
                     <button type="button" className="update-activity-btn-cancel" onClick={handleCancel}>CANCEL</button>
                 </div>
             </form>
+            </div>
             {deletePopup}
             {showSuccessModal && (
                 <div className="toast-success">

@@ -139,6 +139,7 @@ export default function CreateActivity(){
     return(
         <>
             <Navbar/>
+             <div className="new-activity-page-wrapper">
             <form className="new-activity" onSubmit={handleSave}>
                 <h2 className="new-activity-heading"> New Activity</h2>
                 <div className="new-activity-form">
@@ -191,6 +192,7 @@ export default function CreateActivity(){
                     <button className="new-activity-btn-cancel hover:cursor-pointer" onClick={handleCancel} type="button">CANCEL</button>
                 </div>
             </form>
+            </div>
             {showInviteFriends && (
                 <InviteFriendsToActivityWrapper
                     selectedIds={selectedFriendIds}

@@ -14,6 +14,7 @@ export interface Achievement {
     id: string;
     title: string;
     category: string;
+    imageUrl?: string;
     icon?: React.ReactNode;
 }
 
@@ -113,7 +114,15 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
                     {achievements.map((achievement) => (
                         <div key={achievement.id} className="view-profile__achievement-item">
                             <div className="view-profile__achievement-icon">
-                                {achievement.icon ?? <Star size={20} />}
+                                {achievement.imageUrl ? (
+                                    <img
+                                        src={achievement.imageUrl}
+                                        alt={achievement.title}
+                                        className="view-profile__achievement-img"
+                                    />
+                                ) : (
+                                    achievement.icon ?? <Star size={20} />
+                                )}
                             </div>
                             <div className="view-profile__achievement-info">
                   <span className="view-profile__achievement-title">
