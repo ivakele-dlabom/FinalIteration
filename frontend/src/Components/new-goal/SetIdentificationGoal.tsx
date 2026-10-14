@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
@@ -9,6 +9,11 @@ import "./SetIdentificationGoal.css";
 
 const API_BASE = "http://localhost:8089";
 
+type AnimalGroup={
+    animalID:number;
+    anName:string;
+}
+
 export default function SetIdentificationGoal() {
     const { user } = useUser();
     const navigate = useNavigate();
@@ -17,6 +22,33 @@ export default function SetIdentificationGoal() {
     const [spotCount, setSpotCount] = useState<string>("");
     const [goalDescription, setGoalDescription] = useState<string>("");
     const [error, setError] = useState<string>("");
+
+    const [animalGroups, setAnimalGroup] = useState<AnimalGroup[]>([]);
+    const [selectedGroup, setSelectedGroup] = useState<AnimalGroup | null>(null);
+    const [dropdownOpen,setDropdownOpen] = useState<boolean>(false);
+
+
+    useEffect(() => {
+        async function getAnimalGroups(){
+            try{
+                const token=localStorage.getItem("token");
+                const res=await fetch(`${API_BASE}/api/animal-group`, {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+                if (!res.ok)throw new Error("Error");
+                const data:AnimalGroup[]=await res.json();
+                setAnimalGroup(data);
+            }catch (e){
+                setError("Could not load animal groups")
+            }
+        }
+        getAnimalGroups();
+    }, []);
+
+    function chooseGroup(group: AnimalGroup|null){
+        setSelectedGroup(group);
+        setDropdownOpen(false);
+    }
 
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
@@ -62,6 +94,7 @@ export default function SetIdentificationGoal() {
                     goalName,
                     goalDescription,
                     goalNum: numericSpotCount,
+                    animalGroupId:selectedGroup ? selectedGroup.animalID:null,
                 }),
             });
 
@@ -78,7 +111,8 @@ export default function SetIdentificationGoal() {
     }
 
     return (
-<div className="new"><Navbar/>
+<div className="new">
+    <Navbar/>
         <div className="new-goal-page">
             <div className="new-goal-content">
             <form onSubmit={handleSubmit}>
@@ -92,6 +126,29 @@ export default function SetIdentificationGoal() {
                         onChange={(e) => setGoalName(e.target.value)}
                     />
                 </label>
+
+                <div className="goal-field">
+                    <span className="goal-field-label">
+                        Animal Group
+                    </span>
+                    <div className="custom-dropdown">
+                        <button type="button" className="custom-dropdown-trigger" onClick={()=> setDropdownOpen(!dropdownOpen)}>
+                            {selectedGroup ? selectedGroup.anName :"Any animal"}
+                        </button>
+                        {dropdownOpen && (
+                            <ul className="custom-dropdown-list">
+                                <li className="custom-dropdown-item" onClick={()=>chooseGroup(null)}>
+                                    Any animal
+                                </li>
+                                {animalGroups.map((group) =>(
+                                    <li key={group.animalID} className="custom-dropdown-item" onClick={()=>chooseGroup(group)}>
+                                        {group.anName}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                </div>
 
                 <label className="goal-field">
                     <span className="goal-field-label">How many do you want to spot?</span>
