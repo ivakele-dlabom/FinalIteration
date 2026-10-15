@@ -148,7 +148,7 @@ const [searchQuery, setSearchQuery] = useState("");
    <div className={"animal-list-content-container"}>
        <Navbar/>
 
-       <h1 className = "animals-page-heading">{anName}</h1>
+       <h1 className = "animals-page-heading">{anName.toUpperCase()}</h1>
 
        <form
            className="animals-search-form">

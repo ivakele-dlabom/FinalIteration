@@ -19,6 +19,7 @@
 .log-title{
     font-size: 25px;
     font-style: normal;
+    font-weight: bold;
     color: white;
     white-space: nowrap;
     padding: 5px;
@@ -195,12 +196,12 @@
 
 
 .log-sighting-button:hover{
-    border-color:#E0EFD9;
+    background-color: #2d3d23;
     cursor: pointer;
 }
 
 .log-cancel-button:hover{
-    border-color:#E0EFD9;
+    background-color:  #517045;
     cursor: pointer;
 }
 
@@ -210,13 +211,13 @@
     font-style: normal;
     color: white;
     text-align: center;
-    border: 3px solid #3c502e;
     padding: 2px;
     background-color : #3c502e;
     border-radius: 10px;
     display: inline-block;
     width: 140px;
     height: 40px;
+    transition: background-color 0.15s ease
 }
 
 .log-cancel-button{
@@ -225,13 +226,13 @@
     font-style: normal;
     color: white;
     text-align: center;
-    border: 3px solid #7fa96c;
     padding: 2px;
     background-color : #7fa96c;
     border-radius: 10px;
     display: inline-block;
     width: 140px;
     height: 40px;
+    transition: background-color 0.15s ease
 }
 
 /*Species list item row*/
