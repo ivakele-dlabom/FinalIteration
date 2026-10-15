@@ -200,6 +200,5 @@ display: flex;
     max-height: 300px;
     object-fit: contain;
     border-radius: 8px;
-    border: 2px solid #3c502e;
     margin-bottom: 10px;
 }

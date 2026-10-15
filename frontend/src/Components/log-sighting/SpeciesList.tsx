@@ -106,7 +106,7 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
     }, [value, speciesList, prefilledId]);
 
     if(loading){
-        return <p>Now loading species list...</p>
+        return <p className={"loading-page"}>Now loading species list...</p>
     }
 
     if(error || !speciesList){
@@ -136,6 +136,16 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
  }
 
 const handleSelect = (selected: SpeciesSearchResponse) => {
+    // Clicking the already-selected item deselects it: reset the selection,
+    // clear the search text and show the whole unfiltered list again.
+    if (selected.speciesId === value) {
+        onChange(0);
+        setInputValue("");
+        setFilteredSuggestions([]);
+        setPrefilledId(0);
+        return;
+    }
+
     onChange(selected.speciesId);
     setInputValue(selected.name);
     setFilteredSuggestions([selected]);
