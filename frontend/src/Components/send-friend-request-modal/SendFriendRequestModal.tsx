@@ -49,19 +49,19 @@ const SendFriendRequestModal: React.FC<SendFriendRequestModalProps> = ({
 
         <h2
           id="send-friend-request-title"
-          className="send-friend-request-modal__title"
+          className="send-friend-request-modal__title font-agrandir"
         >
           Send friend request?
         </h2>
 
-        <p className="send-friend-request-modal__subtitle">
+        <p className="send-friend-request-modal__subtitle font-agrandir">
           You&apos;re about to send friend request to
         </p>
-        <p className="send-friend-request-modal__name">{recipientName}</p>
+        <p className="send-friend-request-modal__name font-agrandir">{recipientName}</p>
 
         <div className="send-friend-request-modal__info-box">
           <ShieldCheck size={20} className="send-friend-request-modal__info-icon" />
-          <p className="send-friend-request-modal__info-text">
+          <p className="send-friend-request-modal__info-text font-agrandir">
             If they accept, you&apos;ll be able to see each other&apos;s profiles
             and connect
           </p>
@@ -70,14 +70,14 @@ const SendFriendRequestModal: React.FC<SendFriendRequestModalProps> = ({
         <div className="send-friend-request-modal__footer">
           <button
             type="button"
-            className="send-friend-request-modal__cancel-btn"
+            className="send-friend-request-modal__cancel-btn font-agrandir"
             onClick={onCancel}
           >
             Cancel
           </button>
           <button
             type="button"
-            className={`send-friend-request-modal__send-btn ${sending? " disabled" : ""}`}
+            className={`send-friend-request-modal__send-btn font-agrandir ${sending? " disabled" : ""}`}
             onClick={onSendRequest}
           >
             Send request
