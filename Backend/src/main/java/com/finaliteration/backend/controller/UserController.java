@@ -97,9 +97,13 @@ public class UserController {
                     "userBio", updated.getUserBio() != null ? updated.getUserBio() : ""
             ));
         } catch (IOException e) {
+            logger.error("Could not read the uploaded profile image for {}", email, e);
             return ResponseEntity.internalServerError().body(Map.of("error", "Could not process the uploaded image"));
         } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+            // Check if image is too large
+            logger.error("Failed to update profile for {}", email, e);
+            return ResponseEntity.badRequest().body(Map.of("error",
+                    e.getMessage() != null ? e.getMessage() : "Failed to update profile"));
         }
     }
 
