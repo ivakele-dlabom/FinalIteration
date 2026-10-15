@@ -33,13 +33,11 @@ export default function ObtainBadge({ badgeId, badgeName, earnedMessage, dateEar
 
                 <h1 className="obtain-badge-title">{badgeName}</h1>
                 <p className="obtain-badge-date">Earned {formatDate(dateEarned)}</p>
-
                 <img
                     src={`${API_BASE}/api/badges/${badgeId}/image`}
                     alt={badgeName}
                     className="obtain-badge-image"
                 />
-
                 <p className="obtain-badge-message">{earnedMessage}</p>
             </div>
         </div>
