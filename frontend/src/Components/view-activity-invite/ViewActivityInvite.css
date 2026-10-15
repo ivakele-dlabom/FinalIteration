@@ -90,3 +90,13 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
+.activity-invite-btn-accept,
+.activity-invite-btn-decline {
+    transition: background-color 0.15s ease;
+}
+.activity-invite-btn-accept:hover {
+    background-color: #2d3d23;
+}
+.activity-invite-btn-decline:hover {
+    background-color: #517045;
+}

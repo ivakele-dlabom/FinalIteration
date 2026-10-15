@@ -34,8 +34,7 @@
     margin: 0 0 24px 0;
     color: #3C502E;
 }
-
-.decline-activity-popup-activity-name {
+.delete-popup-activity-name {
     background-color: #FFFFFF;
     color: #3C502E;
     border: 2px solid #7FA96C;
@@ -46,7 +45,6 @@
     flex-direction: column;
     width: fit-content;
 }
-
 .decline-activity-popup-label {
     font-size: 11px;
     letter-spacing: 1px;
@@ -70,7 +68,6 @@
     justify-content: center;
     gap: 16px;
 }
-
 .decline-activity-popup-btn-decline {
     background-color: #E74C3C;
     color: #FFFFFF;
@@ -82,7 +79,6 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
-
 .decline-activity-popup-btn-back {
     background-color: #7FA96C;
     color: #FFFFFF;
@@ -93,4 +89,14 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
     cursor: pointer;
+}
+.decline-activity-popup-btn-decline,
+.decline-activity-popup-btn-back {
+    transition: background-color 0.15s ease;
+}
+.decline-activity-popup-btn-decline:hover {
+    background-color: #e60000;
+}
+.decline-activity-popup-btn-back:hover {
+    background-color: #517045;
 }

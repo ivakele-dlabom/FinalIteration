@@ -86,3 +86,13 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
+.decline-group-popup-btn-decline,
+.decline-group-popup-btn-back {
+    transition: background-color 0.15s ease;
+}
+.decline-group-popup-btn-decline:hover {
+    background-color: #e60000;
+}
+.decline-group-popup-btn-back:hover {
+    background-color: #517045;
+}

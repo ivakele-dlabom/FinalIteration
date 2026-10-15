@@ -92,3 +92,13 @@
     font-weight: bold;
     margin-bottom: 16px;
 }
+.group-invite-btn-accept,
+.group-invite-btn-decline {
+    transition: background-color 0.15s ease;
+}
+.group-invite-btn-accept:hover {
+    background-color: #2d3d23;
+}
+.group-invite-btn-decline:hover {
+    background-color: #517045;
+}
