@@ -11,12 +11,13 @@ public class QuizQuestionResponse {
     private String questionText;
     private Integer speciesId;
     private List<OptionResponse> options;
+    private String imageUrl;
 
     @Data
     @Builder
     public static class OptionResponse {
         private Integer optionId;
         private String optionText;
-        private Boolean isCorrect;
+
     }
 }

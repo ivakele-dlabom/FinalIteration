@@ -295,3 +295,10 @@
 .quiz-submit-btn:hover {
     background-color: #35492e;
 }
+.quiz-question-image {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: white;
+}

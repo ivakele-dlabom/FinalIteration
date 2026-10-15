@@ -1,4 +1,4 @@
-.decline-invite-popup-screen {
+.decline-group-popup-overlay {
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.4);
@@ -7,8 +7,7 @@
     justify-content: center;
     z-index: 1000;
 }
-
-.decline-invite-popup {
+.decline-group-popup {
     background-color: #FFFFFF;
     color: #000000;
     border-radius: 8px;
@@ -18,8 +17,7 @@
     text-align: center;
     position: relative;
 }
-
-.decline-invite-popup-close {
+.decline-group-popup-close {
     position: absolute;
     top: 16px;
     right: 16px;
@@ -28,45 +26,45 @@
     font-size: 20px;
     cursor: pointer;
 }
-
-.decline-invite-popup h2 {
+.decline-group-popup h2 {
+ font-family: "Georgia", serif;
     font-size: 22px;
     margin-bottom: 24px;
     color: #3C502E;
 }
-
-.decline-invite-popup-activity-name {
-    background-color: #7FA96C;
-    color: #FFFFFF;
+.decline-group-popup-group-name {
+    background-color: #FFFFFF;
+    color: #3C502E;
+    border: 2px solid #7FA96C;
     border-radius: 6px;
     padding: 10px;
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
 }
-
-.decline-invite-popup-label {
+.decline-group-popup-label {
     font-size: 11px;
     letter-spacing: 1px;
 }
-
-.decline-invite-popup-value {
+.decline-group-popup-value {
     font-weight: bold;
     font-size: 16px;
 }
-
-.decline-invite-popup-warning {
+.decline-group-popup-overlay .decline-group-popup .decline-group-popup-warning {
+    display: block;
+    float: none;
+    width: 100%;
+    box-sizing: border-box;
     font-weight: bold;
     margin-bottom: 24px;
+    text-align: center;
 }
-
-.decline-invite-popup-buttons {
+.decline-group-popup-buttons {
     display: flex;
     justify-content: center;
     gap: 16px;
 }
-
-.decline-invite-popup-btn-decline {
+.decline-group-popup-btn-decline {
     background-color: #E74C3C;
     color: #FFFFFF;
     border: none;
@@ -77,8 +75,7 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
-
-.decline-invite-popup-btn-back {
+.decline-group-popup-btn-back {
     background-color: #7FA96C;
     color: #FFFFFF;
     border: none;
@@ -89,12 +86,13 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
-.decline-invite-popup-group-name {
-    background-color: #7FA96C;
-    color: #FFFFFF;
-    border-radius: 6px;
-    padding: 10px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
+.decline-group-popup-btn-decline,
+.decline-group-popup-btn-back {
+    transition: background-color 0.15s ease;
+}
+.decline-group-popup-btn-decline:hover {
+    background-color: #e60000;
+}
+.decline-group-popup-btn-back:hover {
+    background-color: #517045;
 }

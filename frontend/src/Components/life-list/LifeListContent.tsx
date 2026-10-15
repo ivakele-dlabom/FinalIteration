@@ -42,15 +42,15 @@ const LifeListContent: React.FC = () => {
         fetchLifeListContent();
     }, []);
 
-    if (loading) return <p>Loading your life list...</p>;
-    if (loadError) return <p>{loadError}</p>;
+    if (loading) return <p className={"no-sightings"}>Loading your life list...</p>;
+    if (loadError) return <p className={"goal-error"}>{loadError}</p>;
 
     return (
         <div className="list_content">
             <h2 className="list_title">YOUR LIFE LIST</h2>
 
             {speciesList.length === 0 ? (
-                <p style={{color: "white"}}>You haven't logged any sightings yet. Log some sightings to view here!</p>
+                <p className={"no-sightings"} style={{color: "white"}}>You haven't logged any sightings yet. Log some sightings to view here!</p>
             ) : (
                 speciesList.map((species, index) => (
                     <div key={species.speciesId} className="bottom-container">

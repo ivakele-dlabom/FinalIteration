@@ -226,7 +226,16 @@
     z-index: 10;
     padding: 12px 0;
 }
-
 .back-button:hover {
     color: #1f2b18;
+}
+.register-animal-btn-save,
+.register-animal-btn-cancel {
+    transition: background-color 0.15s ease;
+}
+.register-animal-btn-save:hover {
+    background-color: #2d3d23;
+}
+.register-animal-btn-cancel:hover {
+    background-color: #517045;
 }

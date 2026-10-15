@@ -42,22 +42,28 @@ public class BadgeCriteriaService {
         }
     }
 
+//    @Transactional
+//    public void checkQuizWinnerBadges(Quiz quiz) {
+//        List<Badge> candidates = badgeRepository.findByCriteriaType(BadgeCriteriaType.QUIZ_CHALLENGE_WIN);
+//
+//        if (candidates.isEmpty()) {
+//            return;
+//        }
+//        Optional<QuizAttempt> winningAttempt =
+//                quizAttemptRepository.findFirstByQuizIdOrderByResultDesc(quiz.getId());
+//
+//        if (winningAttempt.isEmpty()) {
+//            return;
+//        }
+//        User winner = winningAttempt.get().getUser();
+//        for (Badge badge : candidates) {
+//            badgeEarnedService.awardBadge(winner, badge.getBadgeId());
+//        }
+//    }
     @Transactional
-    public void checkQuizWinnerBadges(Quiz quiz) {
-        List<Badge> candidates = badgeRepository.findByCriteriaType(BadgeCriteriaType.QUIZ_CHALLENGE_WIN);
-
-        if (candidates.isEmpty()) {
-            return;
-        }
-        Optional<QuizAttempt> winningAttempt =
-                quizAttemptRepository.findFirstByQuizIdOrderByResultDesc(quiz.getId());
-
-        if (winningAttempt.isEmpty()) {
-            return;
-        }
-        User winner = winningAttempt.get().getUser();
-        for (Badge badge : candidates) {
-            badgeEarnedService.awardBadge(winner, badge.getBadgeId());
+    public void awardQuizWinnerBadges(User winner) {
+        for (Badge badge:badgeRepository.findByCriteriaType(BadgeCriteriaType.QUIZ_CHALLENGE_WIN)){
+            badgeEarnedService.awardBadge(winner,badge.getBadgeId());
         }
     }
 

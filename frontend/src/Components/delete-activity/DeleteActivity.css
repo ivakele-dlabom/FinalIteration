@@ -84,7 +84,6 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
-
 .delete-popup-btn-back {
     background-color: #7FA96C;
     color: #FFFFFF;
@@ -95,4 +94,14 @@
     font-size: 13px;
     letter-spacing: 0.5px;
     cursor: pointer;
+}
+.delete-popup-btn-delete,
+.delete-popup-btn-back {
+    transition: background-color 0.15s ease;
+}
+.delete-popup-btn-delete:hover {
+    background-color: #e60000;
+}
+.delete-popup-btn-back:hover {
+    background-color: #517045;
 }

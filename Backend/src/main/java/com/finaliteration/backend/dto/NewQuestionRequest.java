@@ -9,4 +9,6 @@ public class NewQuestionRequest {
     private String questionText;
     private String correctAnswer;
     private List<String> incorrectAnswers;
+    private String imageBase64;
+    private String imageType;
 }

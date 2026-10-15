@@ -195,3 +195,16 @@
         transform: translateY(0);
     }
 }
+.new-activity-inviteBtn,
+.new-activity-btn-save,
+.new-activity-btn-cancel {
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+.new-activity-btn-save:hover {
+    background-color: #2d3d23;
+}
+.new-activity-inviteBtn:hover,
+.new-activity-btn-cancel:hover {
+    background-color: #517045;
+}

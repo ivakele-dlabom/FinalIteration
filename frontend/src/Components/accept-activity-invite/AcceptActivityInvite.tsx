@@ -7,13 +7,13 @@ type AcceptActivityInvitePopup={
 
 export default function AcceptActivityInvite({activityName, onClose}:AcceptActivityInvitePopup){
     return(
-        <div className="accept-invite-popup-screen">
-        <div className="accept-invite-popup">
-        <button className = "accept-invite-popup-close" onClick = {onClose}>×</button>
+        <div className="accept-activity-popup-overlay">
+        <div className="accept-activity-popup">
+        <button className = "accept-activity-popup-close" onClick = {onClose}>×</button>
         <h2>You are now a member of the following activity:</h2>
-        <div className="accept-invite-popup-activity-name">
-        <span className="accept-invite-popup-label">ACTIVITY NAME</span>
-        <span className="accept-invite-popup-value">[{activityName}]</span>
+        <div className="accept-activity-popup-activity-name">
+        <span className="accept-activity-popup-label">ACTIVITY NAME</span>
+        <span className="accept-activity-popup-value">{activityName}</span>
         </div>
         </div>
         </div>

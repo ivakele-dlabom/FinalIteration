@@ -283,6 +283,6 @@
     cursor:pointer;
 
 }
-.view-chat__bubble:hover .view_chat__delete-btn{
+.view-chat__bubble:hover .view-chat__delete-btn{
     display:inline-block;
 }

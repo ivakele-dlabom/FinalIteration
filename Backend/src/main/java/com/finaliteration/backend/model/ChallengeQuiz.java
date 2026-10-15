@@ -27,4 +27,12 @@ public class ChallengeQuiz {
             @JoinColumn(name = "typeID", referencedColumnName = "typeID", insertable = false, updatable = false)
     })
     private Quiz quiz;
+
+    @Column(name = "winnerUserID")
+    private Integer winnerUserId;
+
+    @Column(name = "winnerDetermined")
+    private Boolean winnerDetermined;
+
+
 }

@@ -3,6 +3,8 @@ package com.finaliteration.backend.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -35,4 +37,7 @@ public class QuizAttempt {
 
     @Column(name = "result")
     private Integer result;
+
+    @Column(name = "submittedAt")
+    private LocalDateTime submittedAt; //created for tie breaking for challenge quiz
 }

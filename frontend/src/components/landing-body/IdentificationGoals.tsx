@@ -55,7 +55,7 @@ export const IdentificationGoals = () => {
             <hr className="divider"/>
             {loading &&<p>Loading...</p>}
             {!loading && error &&<p>{error}</p>}
-            {!loading && !error &&topGoals.length===0 &&<p>No goals in progress</p>}
+            {!loading && !error &&topGoals.length===0 &&<p className={"goal-label"}>No goals in progress</p>}
             {!loading && !error && topGoals.length>0 &&(
                 <ul className="goal-list">
                     {topGoals.map((goal)=>(

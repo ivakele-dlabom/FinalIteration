@@ -9,6 +9,7 @@ export const Quizzes = () => {
     const [casualQuizId, setCasualQuizId] = useState<number | null>(null);
     const [activeQuizModal, setActiveQuizModal] = useState<"challenge" | "casual" | null>(null);
     const navigate = useNavigate();
+    const [challengeAttempted,setChallengeAttempted]=useState(false);
 
     function handleStartQuiz() {
         const quizId = activeQuizModal === "challenge" ? challengeQuizId : casualQuizId;
@@ -33,7 +34,14 @@ export const Quizzes = () => {
                 const challengeData = await challengeRes.json();
                 const casualData = await casualRes.json();
 
-                setChallengeQuizId(challengeData[0]?.id ?? null);
+                const challengeId=challengeData[0]?.id ?? null;
+                setChallengeQuizId(challengeId);
+                if (challengeId!=null){
+                    const attemptedRes=await fetch(`${API_BASE}/api/quizzes/${challengeId}/attempted`,{
+                        headers: { Authorization: `Bearer ${token}` },
+                    });
+                    setChallengeAttempted(attemptedRes.ok?await attemptedRes.json():false);
+                }
                 setCasualQuizId(casualData[0]?.id ?? null);
             } catch {
 

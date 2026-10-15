@@ -14,6 +14,7 @@ import java.util.List;
 @Builder
 public class SpeciesResponse {
     private Integer animalId;
+    private String animalName;
     private String commonName;
     private String scientificName;
     private String iucnStatus;
@@ -34,6 +35,7 @@ public class SpeciesResponse {
     public static SpeciesResponse from(Species species) {
         return SpeciesResponse.builder()
                 .animalId(species.getAnimalGroup().getAnimalID())
+                .animalName(species.getAnimalGroup().getAnName())
                 .scientificName(species.getScientificName())
                 .commonName(species.getCommonName())
                 .iucnStatus(species.getIUCNStatus())

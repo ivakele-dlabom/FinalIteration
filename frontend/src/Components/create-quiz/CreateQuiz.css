@@ -24,7 +24,14 @@
 .back-button:hover {
     color: #1f2b18;
 }
-
+.quiz-field input[type="file"] { color: #e0efd9; font-weight: normal; }
+.question-image-preview {
+    max-width: 100%;
+    max-height: 160px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #ffffff;
+}
 .create-quiz-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
