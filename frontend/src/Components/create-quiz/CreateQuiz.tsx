@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -17,6 +17,8 @@ type NewQuestionDraft = {
     questionText: string;
     correctAnswer: string;
     incorrectAnswers: string[];
+    imageBase64?:string;
+    imageType?:string;
 };
 
 type SpeciesOption = {
@@ -24,6 +26,18 @@ type SpeciesOption = {
     name: string;
     scientificName: string;
 };
+
+const MAX_IMAGE_BYTES=2*1024*1024;
+const ALLOWED_IMAGE_TYPES=["image/jpeg", "image/png", "image/webp"];
+
+function readAsBase64(file:File):Promise<string>{
+    return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve((reader.result as string).split(",")[1]);
+        reader.onerror=()=>reject(new Error("Could not read image"));
+        reader.readAsDataURL(file);
+    });
+}
 
 export default function CreateQuiz() {
     const navigate = useNavigate();
@@ -52,6 +66,10 @@ export default function CreateQuiz() {
     const [selectedBankIds, setSelectedBankIds] = useState<number[]>([]);
 
     const [error, setError] = useState("");
+
+    const [imageFile, setImageFile] = useState<File |null>(null);
+    const [imagePreview, setImagePreview] = useState<string |null>(null);
+    const [imageInputKey, setImageInputKey] = useState(0);
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -87,31 +105,76 @@ export default function CreateQuiz() {
         setSelectedBankIds([]);
     }
 
-    function handleSaveNewQuestion() {
-        if (!newSpeciesId || !newQuestionText.trim() || !correctAnswer.trim() ||
-            incorrectAnswers.some((a) => !a.trim())) {
-            setError("Please fill in all question fields before saving");
-            return;
-        }
-        setDraftQuestions((prev) => [
-            ...prev,
-            {
-                speciesId: Number(newSpeciesId),
-                questionText: newQuestionText,
-                correctAnswer,
-                incorrectAnswers: [...incorrectAnswers],
-            },
-        ]);
-        handleClearNewQuestion();
-    }
+    // function handleSaveNewQuestion() {
+    //     if (!newSpeciesId || !newQuestionText.trim() || !correctAnswer.trim() ||
+    //         incorrectAnswers.some((a) => !a.trim())) {
+    //         setError("Please fill in all question fields before saving");
+    //         return;
+    //     }
+    //     setDraftQuestions((prev) => [
+    //         ...prev,
+    //         {
+    //             speciesId: Number(newSpeciesId),
+    //             questionText: newQuestionText,
+    //             correctAnswer,
+    //             incorrectAnswers: [...incorrectAnswers],
+    //         },
+    //     ]);
+    //     handleClearNewQuestion();
+    // }
 
     function handleClearNewQuestion() {
         setNewQuestionText("");
         setCorrectAnswer("");
         setIncorrectAnswers(["", "", ""]);
         setNewSpeciesId("");
+        setImageFile(null);
+        setImagePreview(null);
+        setImageInputKey((k)=>k+1);
+    }
+    function handleImageChange(e:React.ChangeEvent<HTMLInputElement>){
+        const file=e.target.files?.[0];
+        if (!file)return;
+        if (!ALLOWED_IMAGE_TYPES.includes(file.type)){
+            setError("Image must be a JPG, PNG or WEBP");
+            e.target.value="";
+            return;
+        }
+        if (file.size>MAX_IMAGE_BYTES){
+            setError("Image must be 2MB or smaller");
+            e.target.value="";
+            return;
+        }
+        setError("");
+        setImageFile(file);
+        setImagePreview(URL.createObjectURL(file));
     }
 
+    async function handleSaveNewQuestion(){
+        if (!newSpeciesId || !newQuestionText.trim() || !correctAnswer.trim() || incorrectAnswers.some((a) => !a.trim())) {
+            setError("Please fill in all question fields before saving");
+            return;
+        }
+
+        let imageBase64:string | undefined;
+        let imageType:string|undefined;
+        if (imageFile){
+            imageBase64=await readAsBase64(imageFile);
+            imageType = imageFile.type;
+        }
+
+        setDraftQuestions((prev)=>[
+            ...prev,{
+                speciesId: Number(newSpeciesId),
+                questionText: newQuestionText,
+                correctAnswer,
+                incorrectAnswers: [...incorrectAnswers],
+                imageBase64,
+                imageType,
+            },
+        ]);
+        handleClearNewQuestion();
+    }
 
     async function handlePublish(e: FormEvent) {
         e.preventDefault();
@@ -144,8 +207,8 @@ export default function CreateQuiz() {
                     type: quizType,
                     description,
                     numberOfQuestions: numberOfQuestions ? Number(numberOfQuestions) : null,
-                    openingDate: new Date(openingDate).toISOString(),
-                    closingDate: new Date(closingDate).toISOString(),
+                    openingDate: `${openingDate}T00:00:00`,
+                    closingDate: `${closingDate}T23:59:59`,
                     newQuestions: draftQuestions,
                     existingQuestionIds: addedBankIds,
                 }),
@@ -257,6 +320,16 @@ export default function CreateQuiz() {
                             onChange={(e) => setNewQuestionText(e.target.value)}
                         />
                     </label>
+                    <label className="quiz-field">
+                        <span>Image (optional)</span>
+                        <input
+                            key={imageInputKey}
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            onChange={handleImageChange}
+                        />
+                    </label>
+                    {imagePreview && <img src={imagePreview} alt="Preview" className="question-image-preview" />}
 
                     <label className="quiz-field">
                         <span>Enter the correct answer</span>

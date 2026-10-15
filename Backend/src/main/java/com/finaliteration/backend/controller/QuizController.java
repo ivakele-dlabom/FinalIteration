@@ -33,6 +33,11 @@ public class QuizController {
         return ResponseEntity.ok(quizService.getQuestionsForQuiz(quizId));
     }
 
+    @GetMapping("/{quizId}/attempted")
+    public ResponseEntity<Boolean> hasAttempted(@PathVariable Integer quizId) {
+        return ResponseEntity.ok(quizService.hasUserAttempted(quizId));
+    }
+
     private QuizType parseTypeOrThrow(String type) {
         try {
             return QuizType.valueOf(type);

@@ -1,4 +1,5 @@
-import "./StartQuizModal.css";
+import "./StartQuiz.css";
+import Navbar from "../navBar/NavBar.tsx";
 
 type QuizKind = "challenge" | "casual";
 
@@ -27,6 +28,7 @@ export default function StartQuiz({ quizType, onClose, onStart }: StartQuizModal
 
     return (
         <div className="overlay">
+            <Navbar />
         <div className="start-quiz">
         <button
             type="button"

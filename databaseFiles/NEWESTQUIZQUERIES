@@ -1,0 +1,24 @@
+ALTER TABLE quizattempt
+  ADD COLUMN submittedAt DATETIME NULL;
+
+ALTER TABLE challengequiz
+  ADD COLUMN winnerUserID INT NULL,
+  ADD COLUMN winnerDetermined BOOLEAN NOT NULL DEFAULT FALSE;
+
+  CREATE TABLE questionimage (
+    questionID INT NOT NULL PRIMARY KEY,
+    imageData  LONGBLOB NOT NULL,
+    imageType  VARCHAR(50) NOT NULL
+  );
+
+  ALTER TABLE questionimage
+    ADD CONSTRAINT fk_questionimage_question
+    FOREIGN KEY (questionID) REFERENCES question(questionID);
+
+    UPDATE challengequiz c
+    JOIN quiz q ON q.quizID = c.quizID AND q.typeID = c.typeID
+    SET c.winnerDetermined = TRUE
+    WHERE q.closingDate <= NOW();
+
+    ALTER TABLE questionimage MODIFY imageData LONGBLOB NOT NULL;
+    DESCRIBE questionimage;

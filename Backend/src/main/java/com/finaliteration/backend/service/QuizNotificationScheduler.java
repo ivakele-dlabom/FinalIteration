@@ -21,7 +21,7 @@ public class QuizNotificationScheduler {
     private final NotificationRepository notificationRepository;
     private final UserNotificationRepository userNotificationRepository;
     private final UserRepository userRepository;
-    private final BadgeCriteriaService badgeCriteriaService;
+    private final ChallengeWinnerService challengeWinnerService;
 
 
     @Scheduled(cron = "0 0 0 * * *") // runs once daily at midnight
@@ -34,14 +34,25 @@ public class QuizNotificationScheduler {
         notifyClosingQuizzes(startOfDay, endOfDay);
     }
 
-    @Scheduled(cron = "0 0 * * * *") // runs at the top of every hour
-    public void awardChallengeQuizWinners() {
-        List<Quiz> closedQuizzes = quizRepository.findClosedChallengeQuizzes(LocalDateTime.now());
-        for (Quiz quiz : closedQuizzes) {
-            try {
-                badgeCriteriaService.checkQuizWinnerBadges(quiz);
-            } catch (Exception e) {
-                log.error("Could not determine the winner for challenge quiz {}", quiz.getId(), e);
+//    @Scheduled(cron = "0 0 * * * *") // runs at the top of every hour
+//    public void awardChallengeQuizWinners() {
+//        List<Quiz> closedQuizzes = quizRepository.findClosedChallengeQuizzes(LocalDateTime.now());
+//        for (Quiz quiz : closedQuizzes) {
+//            try {
+//                badgeCriteriaService.checkQuizWinnerBadges(quiz);
+//            } catch (Exception e) {
+//                log.error("Could not determine the winner for challenge quiz {}", quiz.getId(), e);
+//            }
+//        }
+//    }
+
+    @Scheduled(cron = "0 * * * * *")
+    public void awardChallengeQuizWinners(){
+        for (Quiz quiz: quizRepository.findClosedChallengeQuizzesAwaitingWinner(LocalDateTime.now())){
+            try{
+                challengeWinnerService.determineWinner(quiz);
+            }catch(Exception e){
+                log.error("Could not determine the winner for the challenge quiz {}",quiz.getId(),e);
             }
         }
     }

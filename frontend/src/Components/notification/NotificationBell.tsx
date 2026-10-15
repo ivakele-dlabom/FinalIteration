@@ -25,8 +25,9 @@ export default function NotificationBell() {
         }
     }, [isOpen, user?.email]);
 
-    async function fetchNotifications() {
-        setLoading(true);
+    async function fetchNotifications(silent=false) {
+        // setLoading(true);
+        if (!silent)setLoading(true);
         try {
             const token = localStorage.getItem("token");
             const response = await fetch(`http://localhost:8089/api/notifications/${user!.email}`, {
@@ -38,9 +39,15 @@ export default function NotificationBell() {
         } catch (err) {
             console.error(err);
         } finally {
-            setLoading(false);
+            if (!silent) setLoading(false);
         }
     }
+    useEffect(() => {
+        if (!user?.email) return;
+        fetchNotifications(true);
+        const id = setInterval(() => fetchNotifications(true), 60000);
+        return () => clearInterval(id);
+    }, [user?.email]);
 
     async function handleClearAll() {
         if (!user?.email) return;

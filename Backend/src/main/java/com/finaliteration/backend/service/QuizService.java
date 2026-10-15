@@ -1,7 +1,10 @@
 package com.finaliteration.backend.service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 
@@ -31,6 +34,7 @@ public class QuizService {
     private final SpeciesRepository speciesRepository;
     private final CasualQuizRepository casualQuizRepository;
     private final ChallengeQuizRepository challengeQuizRepository;
+    private final QuestionImageRepository questionImageRepository;
 
     @Transactional
     public QuizResponse createQuiz(QuizCreateRequest request) {
@@ -39,6 +43,14 @@ public class QuizService {
 
         validateQuizCreateRequest(request);
         QuizType type = parseQuizType(request.getType());
+        if (type==QuizType.CHALLENGE){
+            LocalDate d=request.getOpeningDate().toLocalDate();
+            LocalDateTime monthStart=d.withDayOfMonth(1).atStartOfDay();
+            LocalDateTime monthEnd=d.withDayOfMonth(d.lengthOfMonth()).atTime(LocalTime.MAX);
+            if (!quizRepository.findChallengeQuizzesOpeningBetween(monthStart,monthEnd).isEmpty()){
+                throw new InvalidQuizDataException("A challenge quiz already exists for " + d.getMonth() + " " + d.getYear());
+            }
+        }
 
         Quiz quiz = Quiz.builder()
                 .type(type)
@@ -63,6 +75,7 @@ public class QuizService {
                     .quizId(quiz.getId())
                     .typeId(1)
                     .attempted(false)
+                    .winnerDetermined(false)
                     .build();
             challengeQuizRepository.save(challengeQuiz);
         }
@@ -79,6 +92,10 @@ public class QuizService {
                 question.setSpeciesID(species);
                 question.setQuestionText(nq.getQuestionText());
                 question = questionRepository.save(question);
+
+                if (nq.getImageBase64()!=null && !nq.getImageBase64().isBlank()){
+                    saveQuestionImage(question.getId(),nq.getImageBase64(),nq.getImageType());
+                }
 
                 QuizOption correct = QuizOption.builder()
                         .question(question)
@@ -136,6 +153,9 @@ public class QuizService {
         if (!missing.isEmpty()) {
             throw new InvalidQuizDataException("Missing required fields: " + String.join(", ", missing));
         }
+        if (!request.getClosingDate().isAfter(request.getOpeningDate())){
+            throw new InvalidQuizDataException("Closing date must be after opening date");
+        }
     }
 
     private QuizType parseQuizType(String typeStr) {
@@ -145,8 +165,28 @@ public class QuizService {
             throw new InvalidQuizDataException("Invalid quiz type: " + typeStr);
         }
     }
+    private void saveQuestionImage(Integer questionId,String base64,String type){
+        if (type == null || !List.of("image/jpeg", "image/png", "image/webp").contains(type)) {
+            throw new InvalidQuizDataException("Unsupported image type: " + type);
+        }
+        byte[]bytes;
+        try{
+            bytes= Base64.getDecoder().decode(base64);
+        }catch(IllegalArgumentException e){
+            throw new InvalidQuizDataException("Invalid image data");
+        }
+        if (bytes.length>2*1024*1024){
+            throw new IllegalArgumentException("Image must be 2mb or smaller");
+
+        }
+        questionImageRepository.save(new QuestionImage(questionId,bytes,type));
+    }
 
     public List<QuizQuestionResponse> getQuestionsForQuiz(Integer quizId) {
+        Quiz quiz=quizRepository.findByQuizId(quizId).orElseThrow(()->new QuizNotFoundException("Quiz not found: " + quizId));
+        if (quiz.getType()==QuizType.CHALLENGE && hasAttempted(getCurrentUser(),quiz)){
+            throw new InvalidQuizDataException("You have already attempted this challenge quiz");
+        }
         List<QuizQuestion> links = quizQuestionRepository.findByQuizId(quizId);
         if (links.isEmpty()) {
             throw new QuizNotFoundException("Quiz not found or has no questions: " + quizId);
@@ -167,7 +207,6 @@ public class QuizService {
                 .map(o -> QuizQuestionResponse.OptionResponse.builder()
                         .optionId(o.getOptionId())
                         .optionText(o.getOptionText())
-                        .isCorrect(o.getIsCorrect())
                         .build())
                 .toList();
 
@@ -180,6 +219,7 @@ public class QuizService {
                 .questionText(question.getQuestionText())
                 .speciesId(speciesId)
                 .options(optionResponses)
+                .imageUrl(questionImageRepository.existsById(question.getId())? "/api/questions/" + question.getId() + "/image" : null)
                 .build();
     }
 
@@ -213,12 +253,26 @@ public class QuizService {
     @Transactional
     public QuizSubmitResponse submitQuiz(Integer quizId, QuizSubmitRequest request){
         User currentUser=getCurrentUser();
-        List<QuizQuestion>link=quizQuestionRepository.findByQuizId(quizId);
-        if(link.isEmpty()){
-            throw new QuizNotFoundException("Quiz not found or quiz has no questions" + quizId);
+        Quiz quiz=quizRepository.findByQuizId(quizId).orElseThrow(()->
+            new QuizNotFoundException("Quiz not found: " + quizId)
+        );
+
+        LocalDateTime now=LocalDateTime.now();
+        if (now.isBefore(quiz.getOpeningDate()) || now.isAfter(quiz.getClosingDate())){
+            throw new InvalidQuizDataException("This quiz is not currently open");
+        }
+
+        if (quiz.getType()==QuizType.CHALLENGE && hasAttempted(currentUser,quiz)){
+            throw new InvalidQuizDataException("You have already attempted this challenge quiz");
 
         }
-        Quiz quiz=link.getFirst().getQuiz();
+        List<QuizQuestion>link=quizQuestionRepository.findByQuizId(quizId);
+        if(link.isEmpty()){
+            throw new QuizNotFoundException("Quiz not found or quiz has no questions: " + quizId);
+
+        }
+
+//        Quiz quiz=link.getFirst().getQuiz();
         Map<Integer,Integer>submittedAnswers=request.getAnswers()!=null?request.getAnswers():Map.of();
         int count=0;
         int totalQs=link.size();
@@ -235,11 +289,17 @@ public class QuizService {
             }
 
         }
-        int resultPecent=totalQs>0?(int)Math.round((count*100.0)/totalQs):0;
-        QuizAttempt attempt = QuizAttempt.builder().user(currentUser).quizId(quiz.getId()).typeId(quiz.getType().ordinal()).result(resultPecent).build();
+        int resultPercent=totalQs>0?(int)Math.round((count*100.0)/totalQs):0;
+        QuizAttempt attempt = QuizAttempt.builder().user(currentUser).quizId(quiz.getId()).typeId(quiz.getType().ordinal()).result(resultPercent).submittedAt(now).build();
         attempt=quizAttemptRepository.save(attempt);
-        return QuizSubmitResponse.builder().attemptId(attempt.getAttemptId()).totalQuestions(totalQs).correctAnswers(count).resultPercentage(resultPecent).build();
+        return QuizSubmitResponse.builder().attemptId(attempt.getAttemptId()).totalQuestions(totalQs).correctAnswers(count).resultPercentage(resultPercent).build();
+    }
 
-
+    public boolean hasAttempted(User user,Quiz quiz){
+        return quizAttemptRepository.existsByUser_UserIdAndQuizIdAndTypeId(user.getUserId(),quiz.getId(),quiz.getType().ordinal());
+    }
+    public boolean hasUserAttempted(Integer quizId){
+        Quiz quiz=quizRepository.findByQuizId(quizId).orElseThrow(()->new QuizNotFoundException("Quiz not found: " + quizId));
+        return hasAttempted(getCurrentUser(),quiz);
     }
 }

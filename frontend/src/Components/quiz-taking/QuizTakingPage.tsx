@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "./QuizTakingPage.css";
 import { useParams, useNavigate } from "react-router-dom";
+import Navbar from "../navBar/NavBar.tsx";
 
 type QuizOption = {
     optionId: number;
@@ -13,6 +14,7 @@ type QuizQuestion = {
     questionText: string;
     speciesId: number;
     options: QuizOption[];
+    imageUrl?:string|null;
 };
 
 const API_BASE = "http://localhost:8089";
@@ -173,10 +175,17 @@ export default function QuizTakingPage() {
     const remainingCount=questions.length-answeredCount;
 
     return (
+        <div>
+            <Navbar />
+
         <div className="quiz-taking-page">
+
             <div className="quiz-taking-body">
                 <div className="quiz-question-section">
                     <h2 className="quiz-question-text">{currentQuestion.questionText}</h2>
+                    {currentQuestion.imageUrl &&(
+                        <img src={`${API_BASE}${currentQuestion.imageUrl}`} alt="Question" className="quiz-question-image"/>
+                    )}
 
                     <div className="quiz-options">
                         {currentQuestion.options.map((option, index) => {
@@ -305,6 +314,7 @@ export default function QuizTakingPage() {
                 </div>
 
             )}
+        </div>
         </div>
     );
 }

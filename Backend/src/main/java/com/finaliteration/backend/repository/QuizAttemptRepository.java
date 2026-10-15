@@ -19,4 +19,7 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Intege
     Integer findHighestResult(@Param("quizId") Integer quizId, @Param("typeId") Integer typeId);
 
     List<QuizAttempt> findByQuizIdAndTypeIdAndResult(Integer quizId, Integer typeId, Integer result);
+
+    Optional<QuizAttempt>findFirstByQuizIdAndTypeIdOrderByResultDescSubmittedAtAsc(Integer quizId,Integer typeId);
+    boolean existsByUser_UserIdAndQuizIdAndTypeId(Integer userId,Integer quizId,Integer typeId);
 }

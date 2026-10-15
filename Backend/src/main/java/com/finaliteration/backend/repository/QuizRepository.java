@@ -31,4 +31,7 @@ public interface QuizRepository extends JpaRepository<Quiz, QuizId> {
     @Query("SELECT q FROM Quiz q WHERE q.type = com.finaliteration.backend.model.QuizType.CHALLENGE " +
             "AND q.closingDate <= :now")
     List<Quiz> findClosedChallengeQuizzes(@Param("now") LocalDateTime now);
+
+    @Query("select q FROM Quiz q WHERE q.type = com.finaliteration.backend.model.QuizType.CHALLENGE " + "AND q.closingDate <= :now " + "AND q.id IN (SELECT c.quizId FROM ChallengeQuiz c " + "WHERE c.winnerDetermined IS NULL OR c.winnerDetermined=false)")
+    List<Quiz>findClosedChallengeQuizzesAwaitingWinner(@Param("now") LocalDateTime now);
 }
