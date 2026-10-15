@@ -298,8 +298,8 @@ export default function CreateQuiz() {
                 <div className="quiz-panel">
                     <h2 className="panel-title">Create New Question</h2>
 
-                    <label className="quiz-field">
-                        <span>Species</span>
+                    <label className="quiz-field-species">
+                        <span className="quiz-field">Species</span>
                         <select
                             value={newSpeciesId}
                             onChange={(e) => setNewSpeciesId(e.target.value)}
