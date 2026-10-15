@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import { MoreVertical, Pencil } from "lucide-react";
 import "./ViewJoinedChatGroups.css";
 import type {ChatMessage} from "@/Components/view-joined-chat-groups/ViewJoinedChatGroupWrapper.tsx";
@@ -27,6 +27,19 @@ const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubti
     const navigate = useNavigate();
     const [userEmails, setUserEmails] = useState<string[]>([]);
     const [openGroupMenu, setOpenGroupMenu] = useState<boolean>(false);
+    const messagesRef=useRef<HTMLDivElement>(null);
+    const stickToBottomRef=useRef(true);
+
+    useEffect(() => {
+        stickToBottomRef.current=true;
+    }, [roomId]);
+
+    useEffect(() => {
+        const el=messagesRef.current;
+        if (el && stickToBottomRef.current){
+            el.scrollTop=el.scrollHeight;
+        }
+    }, [messages]);
 
     const handleClickedUsername = (index: number) => {
         const email = userEmails[index];
@@ -88,7 +101,10 @@ const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubti
                 </button>
             </div>
 
-            <div className="view-chat__messages">
+            <div className="view-chat__messages" ref={messagesRef} onScroll={(e)=>{
+                const el=e.currentTarget;
+                stickToBottomRef.current=el.scrollHeight-el.scrollTop-el.clientHeight<80;
+            }}>
                 {messages.map((message, index) => (
                     <div
                         key={message.id}

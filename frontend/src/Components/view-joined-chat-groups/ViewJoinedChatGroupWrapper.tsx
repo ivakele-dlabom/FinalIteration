@@ -44,6 +44,11 @@ interface MessageResponse {
     messageTime: string | null;
 }
 
+const POLL_INTERVAL_MS=3000;
+
+const sameMessage= (a :ChatMessage[],b:ChatMessage[])=> a.length===b.length && a.every((m,i)=>m.id===b[i].id && m.text===b[i].text);
+
+
 export const ViewJoinedChatGroupWrapper = () => {
     const [activeRoomId, setActiveRoomId] = useState("");
     const [chatGroups, setChatGroups] = useState<ChatGroup[]>([]);
@@ -55,31 +60,62 @@ export const ViewJoinedChatGroupWrapper = () => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const loadMessages = async (roomId: string) => {
-        try {
-            const res = await fetchData("GET", `/api/messages/${roomId}`, undefined);
-            if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-            const data: MessageResponse[] = await res.json();
 
-            const chatMessages: ChatMessage[] = data.map((msg) => ({
-                id: msg.messageID.toString(),
-                senderUserId: msg.userID.toString(),
-                senderName: msg.username,
-                senderInitial: msg.username.charAt(0).toUpperCase(),
-                text: msg.messageText,
-                isOwn: msg.username === user?.username,
-            }));
+        // try {
+        //     const res = await fetchData("GET", `/api/messages/${roomId}`, undefined);
+        //     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+        //     const data: MessageResponse[] = await res.json();
+        //
+        //     const chatMessages: ChatMessage[] = data.map((msg) => ({
+        //         id: msg.messageID.toString(),
+        //         senderUserId: msg.userID.toString(),
+        //         senderName: msg.username,
+        //         senderInitial: msg.username.charAt(0).toUpperCase(),
+        //         text: msg.messageText,
+        //         isOwn: msg.username === user?.username,
+        //     }));
+        //
+        //     setMessages(chatMessages);
+        // } catch (err) {
+        //     console.error(err);
+        //     toast.add({
+        //         type: "error",
+        //         description: "Could not load messages. Please try again.",
+        //         priority: "high",
+        //     });
+        // }
 
-            setMessages(chatMessages);
-        } catch (err) {
+        const fetchMessages=async (roomId:string):Promise<ChatMessage[]> =>{
+            const res=await fetchData("GET", `/api/messages/${roomId}`,undefined);
+            if (!res.ok){
+                throw new Error(`Request failed: ${res.status}`);
+            }
+                const data:MessageResponse[]=await res.json();
+
+                return data.map((msg)=>({
+                    id: msg.messageID.toString(),
+                    senderUserId: msg.userID.toString(),
+                    senderName: msg.username,
+                    senderInitial: msg.username.charAt(0).toUpperCase(),
+                    text: msg.messageText,
+                    isOwn: msg.username === user?.username,
+                }));
+
+        };
+
+
+    const loadMessages=async (roomId:string)=>{
+        try{
+            setMessages(await fetchMessages(roomId));
+        }catch (err){
             console.error(err);
             toast.add({
-                type: "error",
-                description: "Could not load messages. Please try again.",
-                priority: "high",
-            });
+                type:"error",
+                description: "Could not load messages. please try again",
+                priority:"high",
+            })
         }
-    };
+    }
 
     const handleRoomSelect = (roomId: string) => {
         setActiveRoomId(roomId);
@@ -174,6 +210,35 @@ export const ViewJoinedChatGroupWrapper = () => {
 
         loadChatgroups();
     }, [user]);
+
+    useEffect(() => {
+        if (!activeRoomId ||!user){
+            return;
+        }
+
+        let cancelled=false;
+
+        const poll=async ()=>{
+            if (document.hidden){
+                return;
+            }
+            try{
+               const latest=await fetchMessages(activeRoomId);
+               if (cancelled){
+                   return;
+               }
+               setMessages((prev)=>(sameMessage(prev, latest) ? prev:latest));
+            }catch(err){
+                console.error(err);
+            }
+        };
+
+        const intervalId=setInterval(poll, POLL_INTERVAL_MS);
+        return()=>{
+            cancelled = true;
+            clearInterval(intervalId);
+        };
+    }, [activeRoomId,user]);
 
     const activeGroup = chatGroups.find((g) => g.roomId === activeRoomId);
     return (
