@@ -216,7 +216,7 @@ export default function SpeciesInfoPage() {
         );
     };
 
-    if (loading) return <p>Loading species info...</p>;
+    if (loading) return <p className={"loading-page"}>Loading species info...</p>;
     if (error || !species) return <p>{error || "Species not found"}</p>;
 
     const leftSpeciesPage = () => {

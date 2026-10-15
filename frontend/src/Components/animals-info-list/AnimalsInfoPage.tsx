@@ -70,7 +70,7 @@ const [searchQuery, setSearchQuery] = useState("");
     }, [animalId]);
 
     if(loading){
-        return <p>Now loading animals list...</p>
+        return <p className={"loading-page"}>Now loading animals list...</p>
     }
 
     if(error || !speciesList){

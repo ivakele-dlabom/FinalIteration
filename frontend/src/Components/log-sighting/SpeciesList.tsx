@@ -106,7 +106,7 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
     }, [value, speciesList, prefilledId]);
 
     if(loading){
-        return <p>Now loading species list...</p>
+        return <p className={"loading-page"}>Now loading species list...</p>
     }
 
     if(error || !speciesList){
