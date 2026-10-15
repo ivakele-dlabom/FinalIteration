@@ -42,8 +42,8 @@ const LifeListContent: React.FC = () => {
         fetchLifeListContent();
     }, []);
 
-    if (loading) return <p>Loading your life list...</p>;
-    if (loadError) return <p>{loadError}</p>;
+    if (loading) return <p className={"no-sightings"}>Loading your life list...</p>;
+    if (loadError) return <p className={"goal-error"}>{loadError}</p>;
 
     return (
         <div className="list_content">

@@ -6,6 +6,14 @@
     margin-left: 15px;
 }
 
+.error-page{
+    color: darkred;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 2px;
+    margin-left: 15px;
+}
+
 /*.counter {
   font-size: 16px;
   padding: 5px 10px;

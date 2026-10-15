@@ -74,7 +74,7 @@ const [searchQuery, setSearchQuery] = useState("");
     }
 
     if(error || !speciesList){
-        return <p>{error || "Species list not found"}</p>
+        return <p className={"error-page"}>{error || "Species list not found"}</p>
     }
 
     // Each distinct type becomes a list titled with that type, sorted alphabetically.

@@ -110,7 +110,7 @@ export default function SpeciesBlock({value, onChange}:SelectedSpeciesProps)
     }
 
     if(error || !speciesList){
-        return <p>{error || "Species list not found"}</p>
+        return <p className={"error-page"}>{error || "Species list not found"}</p>
     }
 
     if(speciesList)
