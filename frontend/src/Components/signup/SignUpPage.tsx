@@ -129,17 +129,17 @@ const SignUpPage: React.FC<SignUpPageProps> = ({
       <div className="signup-page__overlay" />
 
       <div className="signup-page__brand">
-        <h1 className="signup-page__brand-title">
+        <h1 className="signup-page__brand-title font-seasons ">
           Madibaz
           <br />
           Wild
         </h1>
-        <p className="signup-page__brand-tagline font-bold"> Signup to start exploring</p>
+        <p className="signup-page__brand-tagline font-agrandir font-bold"> Signup to start exploring</p>
       </div>
 
       <div className="signup-page__card">
-        <h2 className="signup-page__title">Welcome to MadibazWild!</h2>
-        <p className="signup-page__subtitle">Please enter your details below</p>
+        <h2 className="signup-page__title font-agrandir">Welcome to MadibazWild!</h2>
+        <p className="signup-page__subtitle font-agrandir">Please enter your details below</p>
 
         <form className="signup-page__form mx-auto" onSubmit={handleSubmit} noValidate>
           <div className="signup-page__field-group">
@@ -233,7 +233,7 @@ const SignUpPage: React.FC<SignUpPageProps> = ({
           </button>
         </form>
 
-        <p className="signup-page__login-row">
+        <p className="signup-page__login-row font-agrandir">
           Have an account already?{" "}
           <button
             type="button"

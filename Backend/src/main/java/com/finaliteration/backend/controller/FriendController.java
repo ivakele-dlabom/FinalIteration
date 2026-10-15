@@ -2,7 +2,9 @@ package com.finaliteration.backend.controller;
 
 import com.finaliteration.backend.model.FriendList;
 import com.finaliteration.backend.model.FriendRequest;
+import com.finaliteration.backend.model.Notification;
 import com.finaliteration.backend.model.User;
+import com.finaliteration.backend.repository.NotificationRepository;
 import com.finaliteration.backend.service.FriendService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,7 @@ import java.util.Map;
 public class FriendController {
 
     private final FriendService friendService;
+    private final NotificationRepository notificationRepository;
 
     @GetMapping("/{email}")
     public ResponseEntity<List<Map<String, Object>>> getFriends(@PathVariable String email) {

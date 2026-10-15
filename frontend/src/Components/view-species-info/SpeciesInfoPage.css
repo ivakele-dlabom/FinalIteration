@@ -294,3 +294,36 @@ background-color:  #57754b;;
     vertical-align: center;
 }
 
+/*
+ Responsive fallback: the full-screen layout above uses three fixed-width columns
+ (left/right ~420px and a 450px log-sighting block) which together need ~1300px.
+ Below that the columns can no longer sit side by side without clipping/overlapping,
+ so stack them vertically. The full-screen (>1300px) layout is left unchanged.
+*/
+@media (max-width: 1300px) {
+    .species-info-container{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .left-species-info-body,
+    .right-species-info-body{
+        flex: 1 1 auto;
+        align-self: auto;
+        min-width: 0;
+        max-width: none;
+        margin-left: 10px;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .middle-species-info-body{
+        max-width: none;
+        margin-bottom: 10px;
+    }
+
+    .species-log-sighting-container{
+        width: auto;
+    }
+}
+

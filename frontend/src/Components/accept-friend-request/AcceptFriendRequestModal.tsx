@@ -31,9 +31,7 @@ const AcceptFriendRequestModal: React.FC<AcceptFriendRequestModalProps> = ({
   onAccept,
 }) => {
 
-    // TODO: comes after the user clicked to view a message sent from the notification
-  if (!isOpen) return null;
-
+  if (!isOpen) return null
   return (
     <div className="friend-request-modal__overlay" role="presentation" onClick={onClose}>
       <div
@@ -59,10 +57,10 @@ const AcceptFriendRequestModal: React.FC<AcceptFriendRequestModalProps> = ({
           </div>
         </div>
 
-        <h2 id="friend-request-name" className="friend-request-modal__name">
+        <h2 id="friend-request-name" className="friend-request-modal__name font-agrandir">
           {name}
         </h2>
-        <p className="friend-request-modal__subtitle mx-auto">Sent you a friend request</p>
+        <p className="friend-request-modal__subtitle font-agrandir mx-auto">Sent you a friend request</p>
 
         <div className="friend-request-modal__mutuals">
           {mutualAcceptFriends.map((friend) => (
@@ -80,21 +78,21 @@ const AcceptFriendRequestModal: React.FC<AcceptFriendRequestModalProps> = ({
           ))}
         </div>
 
-        <p className="friend-request-modal__mutual-count">
+        <p className="friend-request-modal__mutual-count font-agrandir">
           {mutualAcceptFriendsCount} mutual friends
         </p>
 
         <div className="friend-request-modal__footer">
           <button
             type="button"
-            className="friend-request-modal__decline-btn"
+            className="friend-request-modal__decline-btn font-agrandir"
             onClick={onDecline}
           >
             Decline
           </button>
           <button
             type="button"
-            className="friend-request-modal__accept-btn"
+            className="friend-request-modal__accept-btn font-agrandir"
             onClick={onAccept}
           >
             Accept

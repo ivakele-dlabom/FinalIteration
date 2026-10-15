@@ -19,7 +19,7 @@ export default function Navbar() {
         <nav className="w-full bg-[#E0EFD9] px-3 sm:px-4 py-4 border-b-2 border-[#7FA96C]">
             <div className="flex items-center justify-between gap-4 flex-wrap w-full">
                 <button onClick={() => navigate("/home")}
-                        className="hover:cursor-pointer font-serif text-2xl sm:text-4xl text-[#3C502E] shrink-0">
+                        className="hover:cursor-pointer font-seasons text-bold text-2xl sm:text-4xl text-[#3C502E] shrink-0">
                     MadibazWild
                 </button>
                 {/* Logo */}

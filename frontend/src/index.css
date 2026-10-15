@@ -74,6 +74,55 @@
   font-display: swap;
 }
 
+/* ---------- The Seasons font family ---------- */
+@font-face {
+  font-family: "The Seasons";
+  src: url("/fonts/the-seasons/The%20Seasons%20Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "The Seasons";
+  src: url("/fonts/the-seasons/The%20Seasons%20Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "The Seasons";
+  src: url("/fonts/the-seasons/The%20Seasons%20Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "The Seasons";
+  src: url("/fonts/the-seasons/The%20Seasons%20Light%20Italic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "The Seasons";
+  src: url("/fonts/the-seasons/The%20Seasons%20Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "The Seasons";
+  src: url("/fonts/the-seasons/The%20Seasons%20Bold%20Italic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* Expose the fonts as Tailwind theme tokens (Tailwind v4 CSS config).
    Usage in components: className="font-agrandir", "font-agrandir-narrow", etc. */
 @theme {
@@ -81,6 +130,7 @@
   --font-agrandir-narrow: "Agrandir Narrow", "Agrandir", sans-serif;
   --font-agrandir-tight: "Agrandir Tight", "Agrandir", sans-serif;
   --font-agrandir-wide: "Agrandir Wide", "Agrandir", sans-serif;
+  --font-seasons: "The Seasons", "Georgia", "Times New Roman", serif;
 }
 @theme {
   --animate-shimmer: shimmer 5s infinite;

@@ -36,7 +36,7 @@ const ChatRoomItem: React.FC<ChatRoomItemProps> = ({ room, isActive, onSelectRoo
     return (
         <button
             type="button"
-            className={`chat-rooms__item ${isActive ? "chat-rooms__item--active" : ""}`}
+            className={`chat-rooms__item font-agrandir ${isActive ? "chat-rooms__item--active" : ""}`}
             onClick={() => onSelectRoom?.(room.id)}
         >
             {iconUrl ? (
@@ -53,7 +53,7 @@ const ChatRoomItem: React.FC<ChatRoomItemProps> = ({ room, isActive, onSelectRoo
             )}
 
             <div className="chat-rooms__info">
-                <span className="chat-rooms__name">{room.name}</span>
+                <span className="chat-rooms__name font-agrandir">{room.name}</span>
             </div>
 
             <div className="chat-rooms__meta">
@@ -75,7 +75,7 @@ const ChatGroupsList: React.FC<ChatGroupsListProps> = ({
     return (
         <div className="chat-rooms h-dvh w-[40%]">
             <div className="chat-rooms__header">
-                <h2 className="chat-rooms__title">{title}</h2>
+                <h2 className="chat-rooms__title font-agrandir">{title}</h2>
             </div>
 
             <div className="chat-rooms__list">

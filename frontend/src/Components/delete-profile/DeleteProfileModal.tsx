@@ -39,14 +39,14 @@ const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
                     <div className="delete-profile-modal__icon-circle">
                         <Trash2 size={40} strokeWidth={1.75} />
                     </div>
-                    <AlertTriangle className={"delete-profile-modal__icon-badge"} size={14} strokeWidth={1} />
+                    <AlertTriangle className={"absolute right-[2px] bottom-[2px] w-8 h-8  flex items-center justify-center"} size={14} fill="red" color="white" strokeWidth={2} />
                 </div>
 
-                <h2 id="delete-profile-title" className="delete-profile-modal__title">
+                <h2 id="delete-profile-title" className="delete-profile-modal__title font-agrandir">
                     {title}
                 </h2>
 
-                <p className="delete-profile-modal__description text-black font-bold">{description}</p>
+                <p className="delete-profile-modal__description font-agrandir text-black font-bold">{description}</p>
 
                 <label className="delete-profile-modal__checkbox-row">
                     <input
@@ -55,20 +55,20 @@ const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
                         checked={understood}
                         onChange={(e) => setUnderstood(e.target.checked)}
                     />
-                    <span className={"font-bold"}>I understand that this action is permanent.</span>
+                    <span className={"font-agrandir font-bold"}>I understand that this action is permanent.</span>
                 </label>
 
                 <div className="delete-profile-modal__footer">
                     <button
                         type="button"
-                        className="delete-profile-modal__cancel-btn"
+                        className="delete-profile-modal__cancel-btn font-agrandir"
                         onClick={onCancel}
                     >
                         Cancel
                     </button>
                     <button
                         type="button"
-                        className="delete-profile-modal__confirm-btn"
+                        className="delete-profile-modal__confirm-btn font-agrandir"
                         onClick={handleConfirm}
                         disabled={!understood}
                     >

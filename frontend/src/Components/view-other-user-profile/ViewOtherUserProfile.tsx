@@ -12,6 +12,7 @@ export interface Achievement {
     id: string;
     title: string;
     category: string;
+    imageUrl?: string;
     icon?: React.ReactNode;
 }
 
@@ -50,7 +51,6 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                     className="view-profile__cover"
                     style={{ backgroundImage: `url(${coverUrl})` }}
                 >
-                    <div className="view-profile__cover-overlay" />
                     <button
                         type="button"
                         className={`view-profile__edit-btn flex-row ${isFriend ? "view-profile__edit-btn--disabled" : ""}`}
@@ -75,9 +75,9 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                 </div>
 
                 <div className="view-profile__body">
-                    <div className="view-profile__header">
+                    <div className="view-profile__header w-60">
 
-                        <p className="view-profile__bio font-agrandir-narrow">{bio}</p>
+                        <p className="view-profile__bio w-100 font-agrandir-narrow">{bio}</p>
                     </div>
 
                     <div className="view-profile__stats">
@@ -114,7 +114,15 @@ const ViewOtherUserProfile: React.FC<ViewOtherUserProfileProps> = ({
                             {achievements.map((achievement) => (
                                 <div key={achievement.id} className="view-profile__achievement-item">
                                     <div className="view-profile__achievement-icon">
-                                        {achievement.icon ?? <Star size={20} />}
+                                        {achievement.imageUrl ? (
+                                            <img
+                                                src={achievement.imageUrl}
+                                                alt={achievement.title}
+                                                className="view-profile__achievement-img"
+                                            />
+                                        ) : (
+                                            achievement.icon ?? <Star size={20} />
+                                        )}
                                     </div>
                                     <div className="view-profile__achievement-info">
                   <span className="view-profile__achievement-title">

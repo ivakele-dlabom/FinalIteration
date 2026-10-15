@@ -2,7 +2,6 @@
     width: 100%;
     max-width: 420px;
     background: #ffffff;
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     color: #161616;
 }
 
@@ -211,7 +210,7 @@
 .group-info__link-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
 }
 
 .group-info__link-input {

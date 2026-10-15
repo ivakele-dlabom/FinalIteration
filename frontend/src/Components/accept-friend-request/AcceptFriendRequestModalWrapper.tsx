@@ -24,7 +24,7 @@ export const AcceptFriendRequestModalWrapper = ({
     mutualFriendsCount = 0,
     onResolved,
 }: AcceptFriendRequestModalWrapperProps) => {
-  const {friendRequest: friendRequestState, setFriendRequest} = useModal();
+  const {friendRequest: friendRequestBoolean, setFriendRequest} = useModal();
 
     const handleOnAccept = async () => {
         try {
@@ -74,7 +74,7 @@ export const AcceptFriendRequestModalWrapper = ({
 
     return (
         <AcceptFriendRequestModal
-            isOpen={friendRequestState}
+            isOpen={friendRequestBoolean}
             name={friendRequest.senderUsername}
             avatarUrl={friendRequest.avatarUrl ?? "/avatars/default.jpg"}
             mutualAcceptFriends={mutualFriends}

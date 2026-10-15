@@ -15,6 +15,7 @@ export interface ActivitiesListProps {
   activities: Activity[];
   onView?: (activityId: string) => void;
   className?: string;
+  selectedActivityId: string;
 }
 
 export default function ActivitiesList({
@@ -22,8 +23,10 @@ export default function ActivitiesList({
   activities,
   onView,
     className,
+    selectedActivityId
 }: ActivitiesListProps) {
     const navigate = useNavigate();
+
   return (
     <div className={"activities-list h-full overflow-y-auto " + className}>
         <div className={"flex flex-row justify-between"}>
@@ -38,7 +41,7 @@ export default function ActivitiesList({
 
       <ul className="activities-items">
         {activities.map((activity) => (
-          <li className="activity-row" key={activity.id}>
+          <li className={`activity-row ${activity.id === selectedActivityId? " bg-[#82A071FF]": " bg-green" }`} key={activity.id}>
             <div className="activity-icon" aria-hidden="true">
               {activity.iconUrl ? (
                 <img src={activity.iconUrl} alt="" />
