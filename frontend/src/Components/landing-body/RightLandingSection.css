@@ -27,13 +27,13 @@
 .right-landing-section button[name="log"] {
     background-color: #7FA96C;
     color: #FFFFFF;
-    border: 2px solid #7FA96C;
     border-radius: 8px;
     padding: 10px;
     font-weight: bold;
     text-transform: uppercase;
     cursor: pointer;
     width: 100%;
+    transition: background-color 0.15s ease
 }
 
 .fact-img {
@@ -56,5 +56,5 @@
 }
 
 .right-landing-section button[name="log"]:hover{
-    border-color: #E0EFD9;
+    background-color:  #517045;
 }

@@ -123,8 +123,8 @@ export default function ViewSightingPage() {
         }
     };
 
-    if (loading) return <p>Loading sightings...</p>;
-    if (error) return <p>{error}</p>;
+    if (loading) return <p className={"loading-page"}>Loading sightings...</p>;
+    if (error) return <p className={"error-page"}>{error}</p>;
 
     return (
         <div className="sightings-page">

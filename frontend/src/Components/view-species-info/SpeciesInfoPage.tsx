@@ -6,6 +6,7 @@ import AuthImage from "@/Components/common/AuthImage.tsx";
 
 type SpeciesResponse = {
     animalId: number;
+    animalName: string;
     commonName: string;
     scientificName: string;
     generalInfo: string;
@@ -215,8 +216,8 @@ export default function SpeciesInfoPage() {
         );
     };
 
-    if (loading) return <p>Loading species info...</p>;
-    if (error || !species) return <p>{error || "Species not found"}</p>;
+    if (loading) return <p className={"loading-page"}>Loading species info...</p>;
+    if (error || !species) return <p className={"error-page"}>{error || "Species not found"}</p>;
 
     const leftSpeciesPage = () => {
         return (
@@ -275,7 +276,7 @@ export default function SpeciesInfoPage() {
         return (
             <div className="middle-species-info-body">
                 <div className="species-log-sighting-container">
-                    <h2 className="species-log-title">IS THIS YOUR {species.animalType?.toUpperCase()}?</h2>
+                    <h2 className="species-log-title">IS THIS YOUR {species.animalName?.slice(0,-1).toUpperCase()}?</h2>
                     <button className="species-page-log-button"
                             onClick={() => navigate("/log-sighting", {state: {speciesId: Number(speciesId)}})}>
                         LOG SIGHTING

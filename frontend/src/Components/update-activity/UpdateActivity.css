@@ -3,7 +3,6 @@
     width: 100%;
     background-color: #628553;
 }
-
 .update-activity{
     color:#ffffff;
     text-align: left;
@@ -16,7 +15,6 @@
 .update-activity-heading {
     font-family: "Georgia", serif;
     font-weight: 400;
-
     margin: 0 0 20px 0;
     padding-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -26,7 +24,6 @@
     justify-content: space-between;
     gap: 64px;
 }
-
 .update-activity-left,
 .update-activity-right {
     display: flex;
@@ -163,7 +160,6 @@
     cursor: pointer;
     padding: 0;
 }
-
 @keyframes toast-slide-in {
     from {
         opacity: 0;
@@ -173,4 +169,21 @@
         opacity: 1;
         transform: translateY(0);
     }
+}
+.update-activity-inviteBtn,
+.update-activity-btn-save,
+.update-activity-btn-cancel,
+.update-activity-btn-delete {
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+.update-activity-btn-save:hover {
+    background-color: #2d3d23;
+}
+.update-activity-inviteBtn:hover,
+.update-activity-btn-cancel:hover {
+    background-color: #517045;
+}
+.update-activity-btn-delete:hover {
+    background-color: #e60000;
 }

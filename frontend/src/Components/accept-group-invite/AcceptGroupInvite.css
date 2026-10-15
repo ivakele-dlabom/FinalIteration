@@ -1,4 +1,4 @@
-.accept-invite-popup-screen {
+.accept-group-popup-overlay {
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.4);
@@ -7,8 +7,7 @@
     justify-content: center;
     z-index: 1000;
 }
-
-.accept-invite-popup {
+.accept-group-popup {
     background-color: #FFFFFF;
     color: #000000;
     border-radius: 8px;
@@ -18,8 +17,7 @@
     text-align: center;
     position: relative;
 }
-
-.accept-invite-popup-close {
+.accept-group-popup-close {
     position: absolute;
     top: 16px;
     right: 16px;
@@ -28,28 +26,26 @@
     font-size: 20px;
     cursor: pointer;
 }
-
-.accept-invite-popup h2 {
+.accept-group-popup h2 {
+ font-family: "Georgia", serif;
     font-size: 20px;
     margin-bottom: 24px;
     color: #3C502E;
 }
-
-.accept-invite-popup-group-name {
-    background-color: #7FA96C;
-    color: #FFFFFF;
+.accept-group-popup-group-name {
+    background-color: #FFFFFF;
+    color: #3C502E;
+    border: 2px solid #7FA96C;
     border-radius: 6px;
     padding: 10px;
     display: flex;
     flex-direction: column;
 }
-
-.accept-invite-popup-label {
+.accept-group-popup-label {
     font-size: 11px;
     letter-spacing: 1px;
 }
-
-.accept-invite-popup-value {
+.accept-group-popup-value {
     font-weight: bold;
     font-size: 16px;
 }

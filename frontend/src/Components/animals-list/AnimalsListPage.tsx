@@ -65,8 +65,8 @@ export default function AnimalsListPage() {
         fetchAnimalGroups();
     }, []);
 
-    if (loading) return <p>Loading animal groups...</p>;
-    if (error) return <p>{error}</p>;
+    if (loading) return <p className={"loading-page"}>Loading animal groups...</p>;
+    if (error) return <p className={"error-page"}>{error}</p>;
 
     const renderImages = (images: string[], side: string) =>
         images.map((src, index) => (

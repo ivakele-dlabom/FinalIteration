@@ -202,7 +202,7 @@
     background: #3c502e;
     color: #ffffff;
     border: none;
-    border-radius: 999px;
+    border-radius: 15px;
     padding: 12px;
     font-weight: 700;
     font-size: 0.9rem;
@@ -224,7 +224,7 @@
     background: #7fa96c;
     color: #ffffff;
     border: none;
-    border-radius: 999px;
+    border-radius: 15px;
     padding: 12px;
     font-weight: 700;
     font-size: 0.9rem;

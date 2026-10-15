@@ -1,4 +1,4 @@
-.accept-invite-popup-screen {
+.accept-activity-popup-overlay {
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.4);
@@ -7,8 +7,7 @@
     justify-content: center;
     z-index: 1000;
 }
-
-.accept-invite-popup {
+.accept-activity-popup {
     background-color: #FFFFFF;
     color: #000000;
     border-radius: 8px;
@@ -19,7 +18,7 @@
     position: relative;
 }
 
-.accept-invite-popup-close {
+.accept-activity-popup-close {
     position: absolute;
     top: 16px;
     right: 16px;
@@ -29,18 +28,18 @@
     cursor: pointer;
 }
 
-.accept-invite-popup h2 {
+.accept-activity-popup h2 {
     font-family: "Georgia", serif;
     font-weight: 400;
     font-size: 22px;
     line-height: 1.3;
     margin: 0 0 24px 0;
-   color: #3C502E;
+    color: #3C502E;
 }
-
-.accept-invite-popup-activity-name {
-    background-color: #7FA96C;
-    color: #FFFFFF;
+.accept-activity-popup-activity-name {
+    background-color: #FFFFFF;
+    color: #3C502E;
+    border: 2px solid #7FA96C;
     border-radius: 8px;
     padding: 10px 28px;
     display: flex;
@@ -48,13 +47,11 @@
     width: fit-content;
     margin: 0 auto;
 }
-
-.accept-invite-popup-label {
+.accept-activity-popup-label {
     font-size: 11px;
     letter-spacing: 1px;
 }
-
-.accept-invite-popup-value {
+.accept-activity-popup-value {
     font-weight: bold;
     font-size: 16px;
 }

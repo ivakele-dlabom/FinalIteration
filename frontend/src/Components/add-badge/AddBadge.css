@@ -196,3 +196,13 @@
 .back-button:hover {
     color: #1f2b18;
 }
+.add-badge-btn-save,
+.add-badge-btn-cancel {
+    transition: background-color 0.15s ease;
+}
+.add-badge-btn-save:hover {
+    background-color: #2d3d23;
+}
+.add-badge-btn-cancel:hover {
+    background-color: #517045;
+}

@@ -70,11 +70,11 @@ const [searchQuery, setSearchQuery] = useState("");
     }, [animalId]);
 
     if(loading){
-        return <p>Now loading animals list...</p>
+        return <p className={"loading-page"}>Now loading animals list...</p>
     }
 
     if(error || !speciesList){
-        return <p>{error || "Species list not found"}</p>
+        return <p className={"error-page"}>{error || "Species list not found"}</p>
     }
 
     // Each distinct type becomes a list titled with that type, sorted alphabetically.
@@ -148,7 +148,7 @@ const [searchQuery, setSearchQuery] = useState("");
    <div className={"animal-list-content-container"}>
        <Navbar/>
 
-       <h1 className = "animals-page-heading">{anName}</h1>
+       <h1 className = "animals-page-heading">{anName.toUpperCase()}</h1>
 
        <form
            className="animals-search-form">
