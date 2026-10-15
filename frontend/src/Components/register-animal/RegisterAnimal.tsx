@@ -228,7 +228,6 @@ export default function RegisterAnimal(){
  <div className="register-animal-page-wrapper">
         <div className="register-animal-layout">
          <button className="back-button" onClick={() => navigate("/admin")}>←</button>
-
             <div className="register-animal-search-column">
                 <SearchExistingAnimals/>
             </div>
@@ -240,7 +239,7 @@ export default function RegisterAnimal(){
                     </div>
                     <div className="register-animal">
                         <div className="register-animal-col1">
-                            <label>Animal Group: </label>
+                            <label>*Animal Group: </label>
                             <select name="group" value={animalGroupId} onChange={event => setAnimalGroupId(event.target.value)}>
                                 <option value="">{groupsLoading ? "Loading..." : "Select Group..."}</option>
                                 {animalGroups.map(group => (
@@ -248,7 +247,7 @@ export default function RegisterAnimal(){
                                 ))}
                             </select>
 
-                            <label>Animal Type:</label>
+                            <label>*Animal Type:</label>
                             <select
                                 name="animalType"
                                 value={animalTypeField}
@@ -263,13 +262,13 @@ export default function RegisterAnimal(){
                                 ))}
                             </select>
 
-                            <label>Common Name:</label>
+                            <label>*Common Name:</label>
                             <input id ="common-name" className="register-animal-input" type="text" value={animalComName} onChange={(e)=> setComName(e.target.value)}/>
 
-                            <label>Scientific Name:</label>
+                            <label>*Scientific Name:</label>
                             <input id ="scientific-name" className="register-animal-input" type="text" value={animalSciName} onChange={(e)=> setSciName(e.target.value)}/>
 
-                            <label>Size:</label>
+                            <label>*Size:</label>
                             <input id ="size" className="register-animal-input" type="text" value={animalSize} onChange={(e)=> setSize(e.target.value)}/>
 
 
@@ -277,33 +276,33 @@ export default function RegisterAnimal(){
                         </div>
                         <div className="register-animal-col2">
 
-<label>Voice:</label>
+<label>*Voice:</label>
                             <input id ="voice" className="register-animal-input" type="text" value={animalVoice} onChange={(e)=> setVoice(e.target.value)}/>
-                            <label>Food:</label>
+                            <label>*Food:</label>
                             <input id ="food" className="register-animal-input" type="text" value={animalFood} onChange={(e)=> setFood(e.target.value)}/>
-                            <label>Breeding:</label>
+                            <label>*Breeding:</label>
                             <input id ="breeding" className="register-animal-input" type="text" value={animalBreeding} onChange={(e)=> setBreeding(e.target.value)}/>
 
-                            <label>Identifying Features:</label>
+                            <label>*Identifying Features:</label>
                             <textarea id="identifying-features" className="register-animal-input" value={animalIdFeatures} onChange={(e)=> setIdFeatures(e.target.value)}/>
 
-                            <label>Habitat:</label>
+                            <label>*Habitat:</label>
                             <input id ="habitat" className="register-animal-input" type="text" value={animalHabitat} onChange={(e)=> setHabitat(e.target.value)}/>
 
 
 
                         </div>
                         <div className="register-animal-col3">
-                        <label>General Habits:</label>
+                        <label>*General Habits:</label>
                 <input id="general-habits" className="register-animal-input" type="text" value={animalGeneralHabits} onChange={(e)=> setGeneralHabits(e.target.value)}/>
-                            <label>General Info:</label>
+                            <label>*General Info:</label>
                             <textarea id="general-info" className="register-animal-input" value={animalGeneralInfo} onChange={(e)=> setGeneralInfo(e.target.value)}/>
 
-                            <label>Similar Species:</label>
+                            <label>*Similar Species:</label>
                                                         <input id ="similar-species" className="register-animal-input" type="text" value={animalSimilarSpecies} onChange={(e)=> setSimilarSpecies(e.target.value)}/>
-                            <label>Range:</label>
+                            <label>*Range:</label>
                             <input id ="range" className="register-animal-input" type="text" value={animalRange} onChange={(e)=> setRange(e.target.value)}/>
-                            <label>IUCN Status: </label>
+                            <label>*IUCN Status: </label>
                             <select name="IUCN" value={animalIUCN} onChange={event => setIUCN(event.target.value)}>
                                 <option value="">Select Status...</option>
                                 <option value="Extinct">Extinct</option>
@@ -315,9 +314,9 @@ export default function RegisterAnimal(){
                             </select>
                         </div>
                         <div className="register-animal-col4">
-                           <label className="animal">Photo:</label>
+                           <label className="animal">*Photo:</label>
                            <MultiPhotoUpload value={animalPhotos} onChange={setPhotos} inputId="animal-photos-input"/>
-                           <label className="animal">Distribution Map:</label>
+                           <label className="animal">*Distribution Map:</label>
                            <PhotoUpload value={animalDistributionMap} onChange={setDistributionMap} inputId="animal-distribution-map-input"/>
                         </div>
                     </div>

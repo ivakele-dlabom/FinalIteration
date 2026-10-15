@@ -27,13 +27,15 @@
     cursor: pointer;
 }
 .accept-group-popup h2 {
+ font-family: "Georgia", serif;
     font-size: 20px;
     margin-bottom: 24px;
     color: #3C502E;
 }
 .accept-group-popup-group-name {
-    background-color: #7FA96C;
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #3C502E;
+    border: 2px solid #7FA96C;
     border-radius: 6px;
     padding: 10px;
     display: flex;

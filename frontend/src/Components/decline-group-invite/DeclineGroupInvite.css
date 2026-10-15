@@ -27,31 +27,29 @@
     cursor: pointer;
 }
 .decline-group-popup h2 {
+ font-family: "Georgia", serif;
     font-size: 22px;
     margin-bottom: 24px;
     color: #3C502E;
 }
-
 .decline-group-popup-group-name {
-    background-color: #7FA96C;
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #3C502E;
+    border: 2px solid #7FA96C;
     border-radius: 6px;
     padding: 10px;
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
 }
-
 .decline-group-popup-label {
     font-size: 11px;
     letter-spacing: 1px;
 }
-
 .decline-group-popup-value {
     font-weight: bold;
     font-size: 16px;
 }
-
 .decline-group-popup-overlay .decline-group-popup .decline-group-popup-warning {
     display: block;
     float: none;
@@ -61,7 +59,6 @@
     margin-bottom: 24px;
     text-align: center;
 }
-
 .decline-group-popup-buttons {
     display: flex;
     justify-content: center;
