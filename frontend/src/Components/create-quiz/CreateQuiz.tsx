@@ -38,7 +38,12 @@ function readAsBase64(file:File):Promise<string>{
         reader.readAsDataURL(file);
     });
 }
-
+function todayString(){
+    const d=new Date();
+    const month=String(d.getMonth()+1).padStart(2,"0");
+    const day=String(d.getDate()).padStart(2,"0");
+    return `${d.getFullYear()}-${month}-${day}`;
+}
 export default function CreateQuiz() {
     const navigate = useNavigate();
 
@@ -188,6 +193,15 @@ export default function CreateQuiz() {
             setError("Please select both opening and closing dates");
             return;
         }
+
+        if (openingDate<todayString() || closingDate<todayString()){
+            setError("Opening and closing dates cannot be in the past");
+            return;
+        }
+        if (closingDate<openingDate){
+            setError("The closing date cannot be before the opening date");
+            return;
+        }
         if (draftQuestions.length === 0 &&addedBankIds.length === 0) {
             setError("Please add at least one question");
             return;
@@ -280,14 +294,18 @@ export default function CreateQuiz() {
                             <span>Day of Opening</span>
                             <input
                                 type="date"
+                                min={todayString()}
                                 value={openingDate}
-                                onChange={(e) => setOpeningDate(e.target.value)}
+                                onChange={(e) => {setOpeningDate(e.target.value);
+                                if (closingDate && e.target.value > closingDate) setClosingDate("");
+                            }}
                             />
                         </label>
                         <label className="quiz-field">
                             <span>Day of Closing</span>
                             <input
                                 type="date"
+                                min={openingDate || todayString()}
                                 value={closingDate}
                                 onChange={(e) => setClosingDate(e.target.value)}
                             />

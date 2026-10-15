@@ -153,6 +153,11 @@ public class QuizService {
         if (!missing.isEmpty()) {
             throw new InvalidQuizDataException("Missing required fields: " + String.join(", ", missing));
         }
+        LocalDate today=LocalDate.now();
+        if (request.getOpeningDate().toLocalDate().isBefore(today) || request.getClosingDate().toLocalDate().isBefore(today)){
+            throw new InvalidQuizDataException("Opening and closing dates cannot be in the past");
+        }
+
         if (!request.getClosingDate().isAfter(request.getOpeningDate())){
             throw new InvalidQuizDataException("Closing date must be after opening date");
         }
@@ -176,7 +181,7 @@ public class QuizService {
             throw new InvalidQuizDataException("Invalid image data");
         }
         if (bytes.length>2*1024*1024){
-            throw new IllegalArgumentException("Image must be 2mb or smaller");
+            throw new InvalidQuizDataException("Image must be 2mb or smaller");
 
         }
         questionImageRepository.save(new QuestionImage(questionId,bytes,type));
