@@ -73,7 +73,8 @@
 }
 
 .species-page-view-button:hover{
-    border-color: #E0EFD9;
+    border-color: #628553;
+    background-color: #628553;
 }
 
 /*Sightings list*/
@@ -162,7 +163,8 @@ display: flex;
 }
 
 .sighting-edit-button:hover{
-    border-color: #E0EFD9;
+    border-color: #628553;
+    background-color: #628553;
 }
 
 .sighting-delete-button:hover{

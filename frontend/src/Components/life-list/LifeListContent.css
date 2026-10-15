@@ -84,6 +84,7 @@ font-size: 18px;
     width: 125px;
     height: 35px;
     margin-bottom:  5px;
+    transition: border-color,background-color 0.1s;
 }
 
 
@@ -99,6 +100,9 @@ font-size: 18px;
     padding-left: 10px;
     padding-right: 10px;
     margin-left: 15px;
+    overflow-y: auto;
+    scrollbar-color: #7fa96c #628553;
+    max-height: 550px;
 }
 
 .goals-title{
@@ -127,7 +131,8 @@ font-size: 18px;
 
 
 .view_button:hover {
-    border-color: #E0EFD9;
+    background-color: #628553;
+    border-color: #628553;;
     cursor: pointer;
 
 }

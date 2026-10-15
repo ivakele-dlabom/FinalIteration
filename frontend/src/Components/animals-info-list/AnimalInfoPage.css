@@ -86,7 +86,8 @@
 }
 
 .species-block button:hover{
- border-color:#E0EFD9;
+    border-color: #628553;
+    background-color: #628553;
  cursor: pointer;
 }
 
