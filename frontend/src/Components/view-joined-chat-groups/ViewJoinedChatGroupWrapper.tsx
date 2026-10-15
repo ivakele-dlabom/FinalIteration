@@ -18,6 +18,7 @@ interface ChatGroup {
     groupInfo: string;
     descr: string;
     createdDate: Date | string;
+    hasIcon?: boolean;
     chatAdmin: {
         userId: string;
     }
@@ -184,6 +185,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     id: room.roomId,
                     name: room.groupName,
                     time: room.createdDate?.toString() ?? "",
+                    hasIcon: room.hasIcon,
                     chatAdmin: room.chatAdmin
                 }));
                 setRooms(mappedRooms);
@@ -254,6 +256,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     roomName={activeGroup?.groupName ?? "Select a chat"}
                     roomId={activeGroup?.roomId?? ""}
                     roomSubtitle={activeGroup?.groupInfo ?? "Group info"}
+                    roomHasIcon={activeGroup?.hasIcon}
                     messages={messages}
                     onCompose={() => setComposeOpen(true)}
                     onDeleteMessage={handleDeleteMessage}
@@ -282,6 +285,8 @@ export const ViewJoinedChatGroupWrapper = () => {
                                     id: room.roomId,
                                     name: room.groupName,
                                     time: room.createdDate?.toString() ?? "",
+                                    hasIcon: room.hasIcon,
+                                    chatAdmin: room.chatAdmin,
                                 }));
                                 setRooms(mappedRooms);
                             })
@@ -299,6 +304,8 @@ export const ViewJoinedChatGroupWrapper = () => {
                                     id: room.roomId,
                                     name: room.groupName,
                                     time: room.createdDate?.toString() ?? "",
+                                    hasIcon: room.hasIcon,
+                                    chatAdmin: room.chatAdmin,
                                 }));
                                 setRooms(mappedRooms);
                                 if (data.length > 0) {
