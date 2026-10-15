@@ -14,6 +14,7 @@ type UpdateActivityProps = {
     initialVisibility: "public" | "private";
     onUpdated: () => void;
     onDeleted: () => void;
+    onCancel: () => void;
 };
 
 export default function UpdateActivity({
@@ -26,6 +27,7 @@ export default function UpdateActivity({
     initialVisibility,
     onUpdated,
     onDeleted,
+    onCancel,
 }: UpdateActivityProps) {
     const [name, setName] = useState(initialTitle);
     const [date, setDate] = useState(initialDate);
@@ -96,12 +98,7 @@ export default function UpdateActivity({
     }, [showSuccessModal]);
 
     function handleCancel() {
-        setName(initialTitle);
-        setDate(initialDate);
-        setTime(initialTime);
-        setLocation(initialLocation);
-        setDescription(initialDescription);
-        setVisibility(initialVisibility);
+        onCancel();
     }
 
     function handleDelete() {
@@ -150,6 +147,7 @@ export default function UpdateActivity({
     return (
         <>
             <Navbar/>
+             <div className="update-activity-page-wrapper">
             <form className="update-activity" onSubmit={handleSave}>
                 <h2 className="update-activity-heading"> Update Activity</h2>
                 <div className="update-activity-form">
@@ -202,6 +200,7 @@ export default function UpdateActivity({
                     <button type="button" className="update-activity-btn-cancel" onClick={handleCancel}>CANCEL</button>
                 </div>
             </form>
+            </div>
             {deletePopup}
             {showSuccessModal && (
                 <div className="toast-success">

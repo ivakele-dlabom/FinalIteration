@@ -33,7 +33,7 @@ import ViewGroupInviteWrapper from "./Components/view-group-invite/ViewGroupInvi
 import ViewBadges from "./Components/badges/ViewBadges.tsx";
 import ExpertInfoModal from "@/Components/view-expert-info/ExpertInfoModal.tsx";
 import {ModalProvider as ExpertModalProvider} from "@/Components/view-expert-info/ExpertModalContext.tsx";
-
+import { BadgeProvider } from "@/Components/badges/BadgeChecker.tsx";
 
 function App() {
   return (
@@ -42,6 +42,7 @@ function App() {
         <ModalProvider>
           <ExpertModalProvider>
           <ExpertInfoModal/>
+          <BadgeProvider>
           <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/signup" element={<SignUpPageWrapper />} />
@@ -77,6 +78,7 @@ function App() {
             <Route path="*" element={<Navigate to="/home" replace />} />
             {/*<Route path="/chat/:roomId" element={<ChatRoomWrapper />} />*/}
           </Routes>
+          </BadgeProvider>
           </ExpertModalProvider>
         </ModalProvider>
       </UserProvider>

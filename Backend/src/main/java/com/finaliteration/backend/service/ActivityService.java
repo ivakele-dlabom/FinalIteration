@@ -132,6 +132,12 @@ public class ActivityService {
 
         checkIsActivityAdmin(activityId, requester.getUserId());
 
+        List<Notification> notifications=notificationRepository.findByActivityActivityId(activityId);
+        for (Notification notification:notifications) {
+            userNotificationRepository.deleteAll(
+                    userNotificationRepository.findByNotificationId(notification.getNotificationId()));
+        }
+        notificationRepository.deleteAll(notifications);
         List<ActivityMember> members = activityMemberRepository.findByActivityId(activityId);
         activityMemberRepository.deleteAll(members);
 

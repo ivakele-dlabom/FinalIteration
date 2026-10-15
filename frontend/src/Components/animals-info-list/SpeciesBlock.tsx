@@ -34,7 +34,7 @@ export default function SpeciesBlock(species: SpeciesBlockProps) {
             <div className={"species-block-info"}>
                 <p className={"list-species-name"}>{species.name}</p>
                 <p className={"list-species-scientific-name"}>{species.scientificName}</p>
-                <button className="view-button" onClick={handleClick}>VIEW ENTRY</button>
+                <button className="view-button" onClick={handleClick}>VIEW INFO</button>
             </div>
         </div>
     );

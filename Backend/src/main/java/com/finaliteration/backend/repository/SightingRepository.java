@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -49,4 +50,9 @@ public interface SightingRepository extends JpaRepository<Sighting,Integer> {
     @Query("SELECT COUNT (DISTINCT s.speciesId.speciesId) FROM Sighting s WHERE s.listId.userID.userId= :userId")
     long countDistinctSpeciesByUserId(@Param("userId") Integer userId);
 
+    @Query("SELECT COUNT (DISTINCT s.speciesId.speciesId)FROM Sighting s " + "WHERE s.listId.userID.userId = :userId AND s.sightingDate>= :since")
+    long countDistinctSpeciesSince(@Param("userId") Integer userId, @Param("since")LocalDate since);
+
+    @Query("SELECT COUNT (DISTINCT s.speciesId.speciesId) FROM Sighting s " + "WHERE s.listId.userID.userId = :userId AND s.speciesId.animalGroup= :animalGroup " + "AND s.sightingDate>= :since")
+    long countDistinctSpeciesInGroupSince(@Param("userId") Integer userId, @Param("animalGroup") AnimalGroup group, @Param("since") LocalDate since);
 }

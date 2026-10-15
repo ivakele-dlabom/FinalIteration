@@ -57,10 +57,14 @@
     font-size: 16px;
 }
 
-.delete-popup-warning {
+.delete-popup-overlay .delete-popup .delete-popup-warning {
+    display: block;
+    float: none;
+    width: 100%;
+    box-sizing: border-box;
     font-weight: bold;
     margin-bottom: 24px;
-    text-align:center;
+    text-align: center;
 }
 
 .delete-popup-buttons {

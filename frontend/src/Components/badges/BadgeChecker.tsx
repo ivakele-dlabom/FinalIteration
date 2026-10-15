@@ -1,4 +1,7 @@
-import { useState, useCallback } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useUser } from "../../context/UserContext";
+import ObtainBadge from "./ObtainBadge.tsx";
 
 const API_BASE = "http://localhost:8089";
 
@@ -8,52 +11,89 @@ export type EarnedBadge = {
     badgeDescription: string;
     earnedMessage: string;
     dateEarned: string;
+    requiredCount?: number | null;
 };
 
-export function useBadgeCheck(email: string | undefined) {
+type BadgeContextType = {
+    pendingBadge: EarnedBadge | null;
+    checkForNewBadges: () => Promise<EarnedBadge | null>;
+    clearPendingBadge: () => void;
+};
+
+const BadgeContext = createContext<BadgeContextType | undefined>(undefined);
+export function BadgeProvider({ children }: { children: ReactNode }) {
+    const { user } = useUser();
+    const email = user?.email;
+
+    // Badges earned but not yet shown(lowest requirement first).
     const [queue, setQueue] = useState<EarnedBadge[]>([]);
 
+    // The server awards any catch-up badges first
     const checkForNewBadges = useCallback(async (): Promise<EarnedBadge | null> => {
         if (!email) return null;
 
         try {
             const token = localStorage.getItem("token");
-            const res = await fetch(`${API_BASE}/api/badges-earned/${encodeURIComponent(email)}`, {
+            const res = await fetch(`${API_BASE}/api/badges-earned/unseen`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
 
             if (!res.ok) return null;
 
-            const earned: EarnedBadge[] = await res.json();
-            const storageKey = `seenBadgeIds:${email}`;
-            const seenIds: number[] = JSON.parse(localStorage.getItem(storageKey) || "[]");
-            const unseen = earned.filter(b => !seenIds.includes(b.badgeId));
-
-            if (unseen.length === 0) return null;
-
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify([...seenIds, ...unseen.map(b => b.badgeId)])
-            );
-
-            const today = new Date().toLocaleDateString("en-CA");
-            const toShow = unseen
-                .filter(b => b.dateEarned === today)
-                .sort((a, b) => b.badgeId - a.badgeId);
-
-            if (toShow.length === 0) return null;
-
-            setQueue(prev => [...prev, ...toShow]);
-            return toShow[0];
+            const unseen: EarnedBadge[] = await res.json();
+            setQueue(unseen);
+            return unseen[0] ?? null;
         } catch (err) {
             console.error("Could not check for new badges:", err);
             return null;
         }
     }, [email]);
 
-    const clearPendingBadge = useCallback(() => {
-        setQueue(prev => prev.slice(1));
-    }, []);
+    useEffect(() => {
+        if (email) {
+            checkForNewBadges();
+        } else {
+            setQueue([]);
+        }
+    }, [email, checkForNewBadges]);
 
-    return { pendingBadge: queue[0] ?? null, checkForNewBadges, clearPendingBadge };
+
+    const clearPendingBadge = useCallback(() => {
+        setQueue(prev => {
+            const [current, ...rest] = prev;
+            if (current) {
+                const token = localStorage.getItem("token");
+                fetch(`${API_BASE}/api/badges-earned/${current.badgeId}/seen`, {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${token}` },
+                }).catch(err => console.error("Could not mark badge as seen:", err));
+            }
+            return rest;
+        });
+    }, []);
+    const pendingBadge = queue[0] ?? null;
+
+    return (
+        <BadgeContext.Provider value={{ pendingBadge, checkForNewBadges, clearPendingBadge }}>
+            {children}
+            {pendingBadge && (
+                <ObtainBadge
+                    key={pendingBadge.badgeId}
+                    badgeId={pendingBadge.badgeId}
+                    badgeName={pendingBadge.badgeName}
+                    earnedMessage={pendingBadge.earnedMessage}
+                    dateEarned={pendingBadge.dateEarned}
+                    onClose={clearPendingBadge}
+                />
+            )}
+        </BadgeContext.Provider>
+    );
+}
+
+export function useBadgeCheck(): BadgeContextType {
+    const context = useContext(BadgeContext);
+    if (context === undefined) {
+        throw new Error("useBadgeCheck must be used within a BadgeProvider");
+    }
+    return context;
 }

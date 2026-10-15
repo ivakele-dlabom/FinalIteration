@@ -231,9 +231,9 @@ export default function SpeciesInfoPage() {
                             style={{width: "100%", maxHeight: "350px", objectFit: "cover", borderRadius: "6px", paddingTop: "5px"}}
                         />
                         {species.photoURLs.length > 1 && (
-                            <p style={{color: "white", textAlign: "center", fontSize: "14px"}}>
+                            <p style={{color: "white", textAlign: "center", fontSize: "14px",fontWeight: "bold"}}>
                                 <button onClick={handlePrevPhoto} disabled={photoIndex === 0}
-                                        style={{marginRight: "10px", cursor: "pointer"}}>&lt;</button>
+                                        style={{marginRight: "10px", cursor: "pointer", fontWeight: "bold"}}>&lt;</button>
                                 {photoIndex + 1} of {species.photoURLs.length}
                                 <button onClick={handleNextPhoto}
                                         disabled={photoIndex === species.photoURLs.length - 1}
@@ -332,8 +332,8 @@ export default function SpeciesInfoPage() {
                     <button
                         className="previous-species-button"
                         onClick={handlePrevSpecies}
-                        style={{marginTop: "10px"}}
-                    >
+                        style={{marginTop: "10px"}}>
+
                         <span className="species-nav-arrow">&#8592;</span> PREVIOUS SPECIES
                     </button>
                 )}

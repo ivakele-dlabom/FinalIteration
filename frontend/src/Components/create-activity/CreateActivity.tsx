@@ -139,20 +139,21 @@ export default function CreateActivity(){
     return(
         <>
             <Navbar/>
+             <div className="new-activity-page-wrapper">
             <form className="new-activity" onSubmit={handleSave}>
                 <h2 className="new-activity-heading"> New Activity</h2>
                 <div className="new-activity-form">
                     <div className="new-activity-left">
-                        <label className="new-activity-label">Name</label>
+                        <label className="new-activity-label">*Name</label>
                         <input id="name" className="new-activity-input" type="text" value={name} onChange={(e) => setName(e.target.value)}/>
 
-                        <label className="new-activity-label">Date</label>
+                        <label className="new-activity-label">*Date</label>
                         <input id="date" className="new-activity-input" type="date" value={date} onChange={(e) => setDate(e.target.value)}/>
 
-                        <label className="new-activity-label">Time</label>
+                        <label className="new-activity-label">*Time</label>
                         <input id="time" className="new-activity-input" type="time" value={time} onChange={(e) => setTime(e.target.value)}/>
 
-                        <label className="new-activity-label">Start location</label>
+                        <label className="new-activity-label">*Start location</label>
                         <select id="location" className="new-activity-input" value={location} onChange={(e) => setLocation(e.target.value)}>
                             <option value="">Select location</option>
                             <option value="North Campus">North Campus</option>
@@ -164,7 +165,7 @@ export default function CreateActivity(){
                         <label className="new-activity-label">Description</label>
                         <textarea id="description" className="new-activity-textArea" placeholder="Describe the activity..." value={description} onChange={(e) => setDescription(e.target.value)}/>
 
-                        <label className="new-activity-label">Who can join?</label>
+                        <label className="new-activity-label">*Who can join?</label>
                         <div className="new-activity-visibility">
                             <label>
                                 <input type="radio" name="visibility" value="public" checked={visibility === "public"} onChange={() => setVisibility("public")}/>
@@ -191,6 +192,7 @@ export default function CreateActivity(){
                     <button className="new-activity-btn-cancel hover:cursor-pointer" onClick={handleCancel} type="button">CANCEL</button>
                 </div>
             </form>
+            </div>
             {showInviteFriends && (
                 <InviteFriendsToActivityWrapper
                     selectedIds={selectedFriendIds}

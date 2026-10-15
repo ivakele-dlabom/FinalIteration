@@ -18,7 +18,7 @@ export default function DeleteActivity({ activityName, onConfirm, onCancel }: De
                     <span className="delete-popup-value">{activityName || "[Name]"}</span>
                 </div>
 
-                <p className="delete-popup-warning">This cannot be undone</p>
+                <p className="delete-popup-warning" style={{ textAlign: "center" }}>This cannot be undone</p>
 
                 <div className="delete-popup-buttons">
                     <button className="delete-popup-btn-delete" onClick={onConfirm}>

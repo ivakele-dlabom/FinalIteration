@@ -1,3 +1,11 @@
+.add-badge-page-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    background-color: #a8c98a;
+    padding: 12px 0;
+    box-sizing: border-box;
+}
+
 .add-badge-layout {
     display: flex;
     align-items: flex-start;
@@ -5,6 +13,7 @@
     gap: 24px;
     max-width: 1000px;
     margin: 40px auto;
+
 }
 
 .add-badge-search-column {
@@ -20,6 +29,9 @@
     flex: 1;
     overflow: hidden;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 104px);
 }
 .add-badge-heading{
     background-color:#3C502E;
@@ -37,6 +49,8 @@
 .add-badge-page{
     display:flex;
     flex-direction:column;
+    flex: 1;
+    min-height: 0;
 }
 .add-badge-details{
     background-color:#E0EFD9;
@@ -45,6 +59,9 @@
     flex-direction:column;
     padding: 30px 35px;
     text-align: left;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
 }
 .add-badge-details label{
     color: #000000;
@@ -119,6 +136,10 @@
     .add-badge-search-column {
         flex: 1 1 auto;
     }
+
+    .add-badge-body {
+        max-height: none;
+    }
 }
 
 .toast-success {
@@ -158,4 +179,20 @@
         opacity: 1;
         transform: translateY(0);
     }
+}
+.back-button {
+    border: none;
+    color: #2e3d23;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-bottom: 16px;
+    position: sticky;
+    top: 0;
+    background: #a8c98a none;
+    z-index: 10;
+    padding: 12px 0;
+}
+
+.back-button:hover {
+    color: #1f2b18;
 }

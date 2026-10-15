@@ -27,6 +27,9 @@ public class BadgeEarned {
 
     @Column(name = "dateEarned", nullable = false)
     private LocalDate dateEarned;
+    @Builder.Default
+    @Column(name = "seen", nullable = false)
+    private boolean seen = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "badgeID", insertable = false, updatable = false)

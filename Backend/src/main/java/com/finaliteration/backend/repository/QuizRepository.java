@@ -27,4 +27,8 @@ public interface QuizRepository extends JpaRepository<Quiz, QuizId> {
 
     @Query("SELECT q FROM Quiz q WHERE q.closingDate BETWEEN :start AND :end")
     List<Quiz> findQuizzesClosingBetween(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
+
+    @Query("SELECT q FROM Quiz q WHERE q.type = com.finaliteration.backend.model.QuizType.CHALLENGE " +
+            "AND q.closingDate <= :now")
+    List<Quiz> findClosedChallengeQuizzes(@Param("now") LocalDateTime now);
 }

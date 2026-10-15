@@ -65,7 +65,7 @@ export default function ViewActivityInvite({ invite, onAccept, onDecline, onDone
             <Navbar/>
             <div className="activity-invite" >
                 <div className="activity-invite-body" >
-                <h2 className="activity-invite-heading"> You have been invited to the following activity</h2>
+                <h2 className="activity-invite-heading"> You have been invited to the following activity:</h2>
                     <div className="activity-invite-form" >
                         <div className="activity-invite-left" >
                             <div className="activity-invite-field">

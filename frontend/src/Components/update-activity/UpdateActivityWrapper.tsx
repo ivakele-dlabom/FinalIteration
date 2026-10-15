@@ -70,6 +70,7 @@ export default function UpdateActivityWrapper() {
             initialVisibility={activity.visibility === "public" ? "public" : "private"}
             onUpdated={() => navigate("/activities")}
             onDeleted={() => navigate("/activities")}
+            onCancel={() => navigate("/activities")}
         />
     );
 }

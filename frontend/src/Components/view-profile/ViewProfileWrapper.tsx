@@ -17,8 +17,9 @@ interface Badge {
     "badgeId": number,
     "badgeName": string,
     "badgeDescription": string,
-    "dateEarned": string
-  }
+    "dateEarned": string,
+    "badgeImgURL": string
+}
 
   interface ChatRoom {
     roomId: number;
@@ -178,9 +179,10 @@ export default function ViewProfileWrapper()  {
   };
 
   const achievements = badges.map((badge) => ({
-    id: String(badge.badgeId),
-    title: badge.badgeName,
-    category: badge.badgeDescription,
+      id: String(badge.badgeId),
+      title: badge.badgeName,
+      category: badge.badgeDescription,
+      imageUrl: `http://localhost:8089${badge.badgeImgURL}`,
   }));
 
   return (

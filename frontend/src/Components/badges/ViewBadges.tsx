@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useUser } from "../../context/UserContext";
 
 import "./ViewBadges.css";
+import Navbar from "../navBar/NavBar.tsx";
 
 const API_BASE = "http://localhost:8089";
 
@@ -19,9 +20,17 @@ type AllBadge={
     badgeImgURL:string;
 };
 
+type BadgeProgress = {
+    badgeId: number;
+    animalGroupName: string;
+    current: number;
+    required: number;
+};
+
 type DisplayBadge= AllBadge&{
     earned:boolean;
     dateEarned?:string;
+    progress?:BadgeProgress;
 };
 
 export default function ViewBadges() {
@@ -34,7 +43,6 @@ export default function ViewBadges() {
         if (user) {
             getBadges();
         }
-
     }, [user]);
 
     async function getBadges() {
@@ -42,15 +50,11 @@ export default function ViewBadges() {
         setError("");
         try {
             const token = localStorage.getItem("token");
-            const [allRes, earnedRes] = await Promise.all([
-                fetch(`${API_BASE}/api/badges`,{
-                    headers: {Authorization:`Bearer ${token}`},
-                }),
-                fetch(
-                    `${API_BASE}/api/badges-earned/${encodeURIComponent(user!.email)}`,
-                    {
-                        headers: {Authorization: `Bearer ${token}`},
-                    }),
+            const headers = { Authorization: `Bearer ${token}` };
+            const [allRes, earnedRes, progressRes] = await Promise.all([
+                fetch(`${API_BASE}/api/badges`, { headers }),
+                fetch(`${API_BASE}/api/badges-earned/${encodeURIComponent(user!.email)}`, { headers }),
+                fetch(`${API_BASE}/api/badges-earned/my-progress`, { headers }),
             ]);
 
             if (!allRes.ok || !earnedRes.ok) {
@@ -58,15 +62,19 @@ export default function ViewBadges() {
             }
             const allBadges:AllBadge[]=await allRes.json();
             const earnedBadges:EarnedBadge[]=await earnedRes.json();
+            const progressList:BadgeProgress[]= progressRes.ok ? await progressRes.json() : [];
             const earnedMap=new Map(earnedBadges.map((b)=>[b.badgeId,b.dateEarned]));
+            const progressMap=new Map(progressList.map((p)=>[p.badgeId, p]));
+
             const combined:DisplayBadge[] =allBadges.map((badge)=>({
-                ...badge,
-                earned:earnedMap.has(badge.badgeId),
-                dateEarned:earnedMap.get(badge.badgeId),
-            }));
+                            ...badge,
+                            earned:earnedMap.has(badge.badgeId),
+                            dateEarned:earnedMap.get(badge.badgeId),
+                            progress: progressMap.get(badge.badgeId),
+                 }));
             setBadges(combined);
 
-        } catch (e) {
+        } catch {
             setError("Error. Try again later");
         } finally {
             setLoading(false);
@@ -83,15 +91,19 @@ export default function ViewBadges() {
     }
 
     return (
+<div>
+
+    <Navbar />
         <div className="view-badges-page">
+
             <h1 className="your-badges">Your Badges</h1>
+
+                {loading && <p className="badge-status">Loading badges...</p>}
 
             {!loading && error && <p className="badge-error">{error}</p>}
 
-            {!loading && !error && badges.length === 0 && (
-                <p className="badge-status">No Badges Exist</p>
+                {!loading && !error && badges.length === 0 && (<p className="badge-status">No Badges Exist</p>
             )}
-
             {!loading && !error && badges.length > 0 && (
                 <div className="view-badges-body">
                     {badges.map((badge) => (
@@ -103,17 +115,26 @@ export default function ViewBadges() {
                             />
                             <h3 className="badge-name">{badge.badgeName}</h3>
                             <p className="badge-description">{badge.badgeDescription}</p>
+
                             {badge.earned ?(
                             <span className="badge-date">
                                 Earned {formatDate(badge.dateEarned!)}
                             </span>
                             ) :(
-                                <span className="badge-date badge-date-locked">Locked</span>
+                                    <>
+                                        {badge.progress && (
+                                            <p className="badge-description">
+                                                Progress: {badge.progress.current} / {badge.progress.required}
+                                            </p>
+                                        )}
+                                    <span className="badge-date badge-date-locked">Locked</span>
+                                    </>
                                 )}
-                        </div>
-                    ))}
-                </div>
-            )}
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

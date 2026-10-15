@@ -1,0 +1,1 @@
+ALTER TABLE madibazwild.identificationgoal ADD COLUMN createdDate DATE NULL;
