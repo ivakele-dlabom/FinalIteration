@@ -13,4 +13,5 @@ public class NotificationResponse {
     private String type;
     private LocalDate dateToSend;
     private LocalTime timeToSend;
+    private String senderEmail;
 }

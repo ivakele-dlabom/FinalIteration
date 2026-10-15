@@ -165,7 +165,7 @@ const ChatGroupListPage: React.FC = () => {
     return (
         <>
             <Navbar />
-            <div className="chat-group-list-page">
+            <div className="chat-group-list-page font-agrandir">
                 <div className="chat-group-list-page__header">
                     <h1 className="chat-group-list-page__title">Chat Groups</h1>
                     <button type="button" className="chat-group-list-page__new-btn" onClick={handleNewGroup}>

@@ -18,7 +18,6 @@
     padding: 40px 40px 32px;
     box-shadow: 0 25px 60px rgba(15, 26, 17, 0.35);
     text-align: center;
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 .delete-profile-modal__icon-wrap {

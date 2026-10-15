@@ -94,7 +94,7 @@ const EditProfile: React.FC<EditProfileProps> = ({
     };
 
     return (
-        <div className="edit-profile font-agrandir mx-auto mb-4 rounded-md">
+        <div className="edit-profile mb-40 mt-10 font-agrandir mx-auto rounded-md">
             <div
                 className="edit-profile__cover"
                 style={{ backgroundImage: `url(${coverUrl})` }}

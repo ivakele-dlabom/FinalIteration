@@ -8,6 +8,7 @@ import {useUser} from "../../context/UserContext.tsx";
 import {toast} from "@/Components/ui/toast.tsx";
 
 
+
 export default function LandingBody() {
     const { user } = useUser();
 
@@ -28,6 +29,7 @@ export default function LandingBody() {
                     </div>
                     <RightLandingSection/>
                 </div>
+
             </div>
         </section>
     )

@@ -50,6 +50,7 @@ public class NotificationService {
                 .type(notification.getType())
                 .dateToSend(notification.getDateToSend())
                 .timeToSend(notification.getTimeToSend())
+                .senderEmail(notification.getSender() != null ? notification.getSender().getEmail() : null)
                 .build();
     }
 

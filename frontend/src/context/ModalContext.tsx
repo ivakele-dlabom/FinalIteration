@@ -33,7 +33,7 @@ const ModalContext = createContext<ModalContextType | undefined>(undefined);
 export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const [sendGroupInvite, setSendGroupInvite] = useState(false);
   const [joinChatGroup, setJoinChatGroup] = useState(true);
-  const [joinChatGroupId, setJoinChatGroupId] = useState("1");
+  const [joinChatGroupId, setJoinChatGroupId] = useState("");
   const [friendRequest, setFriendRequest] = useState(false);
   const [deleteProfile, setDeleteProfile] = useState(false);
   const [manageChatGroup, setManageChatGroup] = useState(false);

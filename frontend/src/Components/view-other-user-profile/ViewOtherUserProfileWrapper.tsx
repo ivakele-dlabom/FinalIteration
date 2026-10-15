@@ -3,12 +3,13 @@ import Navbar from "../navBar/NavBar.tsx";
 import AvatarImage from "./assets/avatar.png";
 import Cover from "./assets/cover.png";
 import type {ProfileStats} from "../view-profile/ViewProfile.tsx";
-import ViewOtherUserProfile from "./ViewOtherUserProfile.tsx";
+import ViewOtherUserProfile, {type Achievement} from "./ViewOtherUserProfile.tsx";
 import "./ViewOtherUserProfile.css";
 import {useNavigate, useParams} from "react-router-dom";
 import SendFriendRequestModalWrapper from "../send-friend-request-modal/SendFriendRequestWrapper.tsx";
 import {toast} from "@/Components/ui/toast.tsx";
 import {useUser} from "@/context/UserContext.tsx";
+import {useAuthImage} from "@/lib/useAuthImage.ts";
 
 interface OtherUserData {
     username: string;
@@ -17,15 +18,28 @@ interface OtherUserData {
     userBio: string;
 }
 
+interface Badge {
+    badgeId: number;
+    badgeName: string;
+    badgeDescription: string;
+    dateEarned: string;
+    badgeImgURL: string;
+}
+
 export const ViewOtherUserProfileWrapper = () => {
     const {email} = useParams<{ email: string }>();
     const {user} = useUser();
     const [otherUser, setOtherUser] = useState<OtherUserData | null>(null);
     const [stats, setStats] = useState<ProfileStats>({friends: 0, badges: 0, chatRooms: 0});
+    const [badges, setBadges] = useState<Badge[]>([]);
     const [isFriend, setIsFriend] = useState(false);
     const [requestSent, setRequestSent] = useState(false);
     const [showFriendModal, setShowFriendModal] = useState(false);
     const navigate = useNavigate();
+
+    // Fetch the user's icon from the JWT-protected byte endpoint, same as
+    // ViewProfile does for the current user.
+    const currentIcon = useAuthImage(email ? `/api/users/${encodeURIComponent(email)}/icon` : null);
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -68,6 +82,27 @@ export const ViewOtherUserProfileWrapper = () => {
             }
         };
 
+        const fetchBadges = async () => {
+            if (!email) return;
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(
+                    `http://localhost:8089/api/badges-earned/${encodeURIComponent(email)}`,
+                    {
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                        },
+                    }
+                );
+                if (response.ok) {
+                    const data: Badge[] = await response.json();
+                    setBadges(data);
+                }
+            } catch (error) {
+                console.error("Could not load earned badges", error);
+            }
+        };
+
         const fetchFriendshipStatus = async () => {
             if (!email || !user?.email) return;
             // Viewing your own profile is not a "friend" relationship
@@ -96,6 +131,7 @@ export const ViewOtherUserProfileWrapper = () => {
 
         fetchUser();
         fetchStats();
+        fetchBadges();
         fetchFriendshipStatus();
     }, [email, user]);
 
@@ -107,6 +143,13 @@ export const ViewOtherUserProfileWrapper = () => {
         setRequestSent(true);
     }
 
+    const achievements: Achievement[] = badges.map((badge) => ({
+        id: String(badge.badgeId),
+        title: badge.badgeName,
+        category: badge.badgeDescription,
+        imageUrl: `http://localhost:8089${badge.badgeImgURL}`,
+    }));
+
     if (!otherUser) {
         return (
             <section className={"bg-[#6d9370] h-screen"}>
@@ -117,15 +160,15 @@ export const ViewOtherUserProfileWrapper = () => {
     }
 
     return (
-        <section className={"bg-[#6d9370] h-screen"}>
+        <section className={"bg-[#628553] h-screen"}>
             <Navbar/>
             <ViewOtherUserProfile
-                stats={stats}
-                avatarUrl={AvatarImage}
+                stats={{...stats, badges: badges.length}}
+                avatarUrl={currentIcon ?? AvatarImage}
                 bio={otherUser.userBio}
                 name={otherUser.username}
                 coverUrl={Cover}
-                achievements={[]}
+                achievements={achievements}
                 email={otherUser.email}
                 role={otherUser.userRole}
                 isFriend={isFriend}

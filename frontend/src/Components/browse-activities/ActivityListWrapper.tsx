@@ -90,7 +90,7 @@ export default function ActivityListWrapper({className}: Props) {
 
     return (
         <>
-            <ActivitiesList className={className + " flex-4/12"} activities={activities} onView={handleView} />
+            <ActivitiesList className={className + " flex-4/12"} selectedActivityId={selectedActivityId?? ""} activities={activities} onView={handleView} />
             <ActivityDetailsWrapper
                 className={"flex-8/12"}
                 activityId={selectedActivityId}

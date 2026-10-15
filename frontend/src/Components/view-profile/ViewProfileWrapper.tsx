@@ -94,7 +94,9 @@ export default function ViewProfileWrapper()  {
           'Authorization': `Bearer ${token}`,
         },
       });
-      if (!response.ok) throw new Error("Failed to fetch badges");
+      if (!response.ok) {
+        throw new Error("Failed to fetch badges");
+      }
       const data: Badge[] = await response.json();
       setBadges(data);
     };
