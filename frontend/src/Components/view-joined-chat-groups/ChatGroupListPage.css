@@ -113,6 +113,7 @@
     height: 40px;
     border-radius: 50%;
     flex-shrink: 0;
+    object-fit: cover;
 }
 
 .chat-group-list-page__info {

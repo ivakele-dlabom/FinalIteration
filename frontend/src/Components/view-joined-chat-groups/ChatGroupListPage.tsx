@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Users, MessageSquare } from "lucide-react";
 import { fetchData } from "@/lib/utils.ts";
+import { useAuthImage } from "@/lib/useAuthImage.ts";
 import { useUser } from "@/context/UserContext.tsx";
 import { toast } from "@/Components/ui/toast.tsx";
 import Navbar from "../navBar/NavBar.tsx";
@@ -37,6 +38,7 @@ interface JoinedGroup {
     descr: string;
     createdDate: string;
     chatAdmin: string;
+    hasIcon?: boolean;
 }
 
 interface DiscoverableGroup {
@@ -46,6 +48,7 @@ interface DiscoverableGroup {
     groupInfo: string;
     descr: string;
     createdDate: string;
+    hasIcon?: boolean;
 }
 
 const AVATAR_COLORS = ["#c9a4e8", "#c96a68", "#8fe14f", "#5c9be0", "#e0a45c"];
@@ -54,6 +57,22 @@ const colorForName = (name: string) => {
     let hash = 0;
     for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
     return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+};
+
+//Gets the image for the group photo if there is one, else it uses the colours
+const GroupAvatar: React.FC<{ roomId: string; groupName: string; hasIcon?: boolean }> = ({ roomId, groupName, hasIcon }) => {
+    const iconUrl = useAuthImage(hasIcon ? `/api/chat-group/${roomId}/icon` : null);
+
+    if (iconUrl) {
+        return <img className="chat-group-list-page__avatar" src={iconUrl} alt={`${groupName} icon`} />;
+    }
+
+    return (
+        <div
+            className="chat-group-list-page__avatar"
+            style={{ backgroundColor: colorForName(groupName) }}
+        />
+    );
 };
 
 const ChatGroupListPage: React.FC = () => {
@@ -204,9 +223,10 @@ const ChatGroupListPage: React.FC = () => {
                                             className="chat-group-list-page__row"
                                             onClick={() => handleSelectGroup(group.roomId)}
                                         >
-                                            <div
-                                                className="chat-group-list-page__avatar"
-                                                style={{ backgroundColor: colorForName(group.groupName) }}
+                                            <GroupAvatar
+                                                roomId={group.roomId}
+                                                groupName={group.groupName}
+                                                hasIcon={group.hasIcon}
                                             />
                                             <div className="chat-group-list-page__info">
                                                 <span className="chat-group-list-page__name">{group.groupName}</span>
@@ -230,9 +250,10 @@ const ChatGroupListPage: React.FC = () => {
                                     {discoverableGroups.map((group) => (
                                         <div key={group.roomId} className="chat-group-list-page__row chat-group-list-page__row--static"
                                              onClick={() => handleOpenGroupInfo(group.roomId)}>
-                                            <div
-                                                className="chat-group-list-page__avatar"
-                                                style={{ backgroundColor: colorForName(group.groupName) }}
+                                            <GroupAvatar
+                                                roomId={group.roomId}
+                                                groupName={group.groupName}
+                                                hasIcon={group.hasIcon}
                                             />
                                             <div className="chat-group-list-page__info">
                                                 <span className="chat-group-list-page__name">{group.groupName}</span>
