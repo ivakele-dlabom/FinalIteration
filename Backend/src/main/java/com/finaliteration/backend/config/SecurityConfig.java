@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/error").permitAll()
-                        .requestMatchers("/api/auth/**").permitAll().requestMatchers(HttpMethod.GET, "/api/badges/*/image").permitAll()
+                        .requestMatchers("/api/auth/**").permitAll().requestMatchers(HttpMethod.GET, "/api/badges/*/image").permitAll().requestMatchers(HttpMethod.GET, "/api/questions/*/image").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
