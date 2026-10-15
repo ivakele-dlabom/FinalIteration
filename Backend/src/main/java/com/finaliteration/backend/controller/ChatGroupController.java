@@ -72,6 +72,7 @@ public class ChatGroupController {
                     map.put("groupInfo", cg.getGroupInfo());
                     map.put("descr", cg.getDescr());
                     map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
+                    map.put("roomIcon", cg.getGroupIcon());
                     return (Map<String, Object>) map;
                 })
                 .toList();
@@ -91,6 +92,7 @@ public class ChatGroupController {
                     map.put("descr", cg.getDescr());
                     map.put("chatAdmin", cg.getChatAdmin());
                     map.put("createdDate", cg.getCreatedDate() != null ? cg.getCreatedDate().toString() : null);
+                    map.put("hasIcon", cg.getGroupIcon() != null && cg.getGroupIcon().length > 0);
                     return (Map<String, Object>) map;
                 })
                 .toList();

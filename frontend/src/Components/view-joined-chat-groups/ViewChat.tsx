@@ -6,13 +6,14 @@ import { useNavigate} from "react-router-dom";
 import {fetchData} from "@/lib/utils.ts";
 import {toast} from "@/Components/ui/toast.tsx";
 import GroupMenu from "@/Components/view-joined-chat-groups/GroupMenu.tsx";
+import { useAuthImage } from "@/lib/useAuthImage.ts";
 
 
 
 export interface ViewChatProps {
     roomName: string;
     roomSubtitle?: string;
-    roomAvatarUrl?: string;
+    roomHasIcon?: boolean;
     roomAvatarColor?: string;
     messages: ChatMessage[];
     onCompose?: () => void;
@@ -21,7 +22,7 @@ export interface ViewChatProps {
     roomId?: string,
 }
 
-const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubtitle = "Group info", roomAvatarUrl, roomAvatarColor = "#c96a68", messages, onCompose, onDeleteMessage,
+const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubtitle = "Group info", roomHasIcon, roomAvatarColor = "#c96a68", messages, onCompose, onDeleteMessage,
 
                                            }) => {
     const navigate = useNavigate();
@@ -40,6 +41,10 @@ const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubti
             el.scrollTop=el.scrollHeight;
         }
     }, [messages]);
+
+    // The group icon lives behind a JWT-protected byte endpoint, so fetch it
+    // with useAuthImage (same approach as view-profile) rather than a raw src.
+    const roomAvatarUrl = useAuthImage(roomHasIcon && roomId ? `/api/chat-group/${roomId}/icon` : null);
 
     const handleClickedUsername = (index: number) => {
         const email = userEmails[index];
@@ -75,19 +80,24 @@ const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubti
 
         getUserEmails();
     }, [messages]);
+    // console.log("from Viewchat", roomAvatarUrl)
     return (
         <div className="view-chat">
             <div className="view-chat__header">
-                <div
-                    className="view-chat__room-avatar"
-                    style={
-                        roomAvatarUrl
-                            ? { backgroundImage: `url(${roomAvatarUrl})` }
-                            : { backgroundColor: roomAvatarColor }
-                    }
-                />
+                {roomAvatarUrl ? (
+                    <img
+                        src={roomAvatarUrl}
+                        alt={`${roomName} icon`}
+                        className="view-chat__room-avatar"
+                    />
+                ) : (
+                    <div
+                        className="view-chat__room-avatar"
+                        style={{ backgroundColor: roomAvatarColor }}
+                    />
+                )}
                 <div className="view-chat__room-info">
-                    <span className="view-chat__room-name">{roomName}</span>
+                    <span className="view-chat__room-name font-bold">{roomName}</span>
                     <span className="view-chat__room-subtitle">{roomSubtitle}</span>
                 </div>
                 <button
