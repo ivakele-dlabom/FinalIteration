@@ -27,6 +27,7 @@ interface Badge {
     groupInfo: string;
     descr: string;
     createdDate: string;
+    roomIcon: string;
   }
 
 type ResponseUser  = {

@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import ChatGroupsList, {type ChatRoom} from "./ChatGroupsList.tsx";
 import ViewChat from "./ViewChat.tsx";
 import ComposeMessageModal from "./ComposeMessageModal.tsx";
@@ -20,7 +20,8 @@ interface ChatGroup {
     createdDate: Date | string;
     chatAdmin: {
         userId: string;
-    }
+    };
+    hasIcon: boolean;
 }
 
 export interface ChatMessage {
@@ -54,6 +55,8 @@ export const ViewJoinedChatGroupWrapper = () => {
     const {user} = useUser();
     const navigate = useNavigate();
     const location = useLocation();
+    const activeRoomRef = useRef("");
+    activeRoomRef.current = activeRoomId;
 
     const loadMessages = async (roomId: string) => {
         try {
@@ -148,6 +151,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     id: room.roomId,
                     name: room.groupName,
                     time: room.createdDate?.toString() ?? "",
+                    hasIcon: room.hasIcon,
                     chatAdmin: room.chatAdmin
                 }));
                 setRooms(mappedRooms);
@@ -175,9 +179,20 @@ export const ViewJoinedChatGroupWrapper = () => {
         loadChatgroups();
     }, [user]);
 
+    useEffect(() => {
+        if (!user || !activeRoomId) return;
+
+        const interval = setInterval(() => {
+            if (document.hidden) return; // don't poll in background tabs
+            loadMessages(activeRoomId);
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [user, activeRoomId]);
+
     const activeGroup = chatGroups.find((g) => g.roomId === activeRoomId);
     return (
-        <div className={"view-joined-chat-group-wrapper_div relative flex flex-row"}>
+        <div className={"view-joined-chat-group-wrapper_div font-agrandir relative flex flex-row"}>
             <Navbar/>
             <section className={"flex flex-row h-dvh"}>
                 <ChatGroupsList
@@ -193,6 +208,7 @@ export const ViewJoinedChatGroupWrapper = () => {
                     onCompose={() => setComposeOpen(true)}
                     onDeleteMessage={handleDeleteMessage}
                     isAdmin={(Number(user?.userId) === Number(activeGroup?.chatAdmin.userId))}
+                    roomHasIcon={activeGroup?.hasIcon}
                 />
                 <ComposeMessageModal
                     isOpen={composeOpen}
@@ -217,6 +233,8 @@ export const ViewJoinedChatGroupWrapper = () => {
                                     id: room.roomId,
                                     name: room.groupName,
                                     time: room.createdDate?.toString() ?? "",
+                                    hasIcon: room.hasIcon,
+                                    chatAdmin: room.chatAdmin,
                                 }));
                                 setRooms(mappedRooms);
                             })
@@ -234,6 +252,8 @@ export const ViewJoinedChatGroupWrapper = () => {
                                     id: room.roomId,
                                     name: room.groupName,
                                     time: room.createdDate?.toString() ?? "",
+                                    hasIcon: room.hasIcon,
+                                    chatAdmin: room.chatAdmin,
                                 }));
                                 setRooms(mappedRooms);
                                 if (data.length > 0) {

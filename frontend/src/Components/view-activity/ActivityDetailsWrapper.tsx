@@ -56,6 +56,31 @@ export default function ActivityDetailsWrapper({ className, activityId, onActivi
         }
     }, [activityId]);
 
+    // Silent refresh of the activity + its members, used by the background poll.
+    // Unlike the initial load it does not toggle the loading spinner or clear
+    // state on error, so polling never flashes the UI.
+    const loadActivity = useCallback(async () => {
+        if (!activityId) return;
+        try {
+            const [activityRes, membersRes] = await Promise.all([
+                fetchData("GET", `/api/activities/${activityId}`),
+                fetchData("GET", `/api/activities/${activityId}/members`),
+            ]);
+
+            if (activityRes.ok) {
+                const activityData: ActivityResponse = await activityRes.json();
+                setActivity(activityData);
+            }
+
+            if (membersRes.ok) {
+                const membersData: ActivityMember[] = await membersRes.json();
+                setMembers(membersData);
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }, [activityId]);
+
     useEffect(() => {
         if (!activityId) {
             setActivity(null);
@@ -99,6 +124,20 @@ export default function ActivityDetailsWrapper({ className, activityId, onActivi
 
         fetchActivity();
     }, [activityId]);
+
+    // Poll the activity details so changes (members joining/leaving, edits)
+    // show up without a manual refresh. Mirrors the message polling in the
+    // chat groups view.
+    useEffect(() => {
+        if (!activityId) return;
+
+        const interval = setInterval(() => {
+            if (document.hidden) return; // don't poll in background tabs
+            loadActivity();
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [activityId, loadActivity]);
 
     const handleAddFriend = () => {
         setShowFriendModal(true);

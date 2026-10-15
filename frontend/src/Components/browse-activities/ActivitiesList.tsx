@@ -26,12 +26,15 @@ export default function ActivitiesList({
     const navigate = useNavigate();
   return (
     <div className={"activities-list h-full overflow-y-auto " + className}>
-      <h1 className="activities-heading font-agrandir font-bold">{heading}</h1>
+        <div className={"flex flex-row justify-between"}>
+            <h1 className="activities-heading text-3xl font-agrandir font-bold">{heading}</h1>
+            <button onClick={() => navigate("/create-activity")} className={"relative right-2 hover:cursor-pointer hover:scale-105 flex flex-row bg-[#7c9c6c] p-2 rounded-md  items-center justify-center gap-1 text-sm text-white h-10 mb-2 "}>
+                <Plus className={"size-6 fill-amber-50"}/>
+                <span className={"p-1/2 font-medium"}>Create activity</span>
+            </button>
+        </div>
       <hr className="activities-divider" />
-        <button onClick={() => navigate("/create-activity")} className={"absolute left-68 hover:cursor-pointer hover:scale-105 top-36 flex flex-row bg-[#7c9c6c] p-2 rounded-md  items-center justify-center gap-2 text-sm text-white "}>
-            <Plus className={"size-6 fill-amber-50"}/>
-            <span className={"p-1/2 font-medium"}>Create activity</span>
-        </button>
+
 
       <ul className="activities-items">
         {activities.map((activity) => (
