@@ -285,10 +285,11 @@
     color: #cfe1c6;
 }
 
-/*Inline species image*/
+/*Inline species image - variable height so the whole animal is visible*/
 .species-item-image{
     width: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     border-radius: 6px;
     margin-top: 6px;
     border: 2px solid #3c502e;
