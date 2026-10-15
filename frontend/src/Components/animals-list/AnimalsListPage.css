@@ -93,9 +93,10 @@
     height: 45px;
     cursor: pointer;
     border: 3px solid #7fa96c;
-    transition: border-color 0.2s;
+    transition: border-color,background-color 0.1s;
 }
 
 .animal-group-button:hover {
-    border-color: #E0EFD9;
+    border-color: #628553;
+    background-color: #628553;
 }

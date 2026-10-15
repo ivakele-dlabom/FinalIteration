@@ -125,7 +125,7 @@ const [searchQuery, setSearchQuery] = useState("");
                     // When searching, only show entries whose name matches the query.
                     const visibleItems = query === ""
                         ? items
-                        : items.filter((item) => item.name.toLowerCase().includes(query));
+                        : items.filter((item) => item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query));
 
                     // Hide the whole list when none of its entries match the query.
                     if(visibleItems.length === 0)

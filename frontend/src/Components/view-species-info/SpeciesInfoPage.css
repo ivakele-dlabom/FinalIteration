@@ -204,7 +204,8 @@ background-color:  #57754b;;
 }
 
 .species-page-log-button:hover{
-    border-color: #E0EFD9;
+    border-color: #628553;
+    background-color: #628553;
 }
 
 /*Right Species Info Page*/
@@ -216,7 +217,7 @@ background-color:  #57754b;;
     justify-self: right;
     min-width: 400px;
     max-width: 450px;
-    background-color: #57754b;;
+    background-color: #57754b;
 }
 
 .distribution-title{
@@ -268,10 +269,12 @@ background-color:  #57754b;;
 }
 
 .next-species-button:hover{
-    border-color: #E0EFD9;
+    border-color: #57754b;
+    background-color: #57754b;
 }
 .previous-species-button:hover{
-    border-color: #E0EFD9;
+    border-color:#57754b;
+    background-color: #57754b;
 }
 
 .species-nav-arrow{
