@@ -24,6 +24,7 @@
     margin-left: 25px;
     padding-left: 5px;
     padding-right: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 .view-sp-img{
    max-width: 100%;
@@ -60,7 +61,6 @@
 .species-page-view-button{
     color: white;
     background-color: #7fa96c;
-    border: 3px solid #7fa96c;
     font-size: 15px;
     font-weight: bold;
     border-radius: 10px;
@@ -70,6 +70,7 @@
     margin-bottom: 3px;
     margin-left:80px;
     align-self: center;
+    transition: background-color 0.15s ease
 }
 
 .species-page-view-button:hover{
@@ -90,6 +91,7 @@
     max-height: 600px;
     margin-right: 60px;
     border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .sightings-title{
@@ -143,32 +145,35 @@ display: flex;
 }
 
 .sighting-edit-button{
-    border: 3px solid #7fa96c;
     padding: 2px;
     background-color : #7fa96c;
     border-radius: 5px;
     width: 110px;
     height: 35px;
     margin-right: 15px;
+    transition: background-color 0.15s ease
 }
 
 .sighting-picture-button{
-    border: 3px solid #7fa96c;
     padding: 2px;
     background-color : #7fa96c;
     border-radius: 5px;
     width: 140px;
     height: 35px;
     margin-right: 15px;
+    transition: background-color 0.15s ease
+}
+
+.sighting-picture-button:hover{
+    background-color: #628553;
 }
 
 .sighting-edit-button:hover{
-    border-color: #628553;
     background-color: #628553;
 }
 
 .sighting-delete-button:hover{
-    border-color: #E0EFD9;
+    background-color: #2d3d23;
 }
 
 .sighting-delete-button{
@@ -178,14 +183,15 @@ display: flex;
     stroke-width: 2px;
     color: #E0EFD9;
     background: #3c502e;
-    border: 3px solid #3c502e;
     align-self: center;
     align-content: center;
     display: block;
+    transition: background-color 0.15s ease;
+    margin-right: 1px;
 }
 
 .sighting-delete-symbol{
-    width: 45px;
+    width: 50px;
     height:30px;
 }
 

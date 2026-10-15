@@ -55,6 +55,11 @@
     cursor: pointer;
     text-transform: uppercase;
     white-space: nowrap;
+    transition: background-color 0.15s ease
+}
+
+.attempt-btn:hover{
+    background-color:  #628553;
 }
 
 .divider {
@@ -120,6 +125,11 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: background-color 0.15s ease
+}
+
+.progress-add-btn:hover{
+    background-color:  #628553;
 }
 
 .progress-divider {

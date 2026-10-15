@@ -283,7 +283,7 @@ const ChatGroupListPage: React.FC = () => {
                             id: "share",
                             icon: <MessageSquare />,
                             title: "Share info, find friends and have fun.",
-                            description: "Find friends to go on hikes with, learn about nature and connect",
+                            description: "Chat with others and help each other discover and learn.",
                         },
                     ]}
                     onJoin={() => handleJoinGroup(String(selectedGroupInfo.roomId))}

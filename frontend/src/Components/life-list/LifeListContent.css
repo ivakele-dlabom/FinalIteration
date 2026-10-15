@@ -25,6 +25,7 @@
     scrollbar-color: #7fa96c #628553;
     max-height: 550px;
     height: 550px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .bottom-container{
@@ -76,7 +77,6 @@ font-size: 18px;
     font-style: normal;
     color: white;
     text-align: center;
-    border: 3px solid #7fa96c;
     padding: 2px;
     background-color : #7fa96c;
     border-radius: 5px;
@@ -84,7 +84,8 @@ font-size: 18px;
     width: 125px;
     height: 35px;
     margin-bottom:  5px;
-    transition: border-color,background-color 0.1s;
+    margin-right: 1px;
+    transition: background-color 0.15s ease
 }
 
 
@@ -103,6 +104,7 @@ font-size: 18px;
     overflow-y: auto;
     scrollbar-color: #7fa96c #628553;
     max-height: 550px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .goals-title{
@@ -116,7 +118,7 @@ font-size: 18px;
     white-space: nowrap;
 }
 
-.goal-item,.goal-loading,.goal-error,.no-goals{
+.goal-item,.goal-loading,.goal-error,.no-goals,.no-sightings{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -132,7 +134,6 @@ font-size: 18px;
 
 .view_button:hover {
     background-color: #628553;
-    border-color: #628553;;
     cursor: pointer;
 
 }

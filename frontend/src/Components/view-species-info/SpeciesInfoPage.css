@@ -84,8 +84,8 @@ background-color:  #57754b;;
     border-radius: 4px;
     width: 200px;
     height: 35px;
-    border: 3px solid #7FA96C;
     cursor: pointer;
+    transition: background-color 0.15s ease
 }
 
 /*Middle species info page*/
@@ -193,7 +193,6 @@ background-color:  #57754b;;
 .species-page-log-button{
     color: white;
     background-color: #7fa96c;
-    border: 3px solid #7FA96C;
     font-size: 15px;
     font-weight: bold;
     border-radius: 4px;
@@ -201,6 +200,7 @@ background-color:  #57754b;;
     height: 35px;
     margin-top:10px;
     cursor: pointer;
+    transition: background-color 0.15s ease
 }
 
 .species-page-log-button:hover{
@@ -258,7 +258,6 @@ background-color:  #57754b;;
     float:right;
     align-self: flex-end;
     background-color: #7fa96c;
-    border: 3px solid #7FA96C;
     font-size: 16px;
     font-weight: bold;
     border-radius: 4px;
@@ -266,6 +265,7 @@ background-color:  #57754b;;
     height: 35px;
     cursor: pointer;
     align-items: flex-start;
+    transition: background-color 0.15s ease
 }
 
 .next-species-button:hover{
