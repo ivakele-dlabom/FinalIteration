@@ -70,33 +70,33 @@ export default function ViewActivityInvite({ invite, onAccept, onDecline, onDone
                         <div className="activity-invite-left" >
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY NAME</span>
-                                <span className="activity-invite-value">[{invite.title}]</span>
+                                <span className="activity-invite-value">{invite.title}</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY DATE</span>
-                                <span className="activity-invite-value">[{invite.activityDate}]</span>
+                                <span className="activity-invite-value">{invite.activityDate}</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY TIME</span>
-                                <span className="activity-invite-value">[{invite.activityTime}]</span>
+                                <span className="activity-invite-value">{invite.activityTime}</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY START LOCATION</span>
-                                <span className="activity-invite-value">[{invite.location}]</span>
+                                <span className="activity-invite-value">{invite.location}</span>
                             </div>
 
                             <div className="activity-invite-field">
                                 <span className="activity-invite-label">ACTIVITY VISIBILITY</span>
-                                <span className="activity-invite-value">[{invite.visibility}]</span>
+                                <span className="activity-invite-value">{invite.visibility}</span>
                             </div>
                         </div>
                         <div className="activity-invite-right">
                             <div className="activity-invite-field activity-invite-description">
                                 <span className="activity-invite-label">ACTIVITY DESCRIPTION</span>
-                                <span className="activity-invite-value">[{invite.description}]</span>
+                                <span className="activity-invite-value">{invite.description}</span>
                             </div>
 
                             {invite.hasChatGroup && (

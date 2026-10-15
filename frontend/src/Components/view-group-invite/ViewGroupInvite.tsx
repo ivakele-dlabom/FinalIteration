@@ -60,22 +60,22 @@ export default function ViewGroupInvite({ invite, onAccept, onDecline, onDone }:
 
                     <div className="group-invite-header">
                         <div className="group-invite-icon-placeholder" />
-                        <span className="group-invite-name">[{invite.groupName}]</span>
+                        <span className="group-invite-name">{invite.groupName}</span>
                     </div>
 
                     <div className="group-invite-field">
                         <span className="group-invite-label">ADMIN (INVITED BY)</span>
-                        <span className="group-invite-value">[{invite.senderUsername}]</span>
+                        <span className="group-invite-value">{invite.senderUsername}</span>
                     </div>
 
                     <div className="group-invite-field">
                         <span className="group-invite-label">CREATED ON</span>
-                        <span className="group-invite-value">[{invite.createdDate}]</span>
+                        <span className="group-invite-value">{invite.createdDate}</span>
                     </div>
 
                     <div className="group-invite-field">
                         <span className="group-invite-label">OPEN TO</span>
-                        <span className="group-invite-value">[{invite.publicStatus}]</span>
+                        <span className="group-invite-value">{invite.publicStatus}</span>
                     </div>
 
                     {error && <p className="group-invite-error">{error}</p>}

@@ -4,7 +4,6 @@
     justify-content: center;
     padding: 60px 20px;
 }
-
 .group-invite-popup {
     background-color: #FFFFFF;
     color: #000000;
@@ -20,7 +19,6 @@
     margin-bottom: 24px;
     color: #3C502E;
 }
-
 .group-invite-header {
     display: flex;
     align-items: center;
@@ -37,23 +35,21 @@
     object-fit: cover;
     background-color: #E0EFD9;
 }
-
 .group-invite-name {
     font-size: 22px;
     font-weight: bold;
     color: #000000;
 }
-
 .group-invite-field {
-    background-color: #7FA96C;
-    color: #FFFFFF;
+    background-color: transparent;
+    color: #3C502E;
+    border: 2px solid #7FA96C;
     border-radius: 6px;
     padding: 10px;
     margin-bottom: 16px;
     display: flex;
     flex-direction: column;
 }
-
 .group-invite-label {
     font-size: 11px;
     letter-spacing: 1px;
@@ -81,7 +77,6 @@
     letter-spacing: 0.5px;
     cursor: pointer;
 }
-
 .group-invite-btn-decline {
     background-color: #7FA96C;
     color: #FFFFFF;
