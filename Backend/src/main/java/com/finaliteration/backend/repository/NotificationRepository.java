@@ -9,4 +9,8 @@ import java.util.List;
 @Repository
 public interface NotificationRepository extends JpaRepository<Notification, Integer> {
     List<Notification> findByActivityActivityId(Integer activityId);
+
+    List<Notification> findBySender_UserIdOrRecipient_UserId(Integer senderUserId, Integer recipientUserId);
+
+    List<Notification> findByChatGroup_RoomId(Integer roomId);
 }

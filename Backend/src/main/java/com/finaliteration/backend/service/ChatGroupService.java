@@ -10,6 +10,8 @@ import com.finaliteration.backend.model.GroupMembership;
 import com.finaliteration.backend.model.Notification;
 import com.finaliteration.backend.model.User;
 import com.finaliteration.backend.model.UserNotification;
+import com.finaliteration.backend.model.Activity;
+import com.finaliteration.backend.repository.ActivityRepository;
 import com.finaliteration.backend.repository.ChatGroupRepository;
 import com.finaliteration.backend.repository.FriendListRepository;
 import com.finaliteration.backend.repository.GroupMembershipRepository;
@@ -41,6 +43,7 @@ public class ChatGroupService {
     private final NotificationRepository notificationRepository;
     private final UserNotificationRepository userNotificationRepository;
     private final MessageRepository messageRepository;
+    private final ActivityRepository activityRepository;
 
     public List<ChatGroup> getChatGroupsByEmail(String email) {
         User user = userRepository.findByEmail(email)
@@ -224,6 +227,42 @@ public class ChatGroupService {
         }
 
         groupMembershipRepository.deleteByUserIdAndRoomId(user.getUserId(), roomId);
+
+        // If that was the last member, remove the now-empty chat group so it
+        // isn't left orphaned.
+        if (groupMembershipRepository.countByRoomId(roomId) == 0) {
+            deleteEmptyGroup(roomId);
+        }
+    }
+
+    // Removes a chat group that has no members left, cleaning up its messages,
+    // room-linked notifications, and detaching any activities that referenced it.
+    private void deleteEmptyGroup(Integer roomId) {
+        ChatGroup chatGroup = chatGroupRepository.findById(roomId).orElse(null);
+        if (chatGroup == null) {
+            return;
+        }
+
+        // Detach activities that point at this room so the Activity FK doesn't block deletion.
+        List<Activity> linkedActivities = activityRepository.findByChatGroup_RoomId(roomId);
+        for (Activity activity : linkedActivities) {
+            activity.setChatGroup(null);
+            activityRepository.save(activity);
+        }
+
+        // Remove messages belonging to the group.
+        messageRepository.deleteAll(
+                messageRepository.findByChatGroup_RoomIdOrderByMessageDateAscMessageTimeAsc(roomId));
+
+        // Remove notifications tied to this room (and their user links).
+        List<Notification> roomNotifications = notificationRepository.findByChatGroup_RoomId(roomId);
+        for (Notification notification : roomNotifications) {
+            userNotificationRepository.deleteAll(
+                    userNotificationRepository.findByNotificationId(notification.getNotificationId()));
+        }
+        notificationRepository.deleteAll(roomNotifications);
+
+        chatGroupRepository.delete(chatGroup);
     }
 
     public ChatGroup getGroupById(Integer roomId) {

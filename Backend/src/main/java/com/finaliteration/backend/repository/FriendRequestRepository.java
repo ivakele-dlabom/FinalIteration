@@ -18,4 +18,6 @@ public interface FriendRequestRepository extends JpaRepository<FriendRequest, In
     Optional<FriendRequest> findBySenderAndReceiver(User sender, User receiver);
 
     Optional<FriendRequest> findBySenderAndReceiverAndStatus(User sender, User receiver, String status);
+
+    List<FriendRequest> findBySender_UserIdOrReceiver_UserId(Integer senderUserId, Integer receiverUserId);
 }

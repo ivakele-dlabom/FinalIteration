@@ -19,13 +19,11 @@ import java.util.List;
 public class BadgeController {
 
     private final BadgeService badgeService;
-
     @GetMapping
     public ResponseEntity<List<BadgeResponse>> getAllBadges() {
         List<BadgeResponse> response = badgeService.getAllBadges();
         return ResponseEntity.ok(response);
     }
-
     @GetMapping("/{badgeId}")
     public ResponseEntity<BadgeResponse> getBadgeById(@PathVariable Integer badgeId) {
         BadgeResponse response = badgeService.getBadgeById(badgeId);
@@ -47,14 +45,12 @@ public class BadgeController {
         BadgeResponse response = badgeService.createBadge(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
-
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping(value = "/{badgeId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<BadgeResponse> updateBadge(@PathVariable Integer badgeId, @ModelAttribute BadgeRequest request) throws IOException {
         BadgeResponse response = badgeService.updateBadge(badgeId, request);
         return ResponseEntity.ok(response);
     }
-
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{badgeId}")
     public ResponseEntity<Void> deleteBadge(@PathVariable Integer badgeId) {

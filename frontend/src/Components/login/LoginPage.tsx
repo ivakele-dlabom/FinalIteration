@@ -22,7 +22,6 @@ export interface LoginFormData {
 export interface LoginPageProps {
   backgroundUrl: string;
   onLogin?: (data: LoginFormData) => void;
-  onForgotPassword?: () => void;
   onSignUpClick?: () => void;
 }
 
@@ -35,7 +34,6 @@ type FieldErrors = Partial<Record<"email" | "password", string>>;
 
 const LoginPage: React.FC<LoginPageProps> = ({
   backgroundUrl,
-  onForgotPassword,
   onSignUpClick,
 }) => {
   const [formData, setFormData] = useState<LoginFormData>({
@@ -134,9 +132,9 @@ const LoginPage: React.FC<LoginPageProps> = ({
       <div className="madibaz-login__brand">
         <h1 className="madibaz-login__brand-title font-seasons">
 
-          <br />
+          {/*<br />*/}
           Madibaz
-          <br/>
+          {/*<br/>*/}
           Wild
         </h1>
         <p className="madibaz-login__brand-tagline font-agrandir">Log in to start exploring</p>
@@ -218,13 +216,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
               Remember me
             </label>
 
-            <button
-              type="button"
-              className="madibaz-login__forgot-link"
-              onClick={onForgotPassword}
-            >
-              Forgot password?
-            </button>
+
           </div>
 
           <button type="submit" className="madibaz-login__submit-btn font-agrandir">

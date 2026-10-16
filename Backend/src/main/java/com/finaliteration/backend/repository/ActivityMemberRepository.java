@@ -18,4 +18,6 @@ public interface ActivityMemberRepository extends JpaRepository<ActivityMember, 
     Optional<ActivityMember> findByUserIdAndActivityId(Integer userId, Integer activityId);
 
     boolean existsByUserIdAndActivityId(Integer userId, Integer activityId);
+
+    long countByActivityId(Integer activityId);
 }

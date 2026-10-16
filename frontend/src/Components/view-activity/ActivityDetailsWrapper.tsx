@@ -5,6 +5,7 @@ import { fetchData } from "@/lib/utils.ts";
 import { toast } from "@/Components/ui/toast.tsx";
 import SendFriendRequestModalWrapper from "@/Components/send-friend-request-modal/SendFriendRequestWrapper.tsx";
 import { useUser } from "@/context/UserContext.tsx";
+import { useNavigate } from "react-router-dom";
 
 interface Props {
     className?: string;
@@ -39,6 +40,7 @@ export default function ActivityDetailsWrapper({ className, activityId, onActivi
     const [showFriendModal, setShowFriendModal] = useState(false);
     const [requestSent, setRequestSent] = useState(false);
     const [isProcessing, setIsProcessing] = useState(false);
+    const navigate = useNavigate();
 
     const loadMembers = useCallback(async () => {
         if (!activityId) return;
@@ -168,34 +170,15 @@ export default function ActivityDetailsWrapper({ className, activityId, onActivi
         }
     };
 
-    const handleJoinActivity = async () => {
-        if (!activityId || isProcessing) return;
-        setIsProcessing(true);
-        try {
-            const res = await fetchData("POST", `/api/activities/${activityId}/join`);
-            if (!res.ok) {
-                const errorData = await res.json().catch(() => null);
-                throw new Error(errorData?.error || "Failed to join activity");
-            }
-
-            toast.add({ type: "success", description: "You have joined the activity." });
-            await loadMembers();
-        } catch (err: any) {
-            console.error(err);
-            toast.add({
-                type: "error",
-                description: err.message || "Could not join the activity. Please try again.",
-                priority: "high",
-            });
-        } finally {
-            setIsProcessing(false);
-        }
+    const handleJoinActivity = () => {
+        if (!activityId) return;
+        navigate(`/join-activity/${activityId}`);
     };
 
     if (!activityId) {
         return (
             <div className={"event-detail h-full overflow-y-auto " + (className ?? "")}>
-                <p style={{ padding: "24px", color: "#f4f7f2" }}>
+                <p style={{ padding: "24px", color: "#628553" }}>
                     Select an activity to view its details.
                 </p>
             </div>
