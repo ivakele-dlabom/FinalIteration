@@ -12,7 +12,6 @@ const LoginPageWrapper: React.FC = () => {
     <LoginPage
       backgroundUrl={BgImage}
       onLogin={(data) => console.log("login", data)}
-      onForgotPassword={() => console.log("forgot password")}
       onSignUpClick={onSignUpClick}
     />
   );
