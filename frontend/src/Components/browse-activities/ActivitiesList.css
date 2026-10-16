@@ -106,12 +106,53 @@
   outline-offset: 2px;
 }
 
+/* Discoverable public activities section */
+.activities-subheading {
+  color: #ffffff;
+  margin-top: 28px;
+}
+
+.activities-empty {
+  color: var(--date-muted);
+  font-size: 0.95rem;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.activity-join-btn {
+  flex-shrink: 0;
+  background: #3c502e;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.activity-join-btn:hover:not(:disabled) {
+  background: #2d3d23;
+}
+
+.activity-join-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.activity-join-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 @media (max-width: 480px) {
   .activity-row {
     flex-wrap: wrap;
   }
 
-  .activity-view-btn {
+  .activity-view-btn,
+  .activity-join-btn {
     flex: 1 1 100%;
   }
 }

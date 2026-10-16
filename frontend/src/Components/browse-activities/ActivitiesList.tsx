@@ -16,6 +16,10 @@ export interface ActivitiesListProps {
   onView?: (activityId: string) => void;
   className?: string;
   selectedActivityId: string;
+  // Public activities the user has not joined yet (discoverable).
+  discoverActivities?: Activity[];
+  onJoin?: (activityId: string) => void;
+  joiningActivityId?: string | null;
 }
 
 export default function ActivitiesList({
@@ -23,7 +27,10 @@ export default function ActivitiesList({
   activities,
   onView,
     className,
-    selectedActivityId
+    selectedActivityId,
+    discoverActivities = [],
+    onJoin,
+    joiningActivityId = null,
 }: ActivitiesListProps) {
     const navigate = useNavigate();
 
@@ -40,7 +47,10 @@ export default function ActivitiesList({
 
 
       <ul className="activities-items">
-        {activities.map((activity) => (
+        {activities.length === 0 ? (
+          <li className="activities-empty">You haven't joined any activities yet.</li>
+        ) : (
+          activities.map((activity) => (
           <li className={`activity-row ${activity.id === selectedActivityId? " bg-[#82A071FF]": " bg-green" }`} key={activity.id}>
             <div className="activity-icon" aria-hidden="true">
               {activity.iconUrl ? (
@@ -64,8 +74,45 @@ export default function ActivitiesList({
               View
             </button>
           </li>
-        ))}
+          ))
+        )}
       </ul>
+
+      {/* Discoverable public activities the user has not joined yet */}
+      {discoverActivities.length > 0 && (
+        <>
+          <h2 className="activities-subheading text-2xl font-agrandir font-bold">Discover Public Activities</h2>
+          <hr className="activities-divider" />
+          <ul className="activities-items">
+            {discoverActivities.map((activity) => (
+              <li className="activity-row bg-green" key={activity.id}>
+                <div className="activity-icon" aria-hidden="true">
+                  {activity.iconUrl ? (
+                    <img src={activity.iconUrl} alt="" />
+                  ) : (
+                    <span>🐦</span>
+                  )}
+                </div>
+
+                <div className="activity-info">
+                  <span className="activity-title font-agrandir">{activity.title}</span>
+                  <span className="activity-date">Date: {activity.date}</span>
+                  <span className="activity-time">Time: {activity.time}</span>
+                </div>
+
+                <button
+                  type="button"
+                  className="activity-join-btn"
+                  disabled={joiningActivityId === activity.id}
+                  onClick={() => onJoin?.(activity.id)}
+                >
+                  {joiningActivityId === activity.id ? "Joining..." : "Join"}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
