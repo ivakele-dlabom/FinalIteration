@@ -17,4 +17,6 @@ public interface ActivityRepository extends JpaRepository<Activity, Integer> {
     @Query("SELECT a FROM Activity a WHERE a.activityDate = :today")
     List<Activity> findByActivityDate(@Param("today") LocalDate today);
 
+    List<Activity> findByChatGroup_RoomId(Integer roomId);
+
 }
