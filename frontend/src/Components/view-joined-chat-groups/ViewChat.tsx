@@ -80,7 +80,6 @@ const ViewChat: React.FC<ViewChatProps> = ({roomId, isAdmin, roomName, roomSubti
 
         getUserEmails();
     }, [messages]);
-    // console.log("from Viewchat", roomAvatarUrl)
     return (
         <div className="view-chat">
             <div className="view-chat__header">

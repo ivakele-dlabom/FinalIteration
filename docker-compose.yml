@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: finaliteration-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_DATABASE: ${DB_NAME:-madibazwildv3}
+    ports:
+      # Exposed on the host so you can inspect the DB with an external client.
+      # Defaults to 3307 to avoid clashing with a local MySQL already on 3306.
+      # The backend does NOT use this; it connects over the internal network (db:3306).
+      - "${DB_HOST_PORT:-3307}:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./Backend
+    container_name: finaliteration-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Spring resolves these into application.properties (${DB_URL} etc.).
+      # "db" is the compose service hostname on the internal network.
+      DB_URL: jdbc:mysql://db:3306/${DB_NAME:-madibazwildv3}?allowPublicKeyRetrieval=true&useSSL=false&createDatabaseIfNotExist=true
+      DB_USERNAME: ${DB_USERNAME:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      JWT_SECRET: ${JWT_SECRET:-pUHZHEeqt0DBnTuS4V9AoozGfmutKFC59ZW4p6effTJ}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-86400000}
+    ports:
+      # Must stay 8089 on the host: the frontend calls http://localhost:8089
+      # directly from the browser, which hits the host machine.
+      - "8089:8089"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: finaliteration-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+volumes:
+  db-data:

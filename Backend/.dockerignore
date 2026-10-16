@@ -1,0 +1,10 @@
+target/
+tomcat-temp/
+.idea/
+.kiro/
+.git/
+*.iml
+build_output.txt
+HELP.md
+# Keep secrets out of the image; config comes from compose env vars.
+.env

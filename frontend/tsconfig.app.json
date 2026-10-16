@@ -5,6 +5,9 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    // baseUrl is deprecated in TS 6+ but still required for the "paths" alias
+    // above. Silence the hard error so production builds (tsc -b) don't fail.
+    "ignoreDeprecations": "6.0",
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "es2023",
     "lib": ["ES2023", "DOM"],
