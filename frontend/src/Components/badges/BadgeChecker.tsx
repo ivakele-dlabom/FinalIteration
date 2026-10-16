@@ -2,42 +2,40 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import type { ReactNode } from "react";
 import { useUser } from "../../context/UserContext";
 import ObtainBadge from "./ObtainBadge.tsx";
-
+import { useLocation } from "react-router-dom";
 const API_BASE = "http://localhost:8089";
 
 export type EarnedBadge = {
-    badgeId: number;
+    badgeId:number;
     badgeName: string;
     badgeDescription: string;
-    earnedMessage: string;
+    earnedMessage:string;
     dateEarned: string;
     requiredCount?: number | null;
 };
-
 type BadgeContextType = {
     pendingBadge: EarnedBadge | null;
-    checkForNewBadges: () => Promise<EarnedBadge | null>;
-    clearPendingBadge: () => void;
+    checkForNewBadges:() => Promise<EarnedBadge | null>;
+    clearPendingBadge:() => void;
 };
 
 const BadgeContext = createContext<BadgeContextType | undefined>(undefined);
-export function BadgeProvider({ children }: { children: ReactNode }) {
-    const { user } = useUser();
-    const email = user?.email;
+export function BadgeProvider({children}: { children: ReactNode }) {
+    const {user } = useUser();
+    const { pathname } = useLocation();
+    const onAuthPage = pathname === "/"|| pathname === "/login" || pathname === "/signup";
+    const email =user?.email;
 
-    // Badges earned but not yet shown(lowest requirement first).
+    //badges earned but not yet shown(lowest requirement first)
     const [queue, setQueue] = useState<EarnedBadge[]>([]);
 
-    // The server awards any catch-up badges first
     const checkForNewBadges = useCallback(async (): Promise<EarnedBadge | null> => {
         if (!email) return null;
-
         try {
             const token = localStorage.getItem("token");
             const res = await fetch(`${API_BASE}/api/badges-earned/unseen`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
-
             if (!res.ok) return null;
 
             const unseen: EarnedBadge[] = await res.json();
@@ -48,7 +46,6 @@ export function BadgeProvider({ children }: { children: ReactNode }) {
             return null;
         }
     }, [email]);
-
     useEffect(() => {
         if (email) {
             checkForNewBadges();
@@ -56,7 +53,6 @@ export function BadgeProvider({ children }: { children: ReactNode }) {
             setQueue([]);
         }
     }, [email, checkForNewBadges]);
-
 
     const clearPendingBadge = useCallback(() => {
         setQueue(prev => {
@@ -76,7 +72,7 @@ export function BadgeProvider({ children }: { children: ReactNode }) {
     return (
         <BadgeContext.Provider value={{ pendingBadge, checkForNewBadges, clearPendingBadge }}>
             {children}
-            {pendingBadge && (
+            {pendingBadge && !onAuthPage && (
                 <ObtainBadge
                     key={pendingBadge.badgeId}
                     badgeId={pendingBadge.badgeId}
@@ -92,7 +88,7 @@ export function BadgeProvider({ children }: { children: ReactNode }) {
 
 export function useBadgeCheck(): BadgeContextType {
     const context = useContext(BadgeContext);
-    if (context === undefined) {
+    if (context=== undefined) {
         throw new Error("useBadgeCheck must be used within a BadgeProvider");
     }
     return context;

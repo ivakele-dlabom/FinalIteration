@@ -12,7 +12,6 @@ import org.springframework.web.multipart.MultipartFile;
 @AllArgsConstructor
 @Builder
 public class BadgeRequest {
-
     private String name;
     private String description;
     private MultipartFile photo;
