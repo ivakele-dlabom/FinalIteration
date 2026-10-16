@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ActivitiesList, { type Activity } from "./ActivitiesList";
 import ActivityDetailsWrapper from "@/Components/view-activity/ActivityDetailsWrapper";
+import { toast } from "@/Components/ui/toast.tsx";
 
 interface Props {
     className?: string
@@ -19,52 +20,93 @@ type ActivityResponse = {
 
 export default function ActivityListWrapper({className}: Props) {
     const [activities, setActivities] = useState<Activity[]>([]);
+    const [discoverActivities, setDiscoverActivities] = useState<Activity[]>([]);
     const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
+    const [joiningActivityId, setJoiningActivityId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState("");
 
-    useEffect(() => {
-        const fetchActivities = async () => {
-            try {
-                const token = localStorage.getItem("token");
-                const response = await fetch("http://localhost:8089/api/activities/my", {
-                    method: "GET",
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                });
+    const mapActivity = (activity: ActivityResponse): Activity => ({
+        id: String(activity.activityId),
+        title: activity.title,
+        date: activity.activityDate,
+        time: activity.activityTime?.slice(0, 5),
+    });
 
-                if (!response.ok) {
-                    setLoadError("Could not load activities.");
-                    return;
-                }
+    const loadActivities = useCallback(async () => {
+        try {
+            const token = localStorage.getItem("token");
+            const headers = { Authorization: `Bearer ${token}` };
 
-                const data: ActivityResponse[] = await response.json();
-                const mapped: Activity[] = data.map((activity) => ({
-                    id: String(activity.activityId),
-                    title: activity.title,
-                    date: activity.activityDate,
-                    time: activity.activityTime?.slice(0, 5),
-                }));
-                setActivities(mapped);
+            // Fetch the user's joined activities and all public activities in parallel.
+            const [myRes, publicRes] = await Promise.all([
+                fetch("http://localhost:8089/api/activities/my", { method: "GET", headers }),
+                fetch("http://localhost:8089/api/activities", { method: "GET", headers }),
+            ]);
 
-                // Auto-view the first activity when browsing
-                if (mapped.length > 0) {
-                    setSelectedActivityId(mapped[0].id);
-                }
-            } catch (err) {
-                setLoadError("Could not connect to the server.");
-                console.error(err);
-            } finally {
-                setLoading(false);
+            if (!myRes.ok) {
+                setLoadError("Could not load activities.");
+                return;
             }
-        };
 
-        fetchActivities();
+            const myData: ActivityResponse[] = await myRes.json();
+            const mappedMine = myData.map(mapActivity);
+            setActivities(mappedMine);
+
+            // Discoverable = public activities the user has NOT already joined.
+            if (publicRes.ok) {
+                const publicData: ActivityResponse[] = await publicRes.json();
+                const joinedIds = new Set(myData.map((a) => a.activityId));
+                const discoverable = publicData
+                    .filter((a) => !joinedIds.has(a.activityId))
+                    .map(mapActivity);
+                setDiscoverActivities(discoverable);
+            } else {
+                setDiscoverActivities([]);
+            }
+
+            // Auto-view the first joined activity when browsing.
+            setSelectedActivityId((current) => current ?? (mappedMine.length > 0 ? mappedMine[0].id : null));
+        } catch (err) {
+            setLoadError("Could not connect to the server.");
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
     }, []);
+
+    useEffect(() => {
+        loadActivities();
+    }, [loadActivities]);
 
     const handleView = (activityId: string) => {
         setSelectedActivityId(activityId);
+    };
+
+    const handleJoin = async (activityId: string) => {
+        setJoiningActivityId(activityId);
+        try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(`http://localhost:8089/api/activities/${activityId}/join`, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${token}` },
+            });
+
+            if (!response.ok) {
+                const errData = await response.json().catch(() => null);
+                throw new Error(errData?.error || "Failed to join activity");
+            }
+
+            toast.add({ type: "success", description: "You have joined the activity." });
+            // Refresh both lists so the activity moves from Discover to Your Activities.
+            await loadActivities();
+            setSelectedActivityId(activityId);
+        } catch (err: any) {
+            console.error(err);
+            toast.add({ type: "error", description: err.message || "Could not join the activity.", priority: "high" });
+        } finally {
+            setJoiningActivityId(null);
+        }
     };
 
     const handleActivityLeft = (leftActivityId: string) => {
@@ -78,6 +120,8 @@ export default function ActivityListWrapper({className}: Props) {
             );
             return remaining;
         });
+        // Refresh so the activity reappears under Discover (if still public).
+        loadActivities();
     };
 
     if (loading) {
@@ -90,7 +134,15 @@ export default function ActivityListWrapper({className}: Props) {
 
     return (
         <>
-            <ActivitiesList className={className + " flex-4/12"} selectedActivityId={selectedActivityId?? ""} activities={activities} onView={handleView} />
+            <ActivitiesList
+                className={className + " flex-4/12"}
+                selectedActivityId={selectedActivityId?? ""}
+                activities={activities}
+                onView={handleView}
+                discoverActivities={discoverActivities}
+                onJoin={handleJoin}
+                joiningActivityId={joiningActivityId}
+            />
             <ActivityDetailsWrapper
                 className={"flex-8/12"}
                 activityId={selectedActivityId}
