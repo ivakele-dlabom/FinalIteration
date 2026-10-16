@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import ActivitiesList, { type Activity } from "./ActivitiesList";
 import ActivityDetailsWrapper from "@/Components/view-activity/ActivityDetailsWrapper";
 import { toast } from "@/Components/ui/toast.tsx";
+import { useNavigate } from "react-router-dom";
 
 interface Props {
     className?: string
@@ -19,6 +20,7 @@ type ActivityResponse = {
 };
 
 export default function ActivityListWrapper({className}: Props) {
+     const navigate = useNavigate();
     const [activities, setActivities] = useState<Activity[]>([]);
     const [discoverActivities, setDiscoverActivities] = useState<Activity[]>([]);
     const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
@@ -83,30 +85,8 @@ export default function ActivityListWrapper({className}: Props) {
         setSelectedActivityId(activityId);
     };
 
-    const handleJoin = async (activityId: string) => {
-        setJoiningActivityId(activityId);
-        try {
-            const token = localStorage.getItem("token");
-            const response = await fetch(`http://localhost:8089/api/activities/${activityId}/join`, {
-                method: "POST",
-                headers: { Authorization: `Bearer ${token}` },
-            });
-
-            if (!response.ok) {
-                const errData = await response.json().catch(() => null);
-                throw new Error(errData?.error || "Failed to join activity");
-            }
-
-            toast.add({ type: "success", description: "You have joined the activity." });
-            // Refresh both lists so the activity moves from Discover to Your Activities.
-            await loadActivities();
-            setSelectedActivityId(activityId);
-        } catch (err: any) {
-            console.error(err);
-            toast.add({ type: "error", description: err.message || "Could not join the activity.", priority: "high" });
-        } finally {
-            setJoiningActivityId(null);
-        }
+    const handleJoin = (activityId: string) => {
+        navigate(`/join-activity/${activityId}`);
     };
 
     const handleActivityLeft = (leftActivityId: string) => {
