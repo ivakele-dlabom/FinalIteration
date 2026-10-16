@@ -138,7 +138,7 @@ const SignUpPage: React.FC<SignUpPageProps> = ({
       </div>
 
       <div className="signup-page__card">
-        <h2 className="signup-page__title font-agrandir">Welcome to MadibazWild!</h2>
+        <h2 className="signup-page__title font-seasons">Welcome!</h2>
         <p className="signup-page__subtitle font-agrandir">Please enter your details below</p>
 
         <form className="signup-page__form mx-auto" onSubmit={handleSubmit} noValidate>
@@ -228,7 +228,7 @@ const SignUpPage: React.FC<SignUpPageProps> = ({
             )}
           </div>
 
-          <button type="submit" className="signup-page__submit-btn">
+          <button type="submit" className="signup-page__submit-btn font-agrandir">
             Signup
           </button>
         </form>

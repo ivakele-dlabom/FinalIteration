@@ -182,7 +182,7 @@
 .event-join-btn {
   display: block;
   width: 100%;
-  background: #2f855a;
+  background: #628553;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -194,11 +194,11 @@
 }
 
 .event-join-btn:hover {
-  background: #276749;
+  background: #628553;
 }
 
 .event-join-btn:focus-visible {
-  outline: 2px solid #2f855a;
+  outline: 2px solid #628553;
   outline-offset: 2px;
 }
 

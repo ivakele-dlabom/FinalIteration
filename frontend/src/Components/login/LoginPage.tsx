@@ -132,20 +132,20 @@ const LoginPage: React.FC<LoginPageProps> = ({
       style={{ backgroundImage: `url(${backgroundUrl})` }}
     >
       <div className="madibaz-login__brand">
-        <h1 className="madibaz-login__brand-title">
+        <h1 className="madibaz-login__brand-title font-seasons">
 
           <br />
           Madibaz
           <br/>
           Wild
         </h1>
-        <p className="madibaz-login__brand-tagline">Log in to start exploring</p>
+        <p className="madibaz-login__brand-tagline font-agrandir">Log in to start exploring</p>
       </div>
 
       <main className="madibaz-login__card">
         <div className="madibaz-login__header">
-          <h2 className="madibaz-login__title">Welcome!</h2>
-          <p className="madibaz-login__subtitle">
+          <h2 className="madibaz-login__title font-seasons">Welcome!</h2>
+          <p className="madibaz-login__subtitle font-agrandir">
             Please enter your e-mail and password
           </p>
         </div>
@@ -202,7 +202,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
           </div>
 
           <div className="madibaz-login__options-row">
-            <label className="madibaz-login__remember">
+            <label className="madibaz-login__remember font-agrandir">
               <input
                 id="remember-me"
                 name="remember-me"
@@ -227,12 +227,12 @@ const LoginPage: React.FC<LoginPageProps> = ({
             </button>
           </div>
 
-          <button type="submit" className="madibaz-login__submit-btn">
+          <button type="submit" className="madibaz-login__submit-btn font-agrandir">
             Log In
           </button>
         </form>
 
-        <p className='madibaz-login__signup-row'>
+        <p className='madibaz-login__signup-row font-agrandir'>
           Don&apos;t have an account?{" "}
           <button
             type="button"

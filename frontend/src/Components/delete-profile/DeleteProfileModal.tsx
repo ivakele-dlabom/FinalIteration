@@ -46,7 +46,7 @@ const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
                     {title}
                 </h2>
 
-                <p className="delete-profile-modal__description font-agrandir text-black font-bold">{description}</p>
+                <p className="delete-profile-modal__description font-agrandir text-black ">{description}</p>
 
                 <label className="delete-profile-modal__checkbox-row">
                     <input
