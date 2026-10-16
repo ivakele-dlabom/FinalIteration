@@ -195,7 +195,7 @@ export default function ActivityDetailsWrapper({ className, activityId, onActivi
     if (!activityId) {
         return (
             <div className={"event-detail h-full overflow-y-auto " + (className ?? "")}>
-                <p style={{ padding: "24px", color: "#f4f7f2" }}>
+                <p style={{ padding: "24px", color: "#628553" }}>
                     Select an activity to view its details.
                 </p>
             </div>

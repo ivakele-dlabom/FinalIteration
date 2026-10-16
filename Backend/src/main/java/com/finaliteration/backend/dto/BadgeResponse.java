@@ -22,15 +22,15 @@ public class BadgeResponse {
     private Integer requiredCount;
     private String earnedMessage;
 
-    public static BadgeResponse from(Badge badge) {
+    public static BadgeResponse from(Badge badge){
         return BadgeResponse.builder()
                 .badgeId(badge.getBadgeId())
                 .badgeName(badge.getBadgeName())
                 .badgeDescription(badge.getBadgeDescription())
                 .badgeImgURL("/api/badges/" + badge.getBadgeId() + "/image")
                 .criteriaType(badge.getCriteriaType())
-                .animalGroupId(badge.getAnimalGroup() != null ? badge.getAnimalGroup().getAnimalID() : null)
-                .animalGroupName(badge.getAnimalGroup() != null ? badge.getAnimalGroup().getAnName() : null)
+                .animalGroupId(badge.getAnimalGroup() != null ? badge.getAnimalGroup().getAnimalID(): null)
+                .animalGroupName(badge.getAnimalGroup()!= null? badge.getAnimalGroup().getAnName() : null)
                 .requiredCount(badge.getRequiredCount()).earnedMessage(badge.getEarnedMessage())
                 .build();
     }

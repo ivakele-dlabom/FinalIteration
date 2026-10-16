@@ -19,7 +19,6 @@ import java.util.Map;
 @RequestMapping("/api/badges-earned")
 @RequiredArgsConstructor
 public class BadgeEarnedController {
-
     private final BadgeEarnedService badgeEarnedService;
     private final BadgeCriteriaService badgeCriteriaService;
     @GetMapping("/{email}")
@@ -45,7 +44,6 @@ public class BadgeEarnedController {
         badgeEarnedService.markSeen(user, badgeId);
         return ResponseEntity.noContent().build();
     }
-
     @GetMapping("/{email}/progress")
     public ResponseEntity<List<BadgeProgressResponse>> getBadgeProgress(@PathVariable String email) {
         badgeCriteriaService.syncSightingBadgesByEmail(email);
