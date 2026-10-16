@@ -101,10 +101,24 @@ public class ActivityService {
                     .build();
             ChatGroup savedChatGroup = chatGroupRepository.save(chatGroup);
             activity.setChatGroup(savedChatGroup);
+
+            // The creator must also be a member of the chat group they now admin,
+            // otherwise the group never shows up in their chat list.
+            if (!groupMembershipRepository.existsByUserIdAndRoomId(creator.getUserId(), savedChatGroup.getRoomId())) {
+                GroupMembership creatorGroupMembership = GroupMembership.builder()
+                        .userId(creator.getUserId())
+                        .roomId(savedChatGroup.getRoomId())
+                        .joinedDate(LocalDateTime.now())
+                        .memberStatus("active")
+                        .build();
+                groupMembershipRepository.save(creatorGroupMembership);
+            }
         }
 
         Activity savedActivity = activityRepository.save(activity);
 
+        // Register the creator as the activity's admin member so they can later
+        // view and edit the activity.
         ActivityMember creatorMembership = ActivityMember.builder()
                 .userId(creator.getUserId())
                 .activityId(savedActivity.getActivityId())
@@ -168,6 +182,24 @@ public class ActivityService {
                 .orElseThrow(() -> new ResourceNotFoundException("You are not a member of this activity"));
 
         activityMemberRepository.delete(membership);
+
+        // If that was the last member, remove the now-empty activity (and its
+        // associated notifications) so orphaned activities don't linger.
+        if (activityMemberRepository.countByActivityId(activityId) == 0) {
+            deleteEmptyActivity(activityId);
+        }
+    }
+
+    // Removes an activity that has no members left, along with its notifications.
+    private void deleteEmptyActivity(Integer activityId) {
+        List<Notification> notifications = notificationRepository.findByActivityActivityId(activityId);
+        for (Notification notification : notifications) {
+            userNotificationRepository.deleteAll(
+                    userNotificationRepository.findByNotificationId(notification.getNotificationId()));
+        }
+        notificationRepository.deleteAll(notifications);
+
+        activityRepository.findById(activityId).ifPresent(activityRepository::delete);
     }
 
     public void inviteFriendToActivity(Integer activityId, User inviter, Integer friendUserId) {
