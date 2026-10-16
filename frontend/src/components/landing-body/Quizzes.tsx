@@ -63,9 +63,9 @@ export const Quizzes = () => {
                 <button
                     className={"attempt-btn"}
                     onClick={() => setActiveQuizModal("challenge")}
-                    disabled={challengeQuizId == null}
+                    disabled={challengeQuizId == null || challengeAttempted}
                 >
-                    Attempt
+                    {challengeAttempted ? "Completed" : "Attempt"}
                 </button>
             </div>
             <hr className="divider"/>

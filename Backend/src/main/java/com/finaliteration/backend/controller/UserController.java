@@ -99,7 +99,8 @@ public class UserController {
         } catch (IOException e) {
             return ResponseEntity.internalServerError().body(Map.of("error", "Could not process the uploaded image"));
         } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+            return ResponseEntity.badRequest().body(Map.of("error",
+                    e.getMessage() != null ? e.getMessage() : "Failed to update profile"));
         }
     }
 

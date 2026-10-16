@@ -38,7 +38,8 @@ public class User implements UserDetails {
     private String userRole;
 
     @Lob
-    @Column(name = "userIcon")
+    @Basic(fetch = FetchType.LAZY)
+    @Column(name = "userIcon", columnDefinition = "LONGBLOB")
     private byte[] userIcon;
 
     @Column(name = "userBio", length = 1000)
